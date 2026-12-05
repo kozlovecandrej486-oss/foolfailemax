@@ -278,19 +278,6 @@
   .mobile-menu-link:hover, .mobile-menu-link.active {
     background: #E4EEF9;
   }
-  .mobile-menu-divider {
-    height: 1px;
-    background: #DCE8F5;
-    margin: 8px 4px;
-  }
-  .mobile-menu-sublabel {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: #7792B2;
-    padding: 6px 14px 2px;
-    font-weight: 700;
-  }
   .mobile-menu-footer {
     padding: 16px 20px;
     border-top: 1px solid #DCE8F5;
@@ -421,7 +408,6 @@
     font-size: 14px; margin-bottom: 8px; color: #557396; cursor: pointer;
   }
   .label-left { display: flex; align-items: center; gap: 8px; }
-  .filter-count { font-size: 12px; color: #829BB8; }
   .sidebar input[type="checkbox"] { accent-color: #8BA7CE; width: 16px; height: 16px; cursor: pointer; }
 
   .acc-item { border-bottom: 1px solid #E5EFF9; padding: 6px 0; }
@@ -461,9 +447,6 @@
     flex-direction: column;
     gap: 12px;
     margin-bottom: 18px;
-  }
-  .quick-chips {
-    display: none;
   }
 
   .results-row-bar {
@@ -684,9 +667,20 @@
   }
   .add-btn:hover { background: #7B9AC5; }
   .add-btn:active { transform: scale(0.98); }
-  .add-btn.added { background: #6588B2; }
 
-  /* Вкладка Price — два фото на одній сторінці */
+  .back-home-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #D3E1F0;
+    background: #F4F8FD;
+    color: #1E3A5F;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .back-home-btn:hover { background: #E4EEF9; }
+
+  /* Вкладка Price */
   .price-page-section {
     display: none;
     padding: 16px 0 60px;
@@ -1124,7 +1118,7 @@
     </div>
   </div>
 
-  <button class="mobile-filter-toggle" id="mobileFilterBtn" onclick="toggleMobileFilters()">
+  <button type="button" class="mobile-filter-toggle" id="mobileFilterBtn" onclick="toggleMobileFilters()">
     <span>Каталоги та фільтри</span>
     <span id="mobileFilterArrow">▾</span>
   </button>
@@ -1151,9 +1145,9 @@
           </div>
           <div class="acc-sublist" id="sub-shampoo">
             <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Фарбоване волосся</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Шампунь для нормального типу шкіри</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Шампунь для жирного типу шкіри</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Шампунь зволожуючий</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'нормального')">Шампунь для нормального типу шкіри</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'жирного')">Шампунь для жирного типу шкіри</button>
+            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'зволожуючий')">Шампунь зволожуючий</button>
           </div>
         </div>
         <div class="acc-item">
@@ -1212,7 +1206,7 @@
         </div>
       </div>
 
-      <button class="reset-filters" onclick="resetFilters()">Скинути фільтри</button>
+      <button type="button" class="reset-filters" onclick="resetFilters()">Скинути фільтри</button>
     </aside>
 
     <main class="content">
@@ -1242,6 +1236,7 @@
     <div class="breadcrumbs">Головна / Відгуки</div>
     <div class="reviews-top-bar">
       <h1 style="margin:0;">Відгуки</h1>
+      <button type="button" class="back-home-btn" onclick="handleHomeClick()">← Повернутись до догляду</button>
     </div>
 
     <div class="reviews-list" id="reviewsList"></div>
@@ -1257,8 +1252,8 @@
       <div class="drawer-before-after" id="cartBeforeAfter">Було: 0 шт. → Зараз: 0 шт.</div>
     </div>
     <div class="drawer-actions">
-      <button class="clear-cart-btn" onclick="clearCart()">Очистити</button>
-      <button class="close-btn" onclick="toggleCart(false)">&times;</button>
+      <button type="button" class="clear-cart-btn" onclick="clearCart()">Очистити</button>
+      <button type="button" class="close-btn" onclick="toggleCart(false)">&times;</button>
     </div>
   </div>
 
@@ -1311,7 +1306,7 @@
       <span>Разом:</span>
       <span id="cartTotal">0 ₴</span>
     </div>
-    <button class="tg-order-btn" onclick="sendToTelegram()">
+    <button type="button" class="tg-order-btn" onclick="sendToTelegram()">
       Надіслати замовлення продавцю
     </button>
   </div>
@@ -1403,18 +1398,18 @@
       id: 'p1',
       brand: 'MY COSM',
       category: 'Термозахист крем',
-      tag: 'Шампуні',
+      tag: 'all',
       badge: '',
       name: `MY cosm крем-термозахист для волосся 10 в 1`,
-      shortDesc: `Ахір*ний темозахист.`,
+      shortDesc: `Чудовий термозахист.`,
       fullDesc: `MY cosm Heat Protection 10 в 1 з гіалуроновою кислотою та вітамінами – багатофункціональний незмивний крем-термозахист для щоденного догляду та захисту волосся перед укладкою феном, праскою чи стайлером. Не жирнить і не обтяжує.`,
       usage: `Нанесіть на віджате рушником волосся по довжині (відступаючи від коренів) перед укладкою феном, праскою чи стайлером.`,
       image: 'images/photo_2026-11-27_18-08-04.jpg',
       images: ['images/photo_2026-11-27_18-08-04.jpg'],
       variants: [
-        { volume: '30 мл', price: 320},
-        { volume: '50 мл', price: 380},
-        { volume: '100 мл', price: 520},
+        { volume: '30 мл', price: 320 },
+        { volume: '50 мл', price: 380 },
+        { volume: '100 мл', price: 520 },
       ]
     },
     {
@@ -1425,14 +1420,14 @@
       scalp: ['Фарбоване'],
       badge: '',
       name: `VITAEL Colored Hair Acidifyng Mask Маска для фарбованого волосся`,
-      shortDesc: `Маска для фарбованого волосся .`,
+      shortDesc: `Маска для фарбованого волосся.`,
       fullDesc: `Vitael Colored Hair Mask — маска для фарбованого волосся, створена для додаткового догляду за довжиною після фарбування. Засіб допомагає підтримувати м'якість, гладкість і доглянутий вигляд волосся, а також робить його більш слухняним. Маска підходить для регулярного догляду за фарбованим волоссям, яке потребує додаткового кондиціонування. Кремова текстура рівномірно розподіляється по довжині, допомагає полегшити розчісування та підтримувати комфортний стан волосся після миття. Переваги: - для фарбованого волосся; - допомагає підтримувати доглянутий вигляд волосся; - сприяє м'якості та гладкості; - допомагає полегшити розчісування; - робить волосся більш слухняним; - підходить для регулярного догляду; - кремова текстура; - зручний формат для домашнього використання; - підходить для догляду за довжиною та кінчиками; - об'єм — 250 мл. Спосіб використання: Після миття шампунем нанесіть необхідну кількість маски на вологе волосся по довжині, приділяючи особливу увагу кінчикам. Залиште на кілька хвилин, після чого ретельно змийте водою. Використовуйте 1–2 рази на тиждень або за потреби.`,
       usage: `Підходить для дівчат, у яких: • Меліроване волосся • Освітлене волосся • Фарбоване волосся • Хімічно оброблене волосся • Волосся після процедур випрямлення. Засіб забезпечує максимальне зволоження, допомагає покращити стан волосся та робить його більш м’яким і гладеньким. Має приємний, ненав’язливий аромат. Легко обтяжує волосся, тому особливо добре підійде тим, кому потрібен більш дисциплінований вигляд волосся без зайвої пухнастості.`,
       image: 'images/photo_2026-11-27_18-39-02.jpg',
       images: ['images/photo_2026-11-27_18-39-02.jpg'],
       variants: [
-        { volume: '500 мл', price: 950},
-        { volume: '250 мл', price: 700},
+        { volume: '500 мл', price: 950 },
+        { volume: '250 мл', price: 700 },
       ]
     },
     {
@@ -1442,7 +1437,7 @@
       tag: 'bestseller',
       badge: '',
       name: `eXtremo Total Protector Molecular Plex Shampoo`,
-      shortDesc: `Шампунь для фарбованого волосся .`,
+      shortDesc: `Шампунь для фарбованого волосся.`,
       fullDesc: `Кому підходить шампунь?
 Для дівчат, які регулярно фарбують або освітлюють волосся, мають пошкоджене, ослаблене волосся, а також волосся, яке піддавалося хімічним процедурам.
 Особливо підійде тим, хто миє голову нечасто — раз на 3 дні або навіть раз на тиждень.
@@ -1478,7 +1473,7 @@
       category: 'Маски',
       hairType: ['Жирне'],
       scalp: ['Жирна'],
-      tag: '  ',
+      tag: 'all',
       badge: '',
       name: `Hair mask SILICONE-LIPID step 3 Силіконово-ліпідна маска для волосся`,
       shortDesc: `Силіконово-ліпідна маска для волосся.`,
@@ -1538,7 +1533,7 @@
       badge: '',
       name: `Latinoil Chia Oil Hair Treatment відновлююча олія`,
       shortDesc: `Живильна олійка для відновлення`,
-      fullDesc: `Глибоке відновлення волосся за допомогою унікальної комбінації ефірних олій та корисних інгредієнтів (масло жожоба, олія чіа, вітамін Е). Зволожує кінчики волосся та попереджає посіченості, полегшує розчісування та придає блиск. Захищає волосся при сушінні феном, укладання плойкою та хімічної завивки. Надає глянцевого блиску. Має приємний аромат. Глибоко зволожує пошкоджене волосся, «запечатує» кінчики, що січуться, і зміцнює капілярні волокна. Масло захищає волосся перед випрямленням або укладанням, зменшує пушіння і ламкість, допомагає зафіксувати перманентне фарбування волосся, а також захищає під час освітлення.`,
+      fullDesc: `Глибоке відновлення волосся за допомогою унікальної комбінації ефірних олій та корисних інгредієнтів (масло жожоба, олія чіа, вітамін Е). Зволожує кінчики волосся та попереджає посіченості, полегшує розчісування та додає блиск. Захищає волосся при сушінні феном, укладання плойкою та хімічної завивки. Надає глянцевого блиску. Має приємний аромат. Глибоко зволожує пошкоджене волосся, «запечатує» кінчики, що січуться, і зміцнює капілярні волокна. Масло захищає волосся перед випрямленням або укладанням, зменшує пушіння і ламкість, допомагає зафіксувати перманентне фарбування волосся, а також захищає під час освітлення.`,
       usage: `Дівчата, окремо хочу виділити аромат цієї олійки! 😍 Вона просто неймовірно пахне! Коли наносите її на волосся, створюється враження, ніби від вас пахне дорогими, якісними парфумами. Аромат ніжного персика — яскраво виражений, але водночас дуже вишуканий, дорогий та приємний. І найголовніше — він довго залишається на волоссі.`,
       image: 'images/photo_2026-11-27_18-26-11.jpg',
       images: ['images/photo_2026-11-27_18-26-11.jpg'],
@@ -1578,7 +1573,19 @@
       fullDesc: `Розчіска, яка дбайливо розплутує волосся! 💗 М’яко розчісує волосся, не дере та не пошкоджує його під час розчісування. ✨ Чудово підходить для: • Густого волосся. • Посіченого та пошкодженого волосся. • Волосся, яке сильно плутається. • Дитячого волосся — також можна використовувати діткам. Є різні розміри: • Маленька — зручно брати із собою в сумочку. • Велика — для домашнього використання. Також є різні кольори. Обирайте на сайті або уточнюйте наявність у майстра Наталії ✨ Зручна, практична та ніжна до вашого волосся! 🩷.`,
       usage: `Для щоденного розчісування сухого та вологого волосся.`,
       image: 'images/photo_2026-11-27_18-33-54.jpg',
-      images: ['images/photo_2026-11-27_18-33-54.jpg', 'images/photo_2026-12-06_00-20-58.jpg'],
+      images: [
+        'images/photo_2026-11-27_18-33-54.jpg',
+        'images/photo_2026-12-06_00-20-58.jpg',
+        'images/photo_2026-12-06_00-37-42.jpg',
+        'images/photo_2026-12-06_00-31-21.jpg',
+        'images/photo_2026-12-06_00-38-21.jpg',
+        'images/photo_2026-12-06_00-38-32.jpg',
+        'images/photo_2026-12-06_00-38-48.jpg',
+        'images/photo_2026-12-06_00-39-04.jpg',
+        'images/photo_2026-12-06_00-39-18.jpg',
+        'images/photo_2026-12-06_00-39-38.jpg',
+        'images/photo_2026-12-06_00-40-02.jpg'
+      ],
       variants: [
         { volume: 'Стандарт', price: 990 },
       ]
@@ -1617,8 +1624,8 @@
       image: 'images/photo_2026-11-27_20-42-13.jpg',
       images: ['images/photo_2026-11-27_20-42-13.jpg'],
       variants: [
-        { volume: '250 мл', price: 600},
-        { volume: '1000 мл', price: 1400},
+        { volume: '250 мл', price: 600 },
+        { volume: '1000 мл', price: 1400 },
       ]
     },
     {
@@ -1637,7 +1644,7 @@
       images: ['images/photo_2026-11-27_20-43-04.jpg'],
       variants: [
         { volume: '250 мл', price: 600 },
-        { volume: '1000', price: 1200 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -1720,7 +1727,7 @@
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
-      badge: ' ',
+      badge: '',
       name: `Кондиціонер для щоденного використання FAV.1 DAILY SHINE CONDITIONER`,
       shortDesc: `Кондиціонер для щоденного догляду.`,
       fullDesc: `Цей засіб ідеально підходить для щоденного догляду за сухим, ламким і пошкодженим волоссям, а також за локонами після фарбування та термічної обробки. Водночас його можна використовувати для всіх типів волосся. Основні переваги: ✨ Живить і розгладжує волосся. ✨ Допомагає відновлювати структуру та зміцнювати кожен волосок. ✨ Інтенсивно зволожує та надає еластичності. ✨ Допомагає підтримувати природну силу й красу волосся. 🤍`,
@@ -1811,8 +1818,8 @@
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: `VITAEL DAMAGED HAIR RESTORING SHAMPOO Шампунь відновлюючий для пошкодженного волосся`,
-      shortDesc: `Відновлююча маска для пошкодженого волосся.`,
+      name: `VITAEL DAMAGED HAIR RESTORING SHAMPOO Шампунь відновлюючий для пошкодженого волосся`,
+      shortDesc: `Відновлюючий шампунь для пошкодженого волосся.`,
       fullDesc: `SHAMPOO Шампунь, що відновлює для пошкодженого волосся. Шампунь з відновлюючим ефектом призначений для швидкої реконструкції сухого, схильного до ламкості волосся. Завдяки активному амінокислотному комплексу засіб зміцнює волосяні структури та насичує корисними елементами.`,
       usage: `Шампунь для нормального та сухого типу шкіри голови. Підходить для тих, хто миє волосся раз на 3 дні або рідше. Має дуже приємну консистенцію — не рідку й не надто густу. Чудово піниться, легко розподіляється по волоссю та економно використовується, тому вистачає надовго. 💙`,
       image: 'images/photo_2026-11-27_22-00-45.jpg',
@@ -1874,7 +1881,7 @@
       image: 'images/photo_2026-11-27_22-01-23.jpg',
       images: ['images/photo_2026-11-27_22-01-23.jpg'],
       variants: [
-        { volume: '1000 мл', price: 1200,}
+        { volume: '1000 мл', price: 1200 }
       ]
     },
     {
@@ -1886,7 +1893,7 @@
       tag: 'bestseller',
       badge: '',
       name: `VITAEL COLORED HAIR ACIDIFYING SHAMPOO Шампунь для фарбованого волосся`,
-      shortDesc: `Для фарбованого волосся .`,
+      shortDesc: `Для фарбованого волосся.`,
       fullDesc: `Переваги та особливості Vitalfarco Vitael Colored Hair Shampoo: 1. Створена для догляду за фарбованим, освітленим та хімічно обробленим волоссям; 2. М'яко і дбайливо очищає волосся від забруднень та надлишків себума; 3. Запечатує кутикулу волосків; 4. Дарує локонам яскравий блиск; 5. Забезпечує здоровий та привабливий зовнішній вигляд; 6. Склад збагачений олією асаї, вітамінами, фруктовими кислотами та УФ-фільтрами.`,
       usage: `Шампунь дуже добре піниться, має середню консистенцію, тому економний у використанні й надовго вистачає. Окремо хочу відзначити приємний свіжий яблучний аромат. 🍏❤️`,
       image: 'images/photo_2026-11-27_22-02-47.jpg',
@@ -1929,8 +1936,8 @@
       image: 'images/photo_2026-11-28_02-09-48.jpg',
       images: ['images/photo_2026-11-28_02-09-48.jpg'],
       variants: [
-        { volume: '300 мл', price: 480},
-        { volume: '1000 мл', price: 1200},
+        { volume: '300 мл', price: 480 },
+        { volume: '1000 мл', price: 1200 },
       ]
     },
     {
@@ -2524,7 +2531,7 @@
     {
       id: 'p62',
       brand: 'KISA CARE',
-      category: 'Шампуні для жирного типу шкіри',
+      category: 'Шампунь для жирного типу шкіри',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2542,7 +2549,7 @@
     },
     {
       id: 'p63',
-      brand: '  ',
+      brand: 'KISA CARE',
       category: 'Кондиціонери',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
@@ -2662,8 +2669,8 @@
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: `VITAEL DAMAGED HAIR RESTORING MASK Маска відновлююча для пошкодженного волосся `,
-      shortDesc: `Глибоко відновлюючий спрей для пошкодженого волосся.`,
+      name: `VITAEL DAMAGED HAIR RESTORING MASK Маска відновлююча для пошкодженого волосся`,
+      shortDesc: `Відновлююча маска для пошкодженого волосся.`,
       fullDesc: `Переваги та особливості Vitalfarco Vitael Damaged Hair Restoring Mask:
 1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
 2. Забезпечує волоссю інтенсивне живлення, зволоження та регенерацію;
@@ -2680,16 +2687,16 @@
     },
     {
       id: 'p70',
-      brand: 'Маски',
+      brand: 'KISA CARE',
       category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
       name: `Milk smooth & shine Hair Mask Маска для волосся з молочними протеїнами`,
-      shortDesc: `  `,
-      fullDesc: `  `,
-      usage: ` 🤍Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
+      shortDesc: `Маска з молочними протеїнами для м'якості та розчісування.`,
+      fullDesc: `Маска для волосся з молочними протеїнами допомагає пом'якшити пасма, полегшити розчісування та підтримати доглянутий вигляд волосся.`,
+      usage: `🤍 Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
       image: 'images/photo_2026-12-04_21-42-31.jpg',
       images: ['images/photo_2026-12-04_21-42-31.jpg'],
       variants: [
@@ -2699,16 +2706,16 @@
     },
     {
       id: 'p71',
-      brand: 'Маски',
+      brand: 'KISA CARE',
       category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
       name: `Mask de Nutricao High Nutrition Маска для сухого та пошкодженого волосся`,
-      shortDesc: `  `,
-      fullDesc: `  `,
-      usage: ` 🤍Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
+      shortDesc: `Живильна маска для сухого та пошкодженого волосся.`,
+      fullDesc: `Інтенсивно живить та пом'якшує сухе, пористе та пошкоджене волосся по довжині.`,
+      usage: `🤍 Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
       image: 'images/photo_2026-12-03_01-37-06.jpg',
       images: ['images/photo_2026-12-03_01-37-06.jpg'],
       variants: [
@@ -2743,14 +2750,9 @@
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: `Колагенова розгладжуюча маска для волосся `,
-      shortDesc: `Глибоко відновлюючий спрей для пошкодженого волосся.`,
-      fullDesc: `Переваги та особливості Vitalfarco Vitael Damaged Hair Restoring Mask:
-1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
-2. Забезпечує волоссю інтенсивне живлення, зволоження та регенерацію;
-3. Зміцнює структуру волосяного полотна;
-4. Робить волосся м'яким, сильним, блискучим і легким у догляді;
-5. Збагачений амінокислотами та мінеральними солями`,
+      name: `Колагенова розгладжуюча маска для волосся`,
+      shortDesc: `Розгладжуюча маска з колагеном для блиску та дисципліни.`,
+      fullDesc: `Допомагає розгладити волосся, зменшити пухнастість та надати м'якості й блиску.`,
       usage: `Якщо ви хочете отримати миттєвий ефект розгладження, ніби після кератину, але лише до наступного миття голови, ця маска саме для вас! Особливо рекомендую перед виходом на вулицю в холодну, вітряну погоду, коли волосся починає пушитися та втрачати гладкість. Маска максимально розгладжує волосся, прибирає пухнастість, дисциплінує його та надає ефекту, ніби ви щойно вийшли із салону. Також забезпечує інтенсивне поверхневе зволоження. Якщо ваша ціль — максимальна гладкість, слухняність і контроль пухнастості, обов’язково зверніть увагу на цю маску! ❤️`,
       image: 'images/photo_2026-12-04_22-00-46.jpg',
       images: ['images/photo_2026-12-04_22-00-46.jpg'],
@@ -2769,171 +2771,185 @@
       tag: 'bestseller',
       badge: '',
       name: `Ензимний пілінг для шкіри голови (професійний)`,
-      shortDesc: `  `,
-      fullDesc: `Термозахисний спрей для волосся 🤍 Захищає волосся під час гарячого укладання до 230°C, допомагає розгладити довжину, зволожує та додає шовковистого блиску. Підходить для щоденного використання та не обтяжує тонке волосся.`,
+      shortDesc: `Ензимний пілінг для очищення шкіри голови.`,
+      fullDesc: `Делікатно очищує шкіру голови, допомагає підтримувати свіжість та комфорт.`,
       usage: `Подбайте про здоров’я шкіри голови — адже красиве та доглянуте волосся починається саме з правильного догляду за нею! ❤️ Ензимний пілінг для домашнього використання. Особливо рекомендую звернути на нього увагу, якщо: • у вас швидко жирніє шкіра голови — для регулярного догляду та профілактики; • спостерігається посилене випадіння волосся; • хочете підтримати здоров’я шкіри голови під час відрощування волосся; • є лупа або свербіж шкіри голови. Важливо! Перед використанням краще проконсультуватися зі своїм майстром або трихологом, щоб переконатися, що цей пілінг підходить саме вашому типу та стану шкіри голови.`,
       image: 'images/photo_2026-12-03_01-42-23.jpg',
       images: ['images/photo_2026-12-03_01-42-23.jpg'],
       variants: [
         { volume: '125 мл', price: 700 },
       ]
-    },
-	{
+	}, 
+     {
       id: 'p75',
-      brand: 'KISA CARE',
+      brand: '  ',
       category: 'Гребінець',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-37-42.jpg',
-      images: ['images/photo_2026-12-06_00-37-42.jpg'],
+      name: `Janeke`,
+      shortDesc: `Гребінець`,
+      fullDesc: `Розчіска, яка дбайливо розплутує волосся! 💗 М’яко розчісує волосся, не дере та не пошкоджує його під час розчісування. ✨ Чудово підходить для: • Густого волосся. • Посіченого та пошкодженого волосся. • Волосся, яке сильно плутається. • Дитячого волосся — також можна використовувати діткам. Є різні розміри: • Маленька — зручно брати із собою в сумочку. • Велика — для домашнього використання. Також є різні кольори. Обирайте на сайті або уточнюйте наявність у майстра Наталії ✨ Зручна, практична та ніжна до вашого волосся! 🩷.`,
+      usage: `Для щоденного розчісування сухого та вологого волосся.`,
+      image: 'images/photo_2026-12-06_01-06-49.jpg',
+      images: [
+	    'images/photo_2026-12-06_01-06-49.jpg',
+        'images/photo_2026-12-06_01-02-22.jpg',
+        'images/photo_2026-12-06_01-02-34.jpg',
+        'images/photo_2026-12-06_01-02-45.jpg',
+        'images/photo_2026-12-06_01-02-55.jpg',
+        'images/photo_2026-12-06_01-03-06.jpg',
+        'images/photo_2026-12-06_01-03-17.jpg',
+        'images/photo_2026-12-06_01-03-27.jpg',
+        'images/photo_2026-12-06_01-03-38.jpg',
+        'images/photo_2026-12-06_01-03-48.jpg',
+      ],
       variants: [
+        { volume: 'Стандарт', price: 990 },
+      ]
     },
-	{
+	 {
       id: 'p76',
       brand: 'KISA CARE',
-      category: 'Гребінець',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
-      tag: 'bestseller',
+      tag: '  ',
       badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-31-21.jpg',
-      images: ['images/photo_2026-12-06_00-31-21.jpg'],
+      name: `Envie SOS EXPRESS LUXURY Shampoo Амінокислотний шампунь`,
+      shortDesc: `   `,
+      fullDesc: `Засіб  ніжно очищає волосся, одночасно відновлюючи його природний баланс. Цей шампунь особливо підходить для кучерявого волосся, оскільки помʼякшує його структуру та надає прекрасний обʼєм.`,
+      usage: `Шампунь підходить для дівчат із нормальним типом шкіри голови, які миють волосся раз на 3–4 дні.
+
+Також чудово підійде для натурально кучерявого волосся та волосся після біозавивки. ❤️ `,
+      image: 'images/photo_2026-12-06_01-11-37.jpg',
+      images: ['images/photo_2026-12-06_01-11-37.jpg'],
       variants: [
+        { volume: '250 мл', price: 700 },
+		{ volume: '1000 мл', price: 1650 },
       ]
-    },
-	{
+	}, 
+	 {
       id: 'p77',
-      brand: 'KISA CARE',
-      category: 'Гребінець',
+      brand: 'Для фарбованого волосся',
+      category: 'Пілінг для шкіри голови',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-38-21.jpg',
-      images: ['images/photo_2026-12-06_00-38-21.jpg'],
+      name: `Envie luxury chromactive color
+protector шампунь для
+збереження кольору з
+екстрактом гранату`,
+      shortDesc: `   `,
+      fullDesc: `Envie luxury chromactive color
+protector шампунь для збереження
+кольору з екстрактом гранату
+Шампунь для збереження кольору фарбованого волосся з лужним
+рН, ароматом мельхіору та з екстрактом гранату. Препарат сприяє ефективному очищенню та кондиціонуванню. Шампунь-протектор відмінно підходить для пофарбованого та обробленого волосся. `,
+      usage: `  `,
+      image: 'images/photo_2026-12-06_01-12-51.jpg',
+      images: ['images/photo_2026-12-06_01-12-51.jpg'],
       variants: [
+        { volume: '250 мл', price: 700 },
+		{ volume: '1000 мл', price: 1398 },
       ]
-    },
-	{
+	}, 
+	 {
       id: 'p78',
       brand: 'KISA CARE',
-      category: 'Гребінець',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: ``,
+      name: `Extremo BOTOX keratin
+відновлювальний шампунь`,
       shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-38-32.jpg',
-      images: ['images/photo_2026-12-06_00-38-32.jpg'],
+      fullDesc: `Шампунь ефективно видаляє забруднення, шкірне сало та залишки стайлінгових засобів, тим самим роблячи волосся більш обʼємним і готовим до процедур відновлення. Кератин, який входить до складу, розгладжує волосся, роблячи його неймовірно мʼяким, шовковистим і сяючим.
+Цей шампунь ідеально підходить для тонкого, ламкого та пошкодженого волосся. Він забезпечить вашій зачісці виразний обʼєм та реструктурування волосяного волокна. Після використання
+Keratin Repair Shampoo ви помітите, як ваші локони стають зволоженими та здоровими по всій довжині.`,
+      usage: `Підходить для нормального та сухого типу шкіри голови. Також можна використовувати для жирного типу шкіри, але в такому випадку рекомендую чергувати його з шампунем, підібраним саме під ваш тип шкіри голови. `,
+      image: 'images/photo_2026-12-06_01-15-35.jpg',
+      images: ['images/photo_2026-12-06_01-15-35.jpg'],
       variants: [
+        { volume: '500 мл', price: 660 },
       ]
-    },
-	{
+	}, 
+	 {
       id: 'p79',
       brand: 'KISA CARE',
-      category: 'Гребінець',
+      category: 'Шампунь для жирного типу шкіри',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: ``,
+      name: `Extremo Nutra Shine Gentle
+Hydrate Shampoo Щоденний
+шампунь для очищення, зволоження та живлення
+шкіри`,
       shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-38-48.jpg',
-      images: ['images/photo_2026-12-06_00-38-48.jpg'],
+      fullDesc: `Основні властивості шампуню Extremo Nutra Shine Gentle
+Hydrate:
+﻿﻿Дбайливо очищує волосся, ефективно видаляючи забруднення.
+﻿﻿Зволожує та живить волосся, роблячи його мʼяким і еластичним.
+﻿﻿Пролонгує чистоту волосся, забезпечуючи свіжість на тривалий
+час.
+﻿﻿Делікатно видаляє бруд і надлишки жирності, не пересушуючи
+ВОЛОССя.
+﻿﻿Дбає про захисний барʼєр шкіри голови, забезпечуючи її
+здоров'я та комфорт.`,
+      usage: `Підходить для дівчат, які миють волосся щодня, через день або один раз на два дні. `,
+      image: 'images/photo_2026-12-06_01-17-19.jpg',
+      images: ['images/photo_2026-12-06_01-17-19.jpg'],
       variants: [
+        { volume: '500 мл', price: 750 },
       ]
-    },
-	{
+	}, 
+	 {
       id: 'p80',
       brand: 'KISA CARE',
-      category: 'Гребінець',
+      category: 'Для фарбованого волосся',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
       badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-39-04.jpg',
-      images: ['images/photo_2026-12-06_00-39-04.jpg'],
+      name: `Extremo BOTOX argan
+шампунь для фарбованого вОЛОССЯ`,
+      shortDesc: `Ензимний пілінг для очищення шкіри голови.`,
+      fullDesc: `Делікатно очищує шкіру голови, допомагає підтримувати свіжість та комфорт.`,
+      usage: `Шампунь підходить для фарбованого волосся та допомагає зберігати насиченість кольору. 💛
+
+Якщо ви фарбуєте волосся, але миєте голову щодня або через день, рекомендую мати у своєму догляді два різні шампуні:
+
+1. Шампунь для фарбованого волосся — для збереження кольору (саме цей).
+2. Шампунь для жирного типу шкіри голови — для якісного очищення відповідно до ваших потреб.
+
+Тобто, якщо у вас жирний тип шкіри голови, навіть за наявності фарбованого волосся не варто обмежуватися лише одним шампунем.
+
+Якщо ви не фарбуєте волосся, але маєте жирний тип шкіри голови, також рекомендую мати два шампуні, які можна чергувати відповідно до потреб шкіри голови. 💙`,
+      image: 'images/photo_2026-12-06_01-18-54.jpg',
+      images: ['images/photo_2026-12-06_01-18-54.jpg'],
       variants: [
+        { volume: '500 мл', price: 660 },
       ]
-    },
-	{
-      id: 'p81',
-      brand: 'KISA CARE',
-      category: 'Гребінець',
-      hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
-      scalp: ['Нормальна'],
-      tag: 'bestseller',
-      badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-39-18.jpg',
-      images: ['images/photo_2026-12-06_00-39-18.jpg'],
-      variants: [
-      ]
-    },
-	{
-      id: 'p81',
-      brand: 'KISA CARE',
-      category: 'Гребінець',
-      hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
-      scalp: ['Нормальна'],
-      tag: 'bestseller',
-      badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-39-38.jpg',
-      images: ['images/photo_2026-12-06_00-39-38.jpg'],
-      variants: [
-      ]
-    },
-	{
-      id: 'p81',
-      brand: 'KISA CARE',
-      category: 'Гребінець',
-      hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
-      scalp: ['Нормальна'],
-      tag: 'bestseller',
-      badge: '',
-      name: ``,
-      shortDesc: ``,
-      fullDesc: ``,
-      usage: ` `,
-      image: 'images/photo_2026-12-06_00-40-02.jpg',
-      images: ['images/photo_2026-12-06_00-40-02.jpg'],
-      variants: [
-      ]
-    },
+	}, 
   ];
 
   const selectedVariants = {};
-  products.forEach(p => selectedVariants[p.id] = 0);
+  let activeSubKeyword = '';
+
+  function getSafeVariant(product) {
+    if (!product || !Array.isArray(product.variants) || !product.variants.length) {
+      return { volume: 'Уточнюйте', price: null, oldPrice: null, hasPrice: false };
+    }
+    const idx = selectedVariants[product.id] ?? 0;
+    const v = product.variants[idx] || product.variants[0];
+    return { ...v, hasPrice: typeof v.price === 'number' };
+  }
+
+  products.forEach(p => { selectedVariants[p.id] = 0; });
 
   let cart = JSON.parse(localStorage.getItem('hair_site_cart') || '[]');
   let prevCartCount = cart.reduce((sum, i) => sum + i.qty, 0);
@@ -2951,7 +2967,7 @@
     const src = getReviewImages()[index];
     if (!src) return;
     document.getElementById('productModalContent').innerHTML = `
-      <button class="modal-close" onclick="closeProductModal()">&times;</button>
+      <button type="button" class="modal-close" onclick="closeProductModal()">&times;</button>
       <img src="${src}" alt="Відгук" class="modal-review-img">
     `;
     document.getElementById('productModal').classList.add('open');
@@ -3040,12 +3056,12 @@
 
     if (isCatalog) {
       document.getElementById('breadcrumbsText').textContent = 'Головна / Каталог засобів для волосся';
-      if (currentNav === 'all') {
+      if (currentNav === 'all' && !activeCategoryFilter) {
         document.getElementById('pageTitle').textContent = 'Каталог косметики';
       }
     } else {
       document.getElementById('breadcrumbsText').textContent = 'Головна / Засоби для волосся';
-      if (currentNav === 'all') {
+      if (currentNav === 'all' && !activeCategoryFilter) {
         document.getElementById('pageTitle').textContent = 'Догляд за волоссям';
       }
     }
@@ -3065,7 +3081,8 @@
     if (e) e.preventDefault();
     isReviewsViewActive = false;
     isPriceViewActive = false;
-    setPageMode('catalog', true);
+    setPageMode('catalog', false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function handlePriceOpen(e) {
@@ -3080,12 +3097,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function openCatalogWithCategory(categoryName, e) {
-    if (e) e.preventDefault();
-    sessionStorage.setItem('pending_category', categoryName);
-    setPageMode('catalog', true);
-  }
-
   function toggleSublist(subId, btnEl) {
     const sub = document.getElementById(subId);
     if (!sub) return;
@@ -3093,11 +3104,11 @@
     if (btnEl) btnEl.textContent = isOpen ? '−' : '+';
   }
 
-  function filterCategoryWithHair(categoryName, hairVal) {
+  function filterCategoryWithHair(categoryName, keyword) {
     resetFilters(false);
     activeCategoryFilter = categoryName;
-    const hairCb = document.querySelector(`input[name="hairType"][value="${hairVal}"]`);
-    if (hairCb) hairCb.checked = true;
+    activeSubKeyword = (keyword || '').trim().toLowerCase();
+    document.getElementById('pageTitle').textContent = `${categoryName}: ${keyword}`;
     renderProducts();
   }
 
@@ -3137,7 +3148,7 @@
   }
 
   function hasDiscount(product) {
-    return product.variants.some(v => v.oldPrice && v.oldPrice > v.price);
+    return Array.isArray(product.variants) && product.variants.some(v => v.oldPrice && v.oldPrice > v.price);
   }
 
   function toggleMobileFilters() {
@@ -3159,6 +3170,7 @@
   function filterByCategory(categoryName) {
     resetFilters(false);
     activeCategoryFilter = categoryName;
+    document.getElementById('pageTitle').textContent = categoryName;
     renderProducts();
   }
 
@@ -3179,15 +3191,12 @@
     });
   });
 
-  function getCheckedValues(name) {
-    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(cb => cb.value);
-  }
-
   function resetFilters(resetNav = true) {
     document.querySelectorAll('.sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
     document.getElementById('mobileSearchInput').value = '';
     document.getElementById('sortSelect').value = 'default';
     activeCategoryFilter = '';
+    activeSubKeyword = '';
     if (resetNav) {
       currentNav = 'all';
       document.querySelectorAll('#topNav a[data-nav], #mobileMenuLinks a[data-nav]').forEach(a => a.classList.remove('active'));
@@ -3208,8 +3217,6 @@
     const resultsBar = document.getElementById('resultsCount');
     const query = document.getElementById('mobileSearchInput').value.trim().toLowerCase();
     const saleOnly = document.getElementById('saleOnlyFilter').checked;
-    const hairs = getCheckedValues('hairType');
-    const scalps = getCheckedValues('scalp');
     const sortBy = document.getElementById('sortSelect').value;
 
     let filtered = products.filter(p => {
@@ -3217,9 +3224,10 @@
       if (sortBy === 'new' && p.tag !== 'new') return false;
       if (saleOnly && !hasDiscount(p)) return false;
       if (activeCategoryFilter && p.category.trim().toLowerCase() !== activeCategoryFilter.trim().toLowerCase()) return false;
-
-      if (hairs.length && (!p.hairType || !hairs.some(h => p.hairType.includes(h)))) return false;
-      if (scalps.length && (!p.scalp || !scalps.some(s => p.scalp.includes(s)))) return false;
+      if (activeSubKeyword) {
+        const subHay = `${p.name} ${p.shortDesc} ${p.fullDesc} ${p.usage} ${(p.hairType || []).join(' ')} ${(p.scalp || []).join(' ')}`.toLowerCase();
+        if (!subHay.includes(activeSubKeyword)) return false;
+      }
       if (query) {
         const hay = `${p.name} ${p.brand} ${p.category} ${p.shortDesc} ${p.fullDesc} ${p.usage}`.toLowerCase();
         if (!hay.includes(query)) return false;
@@ -3228,9 +3236,9 @@
     });
 
     if (sortBy === 'price-asc') {
-      filtered.sort((a, b) => a.variants[selectedVariants[a.id]].price - b.variants[selectedVariants[b.id]].price);
+      filtered.sort((a, b) => (getSafeVariant(a).price ?? Infinity) - (getSafeVariant(b).price ?? Infinity));
     } else if (sortBy === 'price-desc') {
-      filtered.sort((a, b) => b.variants[selectedVariants[a.id]].price - a.variants[selectedVariants[b.id]].price);
+      filtered.sort((a, b) => (getSafeVariant(b).price ?? -1) - (getSafeVariant(a).price ?? -1));
     }
 
     resultsBar.textContent = `Знайдено товарів: ${filtered.length}`;
@@ -3241,14 +3249,16 @@
     }
 
     grid.innerHTML = filtered.map(p => {
-      const vIdx = selectedVariants[p.id];
-      const variant = p.variants[vIdx];
+      const vIdx = selectedVariants[p.id] ?? 0;
+      const variant = getSafeVariant(p);
       const gallery = getProductImages(p);
       const firstImage = gallery[0] || '';
 
-      const volButtons = p.variants.map((v, idx) => `
-        <button class="vol-btn ${idx === vIdx ? 'active' : ''}" onclick="selectVariant('${p.id}', ${idx}, event)">${v.volume}</button>
-      `).join('');
+      const volButtons = Array.isArray(p.variants) && p.variants.length
+        ? p.variants.map((v, idx) => `
+            <button type="button" class="vol-btn ${idx === vIdx ? 'active' : ''}" onclick="selectVariant('${p.id}', ${idx}, event)">${v.volume}</button>
+          `).join('')
+        : '';
 
       const photoHtml = firstImage
         ? `<img src="${firstImage}" alt="${p.name}">`
@@ -3257,6 +3267,10 @@
       const multiPhotoBadge = gallery.length > 1
         ? `<span class="photo-count-pill">${gallery.length} фото</span>`
         : '';
+
+      const priceHtml = variant.hasPrice
+        ? `<span class="price">${variant.price} ₴</span>${variant.oldPrice ? `<span class="old-price">${variant.oldPrice} ₴</span>` : ''}`
+        : `<span class="price" style="font-size:14px; color:#557396;">Ціну уточнюйте</span>`;
 
       return `
         <div class="card">
@@ -3273,13 +3287,10 @@
 
           <div>
             <div class="volumes">${volButtons}</div>
-            <div class="price-row">
-              <span class="price">${variant.price} ₴</span>
-              ${variant.oldPrice ? `<span class="old-price">${variant.oldPrice} ₴</span>` : ''}
-            </div>
-            <button class="add-btn" id="btn-${p.id}" onclick="addToCart('${p.id}', event)">
+            <div class="price-row">${priceHtml}</div>
+            <button type="button" class="add-btn" id="btn-${p.id}" onclick="addToCart('${p.id}', event)">
               <span>🛍</span>
-              <span>Купити</span>
+              <span>${variant.hasPrice ? 'Купити' : 'Уточнити в Telegram'}</span>
             </button>
           </div>
         </div>
@@ -3290,8 +3301,8 @@
   function openProductModal(productId, photoIndex = 0) {
     const p = products.find(item => item.id === productId);
     if (!p) return;
-    const vIdx = selectedVariants[p.id];
-    const variant = p.variants[vIdx];
+    const vIdx = selectedVariants[p.id] ?? 0;
+    const variant = getSafeVariant(p);
     const gallery = getProductImages(p);
     const activePhoto = gallery[photoIndex] || gallery[0] || '';
 
@@ -3304,12 +3315,22 @@
          </div>`
       : '';
 
-    const volButtons = p.variants.map((v, idx) => `
-      <button class="vol-btn ${idx === vIdx ? 'active' : ''}" onclick="selectVariant('${p.id}', ${idx}, event)">${v.volume}</button>
-    `).join('');
+    const volButtons = Array.isArray(p.variants) && p.variants.length
+      ? p.variants.map((v, idx) => `
+          <button type="button" class="vol-btn ${idx === vIdx ? 'active' : ''}" onclick="selectVariant('${p.id}', ${idx}, event)">${v.volume}</button>
+        `).join('')
+      : '';
+
+    const priceHtml = variant.hasPrice
+      ? `<span class="price">${variant.price} ₴</span>${variant.oldPrice ? `<span class="old-price">${variant.oldPrice} ₴</span>` : ''}`
+      : `<span class="price" style="font-size:15px; color:#557396;">Ціну уточнюйте у продавця</span>`;
+
+    const actionBtnHtml = variant.hasPrice
+      ? `<button type="button" class="add-btn" onclick="addToCart('${p.id}', event); closeProductModal(); toggleCart(true);">Додати в кошик</button>`
+      : `<button type="button" class="add-btn" onclick="openPersonalConsult('${p.id}')">Запитати в Telegram</button>`;
 
     document.getElementById('productModalContent').innerHTML = `
-      <button class="modal-close" onclick="closeProductModal()">&times;</button>
+      <button type="button" class="modal-close" onclick="closeProductModal()">&times;</button>
       <div class="modal-product-grid">
         <div>
           <div class="modal-photo">${photoHtml}</div>
@@ -3319,13 +3340,8 @@
           <div class="modal-blue-pill">${p.brand} • ${p.category}</div>
           <h2 style="margin:8px 0 10px; font-size:20px; color:#1E3A5F;">${p.name}</h2>
           <div class="volumes">${volButtons}</div>
-          <div class="price-row" style="margin-bottom:14px;">
-            <span class="price">${variant.price} ₴</span>
-            ${variant.oldPrice ? `<span class="old-price">${variant.oldPrice} ₴</span>` : ''}
-          </div>
-          <button class="add-btn" onclick="addToCart('${p.id}', event); closeProductModal(); toggleCart(true);">
-            Додати в кошик
-          </button>
+          <div class="price-row" style="margin-bottom:14px;">${priceHtml}</div>
+          ${actionBtnHtml}
           <div class="modal-info-block modal-desc-block">
             <div class="modal-block-title">Детальний опис та склад:</div>
             ${p.fullDesc || p.shortDesc}
@@ -3344,9 +3360,12 @@
     document.getElementById('productModal').classList.remove('open');
   }
 
-  function openPersonalConsult() {
-    const msg = `Привіт! Не можу визначитися з доглядом — допоможеш підібрати?\nЯке волосся / що турбує: `;
-    window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`, '_blank');
+  function openPersonalConsult(productId = 'general') {
+    const prod = products.find(p => p.id === productId);
+    const msg = prod
+      ? `Привіт! Підкажіть, будь ласка, щодо товару: ${prod.name}`
+      : `Привіт! Не можу визначитися з доглядом — допоможеш підібрати?\nЯке волосся / що турбує: `;
+    window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
   function scrollToTop() {
@@ -3421,10 +3440,14 @@
 
   function addToCart(productId, event) {
     if (event) event.stopPropagation();
-    prevCartCount = cart.reduce((sum, i) => sum + i.qty, 0);
     const product = products.find(p => p.id === productId);
     if (!product) return;
-    const variant = product.variants[selectedVariants[productId]];
+    const variant = getSafeVariant(product);
+    if (!variant.hasPrice) {
+      openPersonalConsult(productId);
+      return;
+    }
+    prevCartCount = cart.reduce((sum, i) => sum + i.qty, 0);
     const key = `${product.id}_${variant.volume}`;
     const image = getProductImages(product)[0] || '';
     const existing = cart.find(item => item.key === key);
@@ -3509,10 +3532,10 @@
             <div class="cart-item-sub">${item.volume} • ${item.price} ₴ за шт.</div>
           </div>
           <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+            <button type="button" class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
             <span>${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
-            <button class="remove-btn" title="Видалити" onclick="removeItem('${item.key}')">✕</button>
+            <button type="button" class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+            <button type="button" class="remove-btn" title="Видалити" onclick="removeItem('${item.key}')">✕</button>
           </div>
         </div>
       `;
@@ -3551,7 +3574,7 @@
     message += `• Відділення / поштомат: ${deliveryBranch || 'не вказано'}\n`;
     if (comment) message += `• Коментар: ${comment}\n`;
 
-    window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   }
 
   function initApp() {
@@ -3583,7 +3606,7 @@
     updateCartUI();
   }
 
-    function showResultsOnMobile() {
+  function showResultsOnMobile() {
     if (window.innerWidth > 680) return;
     toggleMobileMenu(false);
     const sidebar = document.getElementById('sidebar');
