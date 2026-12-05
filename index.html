@@ -934,10 +934,23 @@
     padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
   }
   .modal-info-block {
-    background: #EBF2FA; border-left: 3px solid #8CA8CF; padding: 12px 14px;
-    border-radius: 10px; font-size: 13px; color: #46658A; margin-top: 12px; line-height: 1.5;
-    white-space: pre-line;
+    padding: 14px 16px; border-radius: 14px; font-size: 13.5px;
+    margin-top: 14px; line-height: 1.6; white-space: pre-line;
   }
+  .modal-block-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+  .modal-desc-block {
+    background: linear-gradient(135deg, #EAF3FF 0%, #E6E4FF 100%);
+    border: 1px solid #C9D3F5; border-left: 4px solid #6C7CE6;
+    color: #34406B;
+  }
+  .modal-desc-block .modal-block-title { color: #4A56C8; }
+  .modal-master-block {
+    background: linear-gradient(135deg, #FFF3E6 0%, #FFE0EA 100%);
+    border: 1px solid #F4C3D2; border-left: 4px solid #E8648F;
+    color: #5A2E40; font-size: 14px;
+    box-shadow: 0 8px 22px rgba(232, 100, 143, 0.2);
+  }
+  .modal-master-block .modal-block-title { color: #C23A6B; }
 
   /* Плаваючий віджет підбору догляду */
   .floating-stack {
@@ -1412,7 +1425,7 @@
     {
       id: 'p2',
       brand: 'MAIS LABORATORY',
-      category: 'Маски',
+      category: 'Для фарбованого волосся',
       hairType: ['Фарбоване'],
       scalp: ['Фарбоване'],
       badge: '',
@@ -1866,7 +1879,7 @@
       image: 'images/photo_2026-11-27_22-01-23.jpg',
       images: ['images/photo_2026-11-27_22-01-23.jpg'],
       variants: [
-        { volume: '1000 мл', price: 660, oldPrice: 760 }
+        { volume: '1000 мл', price: 660,}
       ]
     },
     {
@@ -1965,7 +1978,7 @@
     {
       id: 'p32',
       brand: 'KISA CARE',
-      category: 'Шампуні',
+      category: 'Шампунь для жирного типу шкіри',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2166,7 +2179,7 @@
     {
       id: 'p43',
       brand: 'KISA CARE',
-      category: 'Шампуні',
+      category: 'Пілінг для шкіри голови',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2314,7 +2327,7 @@
     {
       id: 'p51',
       brand: 'KISA CARE',
-      category: 'Шампуні',
+      category: 'Термозахист спрей',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2332,7 +2345,7 @@
     {
       id: 'p52',
       brand: 'KISA CARE',
-      category: 'Термозахист спрей',
+      category: 'Термозахист крем',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2350,7 +2363,7 @@
     {
       id: 'p53',
       brand: 'KISA CARE',
-      category: 'Термозахист крем',
+      category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2478,7 +2491,7 @@
     {
       id: 'p60',
       brand: 'KISA CARE',
-      category: 'Пілінг для шкіри голови',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -2755,7 +2768,7 @@
     {
       id: 'p74',
       brand: 'KISA CARE',
-      category: 'Термозахист спрей',
+      category: 'Пілінг для шкіри голови',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -3166,11 +3179,13 @@
           <button class="add-btn" onclick="addToCart('${p.id}', event); closeProductModal(); toggleCart(true);">
             Додати в кошик
           </button>
-          <div class="modal-info-block">
-            <strong>Детальний опис та склад:</strong><br>${p.fullDesc || p.shortDesc}
+          <div class="modal-info-block modal-desc-block">
+            <div class="modal-block-title">Детальний опис та склад:</div>
+            ${p.fullDesc || p.shortDesc}
           </div>
-          <div class="modal-info-block">
-            <strong>Рекомендації від майстра:</strong><br>${p.usage}
+          <div class="modal-info-block modal-master-block">
+            <div class="modal-block-title">Рекомендації від майстра:</div>
+            ${p.usage}
           </div>
         </div>
       </div>
