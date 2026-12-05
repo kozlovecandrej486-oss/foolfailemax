@@ -297,6 +297,15 @@
     background: #EFF5FC;
   }
 
+  .mobile-menu-main { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .bottom-cats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding-top: 20px; border-top: 1px solid #DCE8F5; }
+  .bottom-cats:empty { display: none; }
+  .bottom-cat-chip { padding: 9px 16px; border-radius: 999px; border: 1px solid #C9DAEE; background: #F5F9FE; color: #1E3A5F; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 0.18s ease; }
+  .bottom-cat-chip:hover { background: #E4EEF9; }
+  .mobile-menu-list .sidebar { display: none; }
+  body.show-catalog-sidebar .mobile-menu-list .sidebar { display: block !important; width: 100%; flex: none; box-shadow: none; border: none; padding: 0; background: transparent; margin-top: 10px; }
+  @media (max-width: 680px) { .mobile-filter-toggle { display: none !important; } }
+
   /* 2. Основний контейнер */
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
 
@@ -1057,7 +1066,7 @@
 
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMobileMenu(false)"></div>
 <aside class="mobile-menu-drawer" id="mobileMenuDrawer">
-  <div>
+  <div class="mobile-menu-main">
     <div class="mobile-menu-top">
       <div class="logo">
         <span class="logo-main-row">
@@ -1229,6 +1238,7 @@
       </div>
 
       <div class="grid" id="productGrid"></div>
+      <div class="bottom-cats" id="bottomCats"></div>
     </main>
   </div>
 
@@ -1591,7 +1601,7 @@
     {
       id: 'p11',
       brand: 'VIART',
-      category: 'Для фарбованого волосся',
+      category: 'Шампуні',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -1610,7 +1620,7 @@
     {
       id: 'p12',
       brand: 'VIART',
-      category: 'Для фарбованого волосся',
+      category: 'Маски',
       hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'],
       scalp: ['Нормальна'],
       tag: 'bestseller',
@@ -3438,6 +3448,7 @@
 
     function showResultsOnMobile() {
     if (window.innerWidth > 680) return;
+    toggleMobileMenu(false);
     const sidebar = document.getElementById('sidebar');
     const arrow = document.getElementById('mobileFilterArrow');
     if (sidebar) sidebar.classList.remove('open');
@@ -3450,6 +3461,40 @@
     }, 60);
   }
 
+  function buildBottomCats() {
+    const box = document.getElementById('bottomCats');
+    if (!box) return;
+    box.innerHTML = '';
+    document.querySelectorAll('#sidebar .acc-cat-btn').forEach(btn => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'bottom-cat-chip';
+      chip.textContent = btn.textContent.replace(/\s+/g, ' ').trim();
+      chip.addEventListener('click', () => {
+        btn.click();
+        setTimeout(() => {
+          const t = document.getElementById('quickFilterBar');
+          if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+        }, 80);
+      });
+      box.appendChild(chip);
+    });
+  }
+
+  function placeSidebar() {
+    const sb = document.getElementById('sidebar');
+    const slot = document.getElementById('mobileMenuLinks');
+    const layout = document.querySelector('.layout');
+    const content = document.querySelector('.layout .content');
+    if (!sb || !slot || !layout) return;
+    if (window.innerWidth <= 680) {
+      if (sb.parentElement !== slot) { sb.classList.remove('open'); slot.appendChild(sb); }
+    } else if (sb.parentElement !== layout) {
+      layout.insertBefore(sb, content);
+    }
+  }
+  window.addEventListener('resize', placeSidebar);
+
   const sidebarEl = document.getElementById('sidebar');
   if (sidebarEl) {
     sidebarEl.addEventListener('click', (e) => {
@@ -3458,6 +3503,8 @@
   }
 
   initApp();
+  placeSidebar();
+  buildBottomCats();
 </script>
 </body>
 </html>
