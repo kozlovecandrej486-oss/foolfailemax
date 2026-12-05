@@ -3421,6 +3421,27 @@
     updateCartUI();
   }
 
+    function showResultsOnMobile() {
+    if (window.innerWidth > 680) return;
+    const sidebar = document.getElementById('sidebar');
+    const arrow = document.getElementById('mobileFilterArrow');
+    if (sidebar) sidebar.classList.remove('open');
+    if (arrow) arrow.textContent = '▾';
+    setTimeout(() => {
+      const target = document.getElementById('quickFilterBar');
+      if (!target) return;
+      const y = target.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }, 60);
+  }
+
+  const sidebarEl = document.getElementById('sidebar');
+  if (sidebarEl) {
+    sidebarEl.addEventListener('click', (e) => {
+      if (e.target.closest('.acc-cat-btn, .acc-sub-btn')) showResultsOnMobile();
+    });
+  }
+
   initApp();
 </script>
 </body>
