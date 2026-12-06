@@ -374,7 +374,17 @@
   .bottom-cat-chip { padding: 9px 16px; border-radius: 999px; border: 1px solid #C9DAEE; background: #F5F9FE; color: #1E3A5F; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 0.18s ease; }
   .bottom-cat-chip:hover { background: #E4EEF9; }
   .mobile-menu-list .sidebar { display: none; }
-  body.show-catalog-sidebar .mobile-menu-list .sidebar { display: block !important; width: 100%; flex: none; box-shadow: none; border: none; padding: 0; background: transparent; margin-top: 10px; }
+  body.show-catalog-sidebar .mobile-menu-list .sidebar {
+    display: block !important; width: 100%; flex: none; animation: none;
+    background: transparent; border: none; box-shadow: none; padding: 14px 0 0; margin-top: 10px;
+    border-top: 1px solid #DCE8F5; border-radius: 0;
+  }
+  .mobile-menu-list .sidebar h3 { padding: 0 6px; font-size: 12px; color: #6986A8; }
+  .mobile-menu-list .sidebar .filter-group { padding-bottom: 8px; margin-bottom: 12px; }
+  .mobile-menu-list .acc-cat-btn { padding: 11px 8px; font-size: 15px; border-radius: 10px; }
+  .mobile-menu-list .acc-cat-btn:hover { background: #E4EEF9; }
+  .mobile-menu-list .acc-plus-btn { width: 32px; height: 32px; font-size: 17px; }
+  .mobile-menu-list .acc-sub-btn { font-size: 13.5px; padding: 9px 12px; }
   @media (max-width: 680px) { .mobile-filter-toggle { display: none !important; } }
 
   /* 2. Основний контейнер */
@@ -558,9 +568,9 @@
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   body.catalog-mode .grid { grid-template-columns: repeat(4, 1fr); }
-  body.show-catalog-sidebar .grid { grid-template-columns: repeat(3, 1fr); }
+  body.show-catalog-sidebar .grid { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 1120px) {
-    .grid, body.show-catalog-sidebar .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid, body.show-catalog-sidebar .grid { grid-template-columns: repeat(3, 1fr); }
   }
 
   @media (max-width: 768px) {
@@ -1284,6 +1294,91 @@
       <a href="?view=reviews" class="mobile-menu-link" onclick="toggleMobileMenu(false); handleReviewsOpen(event);">Відгуки <span>→</span></a>
       <a href="?view=about" class="mobile-menu-link" onclick="toggleMobileMenu(false); handleAboutOpen(event);">Про нас <span>→</span></a>
 
+      <aside class="sidebar" id="sidebar">
+        <div class="filter-group">
+          <h3>Акції та пропозиції</h3>
+          <label>
+            <span class="label-left">
+              <input type="checkbox" id="saleOnlyFilter" onchange="renderProducts();"> Зі знижкою
+            </span>
+            <span class="promo-tag">%</span>
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h3>Каталог засобів</h3>
+
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Шампуні')">Шампуні</button>
+              <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-shampoo', this)">+</button>
+            </div>
+            <div class="acc-sublist" id="sub-shampoo">
+              <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Фарбоване волосся</button>
+              <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'нормального')">Шампунь для нормального типу шкіри</button>
+              <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'жирного')">Шампунь для жирного типу шкіри</button>
+              <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'зволожуючий')">Шампунь зволожуючий</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Кондиціонери')">Кондиціонери</button>
+              <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-cond', this)">+</button>
+            </div>
+            <div class="acc-sublist" id="sub-cond"></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Маски')">Маски</button>
+              <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-masks', this)">+</button>
+            </div>
+            <div class="acc-sublist" id="sub-masks">
+              <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Пошкоджене')">Відновлення пошкодженого</button>
+              <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Сухе')">Інтенсивне зволоження</button>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист спрей')">Термозахист спрей</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Олійка для кінчиків')">Олійка для кінчиків</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Для фарбованого волосся')">Для фарбованого волосся</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Шампунь для жирного типу шкіри')">Шампунь для жирного типу шкіри</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Гребінець')">Гребінець</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист крем')">Термозахист крем</button>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-row">
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Пілінг для шкіри голови')">Пілінг для шкіри голови</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="reset-filters" onclick="resetFilters()">Скинути фільтри</button>
+      </aside>
+
       <div class="menu-contacts-card" id="menuContactsCard"></div>
     </div>
   </div>
@@ -1326,91 +1421,6 @@
   </button>
 
   <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="filter-group">
-        <h3>Акції та пропозиції</h3>
-        <label>
-          <span class="label-left">
-            <input type="checkbox" id="saleOnlyFilter" onchange="renderProducts();"> Зі знижкою
-          </span>
-          <span class="promo-tag">%</span>
-        </label>
-      </div>
-
-      <div class="filter-group">
-        <h3>Каталог засобів</h3>
-
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Шампуні')">Шампуні</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-shampoo', this)">+</button>
-          </div>
-          <div class="acc-sublist" id="sub-shampoo">
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'Фарбоване')">Фарбоване волосся</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'нормального')">Шампунь для нормального типу шкіри</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'жирного')">Шампунь для жирного типу шкіри</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Шампуні', 'зволожуючий')">Шампунь зволожуючий</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Кондиціонери')">Кондиціонери</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-cond', this)">+</button>
-          </div>
-          <div class="acc-sublist" id="sub-cond"></div>
-        </div>
-
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Маски')">Маски</button>
-            <button type="button" class="acc-plus-btn" onclick="toggleSublist('sub-masks', this)">+</button>
-          </div>
-          <div class="acc-sublist" id="sub-masks">
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Пошкоджене')">Відновлення пошкодженого</button>
-            <button type="button" class="acc-sub-btn" onclick="filterCategoryWithHair('Маски', 'Сухе')">Інтенсивне зволоження</button>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист спрей')">Термозахист спрей</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Олійка для кінчиків')">Олійка для кінчиків</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Для фарбованого волосся')">Для фарбованого волосся</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Шампунь для жирного типу шкіри')">Шампунь для жирного типу шкіри</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Гребінець')">Гребінець</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист крем')">Термозахист крем</button>
-          </div>
-        </div>
-        <div class="acc-item">
-          <div class="acc-row">
-            <button type="button" class="acc-cat-btn" onclick="filterByCategory('Пілінг для шкіри голови')">Пілінг для шкіри голови</button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="reset-filters" onclick="resetFilters()">Скинути фільтри</button>
-    </aside>
-
     <main class="content">
       <div class="quick-bar" id="quickFilterBar">
         <div class="results-row-bar">
@@ -3060,14 +3070,34 @@
     renderProducts();
   }
 
+  function showResultsAfterPick() {
+    toggleMobileMenu(false);
+    setTimeout(() => {
+      const t = document.getElementById('quickFilterBar');
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+    }, 80);
+  }
+
+  function buildBottomCats() {
+    const box = document.getElementById('bottomCats');
+    if (!box) return;
+    box.innerHTML = '';
+    document.querySelectorAll('#sidebar .acc-cat-btn').forEach(btn => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'bottom-cat-chip';
+      chip.textContent = btn.textContent.replace(/\s+/g, ' ').trim();
+      chip.addEventListener('click', () => btn.click());
+      box.appendChild(chip);
+    });
+  }
+
   function filterByCategory(cat) {
     activeCategoryFilter = cat;
     activeSubKeyword = '';
     document.getElementById('pageTitle').textContent = cat;
     renderProducts();
-    if (window.innerWidth <= 680) {
-      toggleMobileMenu(false);
-    }
+    showResultsAfterPick();
   }
 
   function filterCategoryWithHair(cat, keyword) {
@@ -3075,9 +3105,7 @@
     activeSubKeyword = keyword;
     document.getElementById('pageTitle').textContent = `${cat} — ${keyword}`;
     renderProducts();
-    if (window.innerWidth <= 680) {
-      toggleMobileMenu(false);
-    }
+    showResultsAfterPick();
   }
 
   function toggleSublist(id, btn) {
@@ -3357,6 +3385,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     renderMenuContacts();
+    buildBottomCats();
     loadDeliveryInfo();
     updateCartUI(false);
     renderProducts();
