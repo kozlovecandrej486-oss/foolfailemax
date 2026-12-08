@@ -442,7 +442,8 @@
   body.reviews-mode .full-hero-banner,
   body.price-mode .full-hero-banner,
   body.guide-mode .full-hero-banner,
-  body.about-mode .full-hero-banner {
+  body.about-mode .full-hero-banner,
+  body.gifts-mode .full-hero-banner {
     display: none;
   }
 
@@ -461,7 +462,11 @@
   body.about-mode #catalogTop > .breadcrumbs,
   body.about-mode #catalogTop > .catalog-header,
   body.about-mode #catalogTop > .mobile-filter-toggle,
-  body.about-mode #catalogTop > .layout {
+  body.about-mode #catalogTop > .layout,
+  body.gifts-mode #catalogTop > .breadcrumbs,
+  body.gifts-mode #catalogTop > .catalog-header,
+  body.gifts-mode #catalogTop > .mobile-filter-toggle,
+  body.gifts-mode #catalogTop > .layout {
     display: none;
   }
 
@@ -996,6 +1001,9 @@
   body.about-mode #kisaAboutSection {
     display: block;
   }
+  body.gifts-mode #kisaGiftsSection {
+    display: block;
+  }
   .info-page-top {
     display: flex;
     align-items: center;
@@ -1017,6 +1025,362 @@
   }
   .info-card-box p { margin: 0 0 12px; }
   .info-card-box p:last-child { margin-bottom: 0; }
+
+
+  /* Підвкладка в розділі Як підібрати догляд */
+  .guide-subtab-card {
+    max-width: 860px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #F9FCFF 0%, #EFF5FC 100%);
+    border: 1px solid #D5E4F3;
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.05);
+    overflow: hidden;
+  }
+  .guide-subtab-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #F7FAFE 0%, #E7F0FA 100%);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E3A5F;
+    text-align: left;
+    transition: background 0.2s ease;
+  }
+  .guide-subtab-btn:hover {
+    background: linear-gradient(135deg, #EEF5FD 0%, #DCE8F6 100%);
+  }
+  .guide-subtab-arrow {
+    font-size: 20px;
+    color: #5C82AE;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+  .guide-subtab-btn[aria-expanded="true"] .guide-subtab-arrow {
+    transform: rotate(180deg);
+  }
+  .guide-subtab-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .guide-subtab-inner {
+    padding: 24px 24px 28px;
+    border-top: 1px solid #DCE8F5;
+    color: #2E4D73;
+    line-height: 1.65;
+  }
+  .shampoo-intro {
+    background: #FFFFFF;
+    border: 1px solid #D5E4F3;
+    border-left: 4px solid #8CA8CF;
+    border-radius: 0 16px 16px 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .shampoo-intro h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    color: #1E3A5F;
+  }
+  .shampoo-intro p {
+    margin: 0;
+    font-size: 15.5px;
+  }
+  .shampoo-timeline {
+    position: relative;
+    padding-left: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .shampoo-timeline::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: linear-gradient(180deg, #B5CBE6 0%, #8CA8CF 100%);
+  }
+  .shampoo-step {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #D5E4F3;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.04);
+  }
+  .shampoo-step-num {
+    position: absolute;
+    left: -34px;
+    top: 18px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8CA8CF 0%, #6D8FB9 100%);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(109, 143, 185, 0.35);
+  }
+  .shampoo-step h3 {
+    margin: 0 0 8px;
+    font-size: 17.5px;
+    color: #1E3A5F;
+  }
+  .shampoo-step p {
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+  .shampoo-step p:last-child {
+    margin-bottom: 0;
+  }
+  .shampoo-step ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .shampoo-step ul:last-child {
+    margin-bottom: 0;
+  }
+  .shampoo-step li {
+    margin-bottom: 5px;
+    font-size: 15px;
+  }
+  .shampoo-note {
+    background: #F4F8FD;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 14px !important;
+    color: #46658A;
+  }
+  .shampoo-nuance-pill {
+    display: inline-block;
+    background: #E6EFF9;
+    color: #1E3A5F;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .shampoo-split {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 18px;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #D5E4F3;
+  }
+  .shampoo-photo-box {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #D5E4F3;
+    box-shadow: 0 8px 20px rgba(30, 58, 95, 0.1);
+    background: #F4F8FD;
+  }
+  .shampoo-photo-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .shampoo-rec-box {
+    margin-top: 24px;
+    background: linear-gradient(135deg, #EAF3FF 0%, #F8E8EE 100%);
+    border: 1px solid #D5E4F3;
+    border-left: 4px solid #E8648F;
+    border-radius: 18px;
+    padding: 20px 22px;
+    color: #2E4D73;
+  }
+  .shampoo-rec-box h3 {
+    margin: 0 0 8px;
+    font-size: 18.5px;
+    color: #1E3A5F;
+  }
+  .shampoo-rec-box p {
+    margin: 0 0 10px;
+    font-size: 15px;
+  }
+  .shampoo-rec-box p:last-child {
+    margin-bottom: 0;
+  }
+  .shampoo-rec-box a {
+    color: #C23A6B;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .guide-subtab-btn {
+      padding: 16px 18px;
+      font-size: 16px;
+    }
+    .guide-subtab-inner {
+      padding: 18px 14px 22px;
+    }
+    .shampoo-timeline {
+      padding-left: 28px;
+    }
+    .shampoo-timeline::before {
+      left: 10px;
+    }
+    .shampoo-step-num {
+      left: -28px;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+    }
+    .shampoo-step {
+      padding: 15px;
+    }
+    .shampoo-split {
+      grid-template-columns: 1fr;
+    }
+    .shampoo-photo-box {
+      max-width: 280px;
+      margin: 4px auto 0;
+    }
+  }
+
+  /* Про нас — сторінка майстра */
+  .about-wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 34px; }
+  .about-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+  .about-row-reverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .about-row-reverse .about-photo { order: 2; }
+  .about-photo {
+    margin: 0; position: relative; border-radius: 28px;
+    box-shadow: 0 18px 44px rgba(30, 58, 95, 0.16);
+    background: linear-gradient(180deg, #F2F7FD 0%, #E2ECF8 100%);
+  }
+  .about-photo::before {
+    content: ""; position: absolute; inset: 14px -14px -14px 14px; z-index: -1;
+    border-radius: 28px; background: linear-gradient(135deg, #CFE0F5 0%, #F4C3D2 100%);
+  }
+  .about-row-reverse .about-photo::before { inset: 14px 14px -14px -14px; }
+  .about-photo img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: center 30%; display: block; border-radius: 28px; }
+  .about-text { color: #2E4D73; font-size: 16px; line-height: 1.75; }
+  .about-text p { margin: 0 0 14px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-eyebrow {
+    display: inline-block; margin-bottom: 14px; padding: 5px 14px; border-radius: 999px;
+    background: #E6EFF9; color: #3D6799; font-size: 12px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  }
+  .about-lead { font-size: 19px; line-height: 1.6; color: #1E3A5F; font-weight: 500; }
+  .about-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+  .about-fact {
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px 8px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, #FFFDF6 0%, #FFF6DD 100%);
+    border: 1.5px solid #E7C56A;
+    box-shadow: 0 0 0 3px rgba(231, 197, 106, 0.14), 0 4px 14px rgba(214, 170, 60, 0.22);
+  }
+  .about-fact::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    animation: achShine 4.5s ease-in-out infinite;
+  }
+  @keyframes achShine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .about-fact-ico {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #F6D77E 0%, #E2B546 100%); color: #FFFFFF; font-size: 16px;
+    box-shadow: inset 0 -2px 0 rgba(150, 100, 10, 0.25);
+  }
+  .about-fact-body { display: flex; flex-direction: column; line-height: 1.2; }
+  .about-fact-body b { font-size: 16px; font-weight: 800; color: #6B4A0E; }
+  .about-fact-body small { font-size: 12px; color: #9A7A38; }
+  .about-callout {
+    padding: 22px 24px; border-radius: 16px; line-height: 1.75; font-size: 15.5px; color: #3F4A5C;
+    background: #FAFCFF; border: 1px solid #D5E4F3; border-left: 3px solid #E8648F;
+  }
+  .about-callout p { margin: 0 0 12px; }
+  .about-callout-title { font-size: 16px; font-weight: 700; color: #1E3A5F; margin-bottom: 8px; }
+  .about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .about-btn {
+    display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 999px;
+    border: 1.5px solid #E8648F; background: #FFFFFF; color: #C23A6B; font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  .about-btn:hover { background: #FFF0F5; transform: translateY(-1px); text-decoration: none !important; }
+  .about-btn-primary { background: #E8648F; color: #FFFFFF; }
+  .about-btn-primary:hover { background: #D6537F; }
+  .about-quote {
+    padding: 16px 20px; border-radius: 18px; background: linear-gradient(135deg, #EAF3FF 0%, #E6E4FF 100%);
+    border-left: 4px solid #6C7CE6; color: #34406B; font-weight: 600; font-size: 17px;
+  }
+  .about-closing {
+    text-align: center; padding: 34px 20px; border-radius: 26px; color: #1E3A5F;
+    background: linear-gradient(135deg, #E6EFF9 0%, #F8E4EC 100%); border: 1px solid #D5E4F3;
+  }
+  .about-closing p { margin: 0 0 6px; font-size: 16px; }
+  .about-closing strong { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 500; }
+  @media (max-width: 820px) {
+    .about-wrap { gap: 26px; }
+    .about-row, .about-row-reverse { grid-template-columns: 1fr; gap: 28px; }
+    .about-row-reverse .about-photo { order: 0; }
+    .about-photo { max-width: 460px; width: calc(100% - 14px); margin: 0 auto; }
+    .about-photo img { aspect-ratio: 4 / 5; }
+    .about-text { font-size: 15.5px; }
+    .about-lead { font-size: 17.5px; }
+    .about-callout { padding: 18px 16px; }
+    .about-closing strong { font-size: 22px; }
+    .about-btn { width: 100%; }
+  }
+
+  /* Подарунки — трохи простіше, ближче до попереднього варіанту, адаптивно для мобілки й ПК */
+  .gifts-stage { position: relative; max-width: 860px; margin: 0 auto; padding: 4px 56px 12px; }
+  .gifts-card {
+    position: relative; z-index: 1; max-width: 720px; margin: 22px auto 0; padding: 26px 30px;
+    border-radius: 22px; background: linear-gradient(180deg, #F9FCFF 0%, #EFF5FC 100%);
+    border: 1px solid #D5E4F3; box-shadow: 0 8px 24px rgba(30, 58, 95, 0.05);
+    color: #2E4D73; font-size: 15.5px; line-height: 1.72;
+  }
+  .gifts-card p { margin: 0 0 12px; }
+  .gifts-card p:last-child { margin-bottom: 0; }
+  .gifts-highlight {
+    padding: 12px 16px; border-radius: 14px; background: #EAF2FB; border-left: 3.5px solid #8CA8CF;
+    color: #1E3A5F; font-weight: 600;
+  }
+  .gifts-end { text-align: center; font-weight: 700; color: #1E3A5F; font-size: 16px; padding-top: 4px; }
+  .gh {
+    position: absolute; top: 0; z-index: 0; width: 1px; height: var(--len, 68px);
+    background: linear-gradient(180deg, rgba(140, 168, 207, 0.12), rgba(140, 168, 207, 0.36));
+    transform-origin: top center; animation: giftSwing 5.2s ease-in-out infinite; animation-delay: var(--d, 0s);
+    opacity: 0.72;
+  }
+  .gh.l { left: var(--o, 16px); }
+  .gh.r { right: var(--o, 16px); }
+  .gh span { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-size: var(--fs, 24px); line-height: 1; }
+  @keyframes giftSwing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @media (max-width: 820px) {
+    .gifts-stage { padding: 0 0 12px; }
+    .gifts-card { margin-top: 40px; padding: 20px 18px; font-size: 14.5px; border-radius: 18px; }
+    .gh { left: var(--mx, 12%) !important; right: auto !important; height: var(--mlen, 24px); }
+    .gh span { font-size: 19px; bottom: -15px; }
+  }
+
+  /* Картка «Про нас» у меню */
+  .menu-about-card {
+    display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 12px; border-radius: 14px;
+    background: #FFFFFF; border: 1px solid #D5E4F3; color: #2E4D73;
+  }
+  .menu-about-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 25%; flex-shrink: 0; background: #F2F7FD; }
+  .menu-about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .menu-about-text strong { font-size: 15px; color: #1E3A5F; }
+  .menu-about-text small { font-size: 12.5px; line-height: 1.3; color: #6B829F; }
+  .menu-about-arrow { font-size: 18px; color: #6986A8; }
 
   /* 5. Висувний кошик */
   .overlay {
@@ -1244,7 +1608,6 @@
     <a href="?view=guide" id="navGuideLink" onclick="handleGuideOpen(event)">Як підібрати догляд</a>
     <a href="?view=price" id="navPriceLink" onclick="handlePriceOpen(event)">Price</a>
     <a href="?view=reviews" id="navReviewsLink" onclick="handleReviewsOpen(event)">Відгуки</a>
-    <a href="?view=about" id="navAboutLink" onclick="handleAboutOpen(event)">Про нас</a>
   </nav>
 
   <div class="header-right">
@@ -1292,7 +1655,6 @@
       <a href="?view=guide" class="mobile-menu-link" onclick="toggleMobileMenu(false); handleGuideOpen(event);">Як підібрати догляд <span>→</span></a>
       <a href="?view=price" class="mobile-menu-link" onclick="toggleMobileMenu(false); handlePriceOpen(event);">Price <span>→</span></a>
       <a href="?view=reviews" class="mobile-menu-link" onclick="toggleMobileMenu(false); handleReviewsOpen(event);">Відгуки <span>→</span></a>
-      <a href="?view=about" class="mobile-menu-link" onclick="toggleMobileMenu(false); handleAboutOpen(event);">Про нас <span>→</span></a>
 
       <aside class="sidebar" id="sidebar">
         <div class="filter-group">
@@ -1379,6 +1741,24 @@
         <button type="button" class="reset-filters" onclick="resetFilters()">Скинути фільтри</button>
       </aside>
 
+      <a href="?view=about" class="menu-about-card" onclick="toggleMobileMenu(false); handleAboutOpen(event);">
+        <img class="menu-about-avatar" id="menuAboutAvatar" alt="Наталія, майстер KISA">
+        <span class="menu-about-text">
+          <strong>Про нас</strong>
+          <small>Познайомтесь з майстром Наталією</small>
+        </span>
+        <span class="menu-about-arrow">→</span>
+      </a>
+
+      <a href="?view=gifts" class="menu-about-card" onclick="toggleMobileMenu(false); handleGiftsOpen(event);">
+        <span class="menu-about-avatar" style="display:inline-flex;align-items:center;justify-content:center;font-size:20px;background:#F4F8FD;">🎁</span>
+        <span class="menu-about-text">
+          <strong>Подарунки</strong>
+          <small>Розіграші для клієнтів</small>
+        </span>
+        <span class="menu-about-arrow">→</span>
+      </a>
+
       <div class="menu-contacts-card" id="menuContactsCard"></div>
     </div>
   </div>
@@ -1440,9 +1820,185 @@
       <h1 style="margin:0;">Як підібрати догляд</h1>
       <button type="button" class="back-home-btn" onclick="handleHomeClick()">← Повернутись до догляду</button>
     </div>
-    <div class="info-card-box">
-      <p><strong>Розділ у розробці.</strong> Тут згодом додамо підказки та підбір догляду під тип шкіри голови і стан волосся.</p>
-      <p>А поки що можна написати Наталії в Telegram — допоможе підібрати засоби індивідуально.</p>
+
+    <div class="guide-subtab-card">
+      <button type="button" class="guide-subtab-btn" onclick="toggleShampooSubtab(this)" aria-expanded="false" aria-controls="shampooSubtabPanel">
+        <span>🧴 Як підібрати шампунь самостійно</span>
+        <span class="guide-subtab-arrow">▾</span>
+      </button>
+
+      <div class="guide-subtab-panel" id="shampooSubtabPanel">
+        <div class="guide-subtab-inner">
+          <div class="shampoo-intro">
+            <h2>Як правильно підібрати шампунь для волосся? 🧴</h2>
+            <p>Насамперед ми орієнтуємося не на довжину волосся, а саме на тип шкіри голови та частоту миття.</p>
+          </div>
+
+          <div class="shampoo-timeline">
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">1</div>
+              <h3>1. Якщо ви миєте волосся щодня або через день</h3>
+              <p><strong>Вам варто шукати шампунь:</strong></p>
+              <ul>
+                <li>Для жирного типу шкіри голови.</li>
+                <li>Для щоденного миття.</li>
+              </ul>
+              <p class="shampoo-note">Це актуально, якщо шкіра голови швидко виділяє себум і волосся біля коренів швидко стає жирним.</p>
+            </div>
+
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">2</div>
+              <h3>2. Якщо ви миєте волосся раз на 3–4 дні або рідше</h3>
+              <p><strong>Звертайте увагу на шампуні:</strong></p>
+              <ul>
+                <li>Для нормального типу шкіри голови.</li>
+                <li>Зволожувальні шампуні.</li>
+                <li>Шампуні для пошкодженого волосся, якщо вони відповідають потребам вашої шкіри голови.</li>
+              </ul>
+            </div>
+
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">3</div>
+              <h3>3. Якщо ви миєте волосся приблизно раз на тиждень</h3>
+              <p>Звертайте увагу на зволожувальні шампуні, у складі яких є компоненти для підтримки зволоженості шкіри голови.</p>
+            </div>
+
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">4</div>
+              <h3>4. Якщо ви фарбуєте волосся</h3>
+              <span class="shampoo-nuance-pill">Тут є окремий нюанс!</span>
+              <p>Вам може знадобитися шампунь для фарбованого волосся, який допомагає зберігати насиченість кольору.</p>
+
+              <div class="shampoo-split">
+                <div>
+                  <p><strong>Але додатково враховуємо тип шкіри голови:</strong></p>
+                  <ul>
+                    <li><strong>Жирна шкіра голови + фарбоване волосся:</strong> бажано мати два шампуні — для жирної шкіри голови та для фарбованого волосся.</li>
+                    <li><strong>Нормальна шкіра голови + фарбоване волосся:</strong> достатньо одного шампуню для фарбованого волосся, якщо він підходить вашій шкірі голови.</li>
+                  </ul>
+                </div>
+
+                <figure class="shampoo-photo-box">
+                  <img src="images/photo_2026-12-08_12-42-02.jpg" alt="Шампуні BRAÉ Blonde Repair для фарбованого волосся" loading="lazy">
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="shampoo-rec-box">
+            <h3>🤍 Моя головна рекомендація</h3>
+            <p>Завжди починайте підбір шампуню саме зі шкіри голови. Адже шампунь ми підбираємо насамперед для очищення шкіри, а вже догляд за довжиною — окрема історія.</p>
+            <p>Якщо сумніваєтеся у виборі, напишіть мені в <a href="https://t.me/keratiolevsk_nata" target="_blank" rel="noopener noreferrer">Telegram (@keratiolevsk_nata)</a>. Я допоможу підібрати засоби, які відповідатимуть потребам саме вашого волосся!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-subtab-card" style="margin-top: 16px;">
+      <button type="button" class="guide-subtab-btn" onclick="toggleGuideSubtab('lengthSubtabPanel', this)" aria-expanded="false" aria-controls="lengthSubtabPanel">
+        <span>✨ Як підібрати догляд по довжині волосся</span>
+        <span class="guide-subtab-arrow">▾</span>
+      </button>
+
+      <div class="guide-subtab-panel" id="lengthSubtabPanel">
+        <div class="guide-subtab-inner">
+          <div class="shampoo-intro">
+            <h2>Як підібрати догляд для довжини волосся? 🤍</h2>
+            <p>Після шампуню ми завжди наносимо на довжину волосся один із засобів: кондиціонер, бальзам або маску.</p>
+            <p style="margin-top: 8px;">Тобто після кожного миття ми обов’язково чимось закриваємо довжину волосся. А вже сам засіб обираємо відповідно до його стану та потреб.</p>
+          </div>
+
+          <div class="shampoo-timeline">
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">1</div>
+              <h3>1. Якщо у вас здорове, нормальне волосся</h3>
+              <div class="shampoo-split">
+                <div>
+                  <p><strong>Обирайте розгладжувальні засоби:</strong></p>
+                  <ul>
+                    <li>Розгладжувальну маску.</li>
+                    <li>Розгладжувальний кондиціонер.</li>
+                    <li>Розгладжувальний бальзам.</li>
+                  </ul>
+                  <p>Вони допоможуть зробити волосся більш гладеньким, слухняним, м’яким та блискучим.</p>
+                </div>
+                <figure class="shampoo-photo-box">
+                  <img src="images/photo_2026-12-08_12-52-31.jpg" alt="Розгладжувальний догляд для здорового нормального волосся" loading="lazy">
+                </figure>
+              </div>
+            </div>
+
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">2</div>
+              <h3>2. Якщо волосся сухе, сплутується або має посічені кінчики</h3>
+              <div class="shampoo-split">
+                <div>
+                  <p>Тут наша основна задача — додати волоссю зволоження та полегшити розчісування.</p>
+                  <p><strong>Обирайте:</strong></p>
+                  <ul>
+                    <li>Зволожувальні маски.</li>
+                    <li>Зволожувальні кондиціонери.</li>
+                    <li>Бальзами для сухого та пошкодженого волосся.</li>
+                  </ul>
+                </div>
+                <figure class="shampoo-photo-box">
+                  <img src="images/photo_2026-12-08_12-52-43.jpg" alt="Зволожувальний догляд для сухого та пошкодженого волосся" loading="lazy">
+                </figure>
+              </div>
+            </div>
+
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">3</div>
+              <h3>3. Як правильно обрати термозахист?</h3>
+              <div class="shampoo-split">
+                <div>
+                  <p>Термозахист також підбираємо відповідно до стану волосся.</p>
+                  <p><strong>Якщо волосся здорове, не плутається та не має вираженої сухості:</strong></p>
+                  <p>Вам цілком підійде легкий термозахист у форматі спрею.</p>
+                  <p><strong>Якщо волосся сухе, сплутується, посічене або пошкоджене:</strong></p>
+                  <p>Моя рекомендація — звернути увагу на професійний термозахист у форматі крему.</p>
+                  <p class="shampoo-note">Такі засоби не обов’язково обтяжують або жирнять волосся. Правильно підібраний кремовий термозахист допомагає додатково пом’якшити волосся, полегшити розчісування та захистити його під час термічного укладання.</p>
+                </div>
+                <figure class="shampoo-photo-box">
+                  <img src="images/photo_2026-12-08_12-52-51.jpg" alt="Термозахист для волосся — спрей та крем" loading="lazy">
+                </figure>
+              </div>
+            </div>
+
+            <div class="shampoo-step">
+              <div class="shampoo-step-num">4</div>
+              <h3>4. Навіщо потрібна олійка для волосся?</h3>
+              <div class="shampoo-split">
+                <div>
+                  <p>Тут орієнтуємося насамперед на довжину волосся.</p>
+                  <ul>
+                    <li><strong>Коротке волосся або каре:</strong> олійка не є обов’язковим засобом у вашому догляді.</li>
+                    <li><strong>Волосся від плечей і нижче:</strong> рекомендую додати олійку до свого домашнього догляду.</li>
+                  </ul>
+                  <p><strong>Олійка допомагає:</strong></p>
+                  <ul>
+                    <li>Додатково захищати довжину та кінчики.</li>
+                    <li>Зменшувати сплутування волосся.</li>
+                    <li>Робити кінчики більш гладенькими та доглянутими.</li>
+                    <li>Зменшувати втрату вологи та захищати волосся від зовнішніх факторів.</li>
+                    <li>Допомагати зберігати красу та насиченість кольору.</li>
+                  </ul>
+                  <p class="shampoo-note">Також це додатковий догляд, який особливо актуальний для довгого волосся та кінчиків, що найбільше піддаються пошкодженню.</p>
+                </div>
+                <figure class="shampoo-photo-box">
+                  <img src="images/photo_2026-12-08_12-52-59.jpg" alt="Олійка для довжини та кінчиків волосся" loading="lazy">
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="shampoo-rec-box">
+            <h3>🤍 Моя порада</h3>
+            <p>Не потрібно купувати всі засоби підряд. Найважливіше — розуміти потреби свого волосся та підбирати догляд відповідно до його стану.</p>
+            <p>Моя задача в KISA — допомогти вам зібрати не просто красиву поличку з баночками, а дійсно робочий догляд, який буде приносити вашому волоссю користь!</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1479,12 +2035,75 @@
       <h1 style="margin:0;">Про нас</h1>
       <button type="button" class="back-home-btn" onclick="handleHomeClick()">← Повернутись до догляду</button>
     </div>
-    <div class="info-card-box">
-      <p>Раді вітати вас у магазині <strong>Kisa hair care &amp; beauty</strong>!</p>
-      <p>Наш магазин створений як для майстрів, так і для клієнтів, де кожен з вас зможе обрати для себе домашній догляд, аксесуари або засоби для відновлення та краси волосся.</p>
-      <p>Майстер Наталія із задоволенням проконсультує вас з будь-якого питання і допоможе підібрати індивідуально ту продукцію, яка вам потрібна.</p>
+
+    <div class="about-wrap">
+      <div class="about-row">
+        <figure class="about-photo">
+          <img id="aboutPhoto1" alt="Наталія Хлань — майстер KISA">
+        </figure>
+        <div class="about-text">
+          <span class="about-eyebrow">KISA hair care &amp; beauty</span>
+          <p class="about-lead">Всім привіт! Мене звати <strong>Хлань Наталія</strong>. Я майстер з реконструкції та модифікації волосся, працюю у цій сфері понад 5 років і маю великий досвід, а також чудову базу постійних клієнтів у місті Олевськ.</p>
+          <div class="about-facts">
+            <div class="about-fact"><span class="about-fact-ico">★</span><span class="about-fact-body"><b>5+ років</b><small>досвіду роботи</small></span></div>
+            <div class="about-fact"><span class="about-fact-ico">♦</span><span class="about-fact-body"><b>Олевськ</b><small>працюю в місті</small></span></div>
+          </div>
+          <p>Я дуже рада вітати вас на сторінці свого бренду <strong>KISA</strong>!</p>
+          <p>Цей сайт я створила для того, щоб вам було зручно обирати догляд за волоссям у будь-який час. Уявіть: вечір, ви відпочиваєте, нікуди не поспішаєте, переглядаєте улюблені засоби та з задоволенням підбираєте щось для краси й здоров’я свого волосся.</p>
+          <p>Я зібрала для вас багато різноманітного догляду та улюблені бренди, які вже давно полюбилися моїм клієнтам.</p>
+        </div>
+      </div>
+
+      <div class="about-callout">
+        <div class="about-callout-title">Важливий момент!</div>
+        <p>Якщо ви бачите на сайті свій улюблений бренд, але не знаходите конкретний засіб, це не означає, що його немає в продажу. Просто не весь асортимент ще доданий на сайт. Ви завжди можете написати мені особисто, дізнатися ціну або замовити потрібний продукт. Також хочу наголосити, що за понад 5 років роботи я здобула великий досвід не лише в процедурах, а й у підборі домашнього догляду.</p>
+        <p>Якщо ви губитеся серед великої кількості засобів і не знаєте, що саме підійде вашому волоссю, — пишіть мені в Telegram <a href="https://t.me/keratiolevsk_nata" target="_blank" rel="noopener noreferrer" style="color:#C23A6B;font-weight:700;text-decoration:underline;">@keratiolevsk_nata</a>. Я з радістю допоможу!</p>
+        <div class="about-actions">
+          <a class="about-btn about-btn-primary" id="aboutTelegramBtn" href="https://t.me/keratiolevsk_nata" target="_blank" rel="noopener noreferrer">Написати в Telegram (@keratiolevsk_nata)</a>
+        </div>
+      </div>
+
+      <div class="about-row about-row-reverse">
+        <figure class="about-photo">
+          <img id="aboutPhoto2" alt="Засоби для догляду за волоссям KISA">
+        </figure>
+        <div class="about-text">
+          <p>За роки роботи я мала можливість познайомитися з величезною кількістю різних типів волосся. Мої подруги, знайомі та клієнти мають абсолютно різну структуру, стан і потреби волосся. Саме завдяки цьому досвіду я добре розумію, як працюють різні засоби та кому їх краще рекомендувати.</p>
+          <p class="about-quote">Моя головна мета — допомогти вам обрати саме той догляд, який буде потрібен вашому волоссю, а не просто продати чергову баночку.</p>
+          <p>Хочу, щоб кожна ваша покупка була вдалою, кожен засіб приносив задоволення, а гроші витрачалися з користю!</p>
+        </div>
+      </div>
+
+      <div class="about-closing">
+        <p>Дякую, що ви тут.</p>
+        <strong>Ласкаво просимо у світ KISA! 🤍</strong>
+      </div>
     </div>
   </section>
+
+  <!-- Вкладка Подарунки -->
+  <section class="info-page-section" id="kisaGiftsSection">
+    <div class="breadcrumbs">Головна / Подарунки</div>
+    <div class="info-page-top">
+      <h1 style="margin:0;">Подарунки</h1>
+      <button type="button" class="back-home-btn" onclick="handleHomeClick()">← Повернутись до догляду</button>
+    </div>
+
+    <div class="gifts-stage">
+      <div class="gh l" style="--o:16px;--len:64px;--mx:12%;--mlen:24px;--d:0s"><span>🎁</span></div>
+      <div class="gh l" style="--o:42px;--len:145px;--mx:30%;--mlen:32px;--d:-1.4s;--fs:20px"><span>🎀</span></div>
+      <div class="gh r" style="--o:18px;--len:76px;--mx:72%;--mlen:26px;--d:-0.8s"><span>🎀</span></div>
+      <div class="gh r" style="--o:44px;--len:155px;--mx:88%;--mlen:20px;--d:-2s;--fs:20px"><span>🎁</span></div>
+
+      <div class="gifts-card">
+        <p>У KISA час від часу проходять невеликі розіграші серед клієнтів, які замовляли догляд на сайті.</p>
+        <p class="gifts-highlight">Разом із замовленням ви отримуєте свій номер, який бере участь у розіграші подарунків.</p>
+        <p>Розіграші проводяться приблизно раз на місяць або раз на три місяці серед тих, хто оформлював замовлення.</p>
+        <p class="gifts-end">Дякуємо, що обираєте догляд у KISA 🤍</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
@@ -1584,6 +2203,7 @@
         <h4>Інформація</h4>
         <ul>
           <li><a href="?view=about" onclick="handleAboutOpen(event)">Про нас</a></li>
+          <li><a href="?view=gifts" onclick="handleGiftsOpen(event)">Подарунки</a></li>
           <li><a href="?view=guide" onclick="handleGuideOpen(event)">Як підібрати догляд</a></li>
           <li><a href="?view=reviews" onclick="handleReviewsOpen(event)">Відгуки</a></li>
         </ul>
@@ -1612,6 +2232,22 @@
     instagramHandle: "kisa.haircare",
     instagramUrl: "https://instagram.com/"
   };
+
+  // Фото для вкладки «Про нас»: щоб замінити, впишіть тут іншу назву файлу з папки images
+  const ABOUT_IMAGES = {
+    photo1: "images/photo_2026-12-08_11-46-55.jpg",
+    photo2: "images/photo_2026-12-08_11-47-02.jpg"
+  };
+
+  function syncAboutPage() {
+    const set = (id, src) => { const el = document.getElementById(id); if (el) el.src = src; };
+    set('aboutPhoto1', ABOUT_IMAGES.photo1);
+    set('aboutPhoto2', ABOUT_IMAGES.photo2);
+    set('menuAboutAvatar', ABOUT_IMAGES.photo1);
+
+    const tg = document.getElementById('aboutTelegramBtn');
+    if (tg) tg.href = `https://t.me/${SHOP_CONTACTS.telegramUsername}`;
+  }
 
   const PRICE_SHEET_IMAGES = [
     "images/photo_2026-12-02_14-40-22.jpg",
@@ -1669,8 +2305,8 @@
       id: 'p2', brand: 'MAIS LABORATORY', category: 'Для фарбованого волосся', hairType: ['Фарбоване'], scalp: ['Фарбоване'], badge: '',
       name: `VITAEL Colored Hair Acidifyng Mask Маска для фарбованого волосся`,
       shortDesc: `Маска для фарбованого волосся.`,
-      fullDesc: `Vitael Colored Hair Mask — маска для фарбованого волосся, створена для додаткового догляду за довжиною після фарбування.`,
-      usage: `Після миття шампунем нанесіть маску на вологе волосся по довжині, витримайте кілька хвилин та змийте водою.`,
+      fullDesc: `Vitael Colored Hair Mask — маска для фарбованого волосся, створена для додаткового догляду за довжиною після фарбування. Засіб допомагає підтримувати м'якість, гладкість і доглянутий вигляд волосся, а також робить його більш слухняним. Маска підходить для регулярного догляду за фарбованим волоссям, яке потребує додаткового кондиціонування. Кремова текстура рівномірно розподіляється по довжині, допомагає полегшити розчісування та підтримувати комфортний стан волосся після миття. Переваги: - для фарбованого волосся; - допомагає підтримувати доглянутий вигляд волосся; - сприяє м'якості та гладкості; - допомагає полегшити розчісування; - робить волосся більш слухняним; - підходить для регулярного догляду; - кремова текстура; - зручний формат для домашнього використання; - підходить для догляду за довжиною та кінчиками; - об'єм — 250 мл. Спосіб використання: Після миття шампунем нанесіть необхідну кількість маски на вологе волосся по довжині, приділяючи особливу увагу кінчикам. Залиште на кілька хвилин, після чого ретельно змийте водою. Використовуйте 1–2 рази на тиждень або за потреби.`,
+      usage: `Підходить для дівчат, у яких: • Меліроване волосся • Освітлене волосся • Фарбоване волосся • Хімічно оброблене волосся • Волосся після процедур випрямлення. Засіб забезпечує максимальне зволоження, допомагає покращити стан волосся та робить його більш м’яким і гладеньким. Має приємний, ненав’язливий аромат. Легко обтяжує волосся, тому особливо добре підійде тим, кому потрібен більш дисциплінований вигляд волосся без зайвої пухнастості.`,
       image: 'images/photo_2026-11-27_18-39-02.jpg', images: ['images/photo_2026-11-27_18-39-02.jpg'],
       variants: [{ volume: '500 мл', price: 950 }, { volume: '250 мл', price: 700 }]
     },
@@ -1678,8 +2314,11 @@
       id: 'p3', brand: 'VITAEL', category: 'Для фарбованого волосся', tag: 'bestseller', badge: '',
       name: `eXtremo Total Protector Molecular Plex Shampoo`,
       shortDesc: `Шампунь для фарбованого волосся.`,
-      fullDesc: `Для фарбованого, освітленого та пошкодженого волосся.`,
-      usage: `Нанесіть на вологу шкіру голови, спіньте та змийте.`,
+      fullDesc: `Кому підходить шампунь?
+Для дівчат, які регулярно фарбують або освітлюють волосся, мають пошкоджене, ослаблене волосся, а також волосся, яке піддавалося хімічним процедурам.
+Особливо підійде тим, хто миє голову нечасто — раз на 3 дні або навіть раз на тиждень.
+Не рекомендую для жирного типу шкіри голови, який потребує частого миття та глибшого очищення.`,
+      usage: `Цей шампунь також можна використовувати дівчатам, які миють голову щодня, але в такому випадку рекомендую чергувати його із шампунем для жирного типу шкіри голови. Наприклад: одне миття — цим шампунем, наступне — шампунем для жирної шкіри голови.`,
       image: 'images/photo_2026-11-27_18-40-10.jpg', images: ['images/photo_2026-11-27_18-40-10.jpg'],
       variants: [{ volume: '500 мл', price: 700 }]
     },
@@ -1687,8 +2326,8 @@
       id: 'p4', brand: 'PANTOGAR', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Balance Shampoo Балансуючий шампунь для жирної шкіри голови`,
       shortDesc: `Для тих хто миє волосся кожного дня або через день.`,
-      fullDesc: `Балансувальний шампунь для жирного типу шкіри голови.`,
-      usage: `Для щоденного або регулярного миття.`,
+      fullDesc: `Балансувальний шампунь для жирного типу шкіри голови. Підходить дівчатам, які миють волосся щодня, через день або раз на два дні. ✨ Зменшує жирність шкіри голови. ✨ М’яко, але ефективно очищує. ✨ Допомагає підтримувати відчуття свіжості та чистоти волосся. ✨ Має приємний, ненав’язливий аромат. Ідеальний варіант для тих, хто хоче довше насолоджуватися відчуттям чистої та свіжої шкіри голови!`,
+      usage: `Для тих, хто миє волосся кожного дня або через день.`,
       image: 'images/photo_2026-11-27_18-27-22.jpg', images: ['images/photo_2026-11-27_18-27-22.jpg'],
       variants: [{ volume: '250 мл', price: 560 }]
     },
@@ -1696,8 +2335,8 @@
       id: 'p5', brand: 'SCALP PRO', category: 'Маски', hairType: ['Жирне'], scalp: ['Жирна'], tag: 'all', badge: '',
       name: `Hair mask SILICONE-LIPID step 3 Силіконово-ліпідна маска для волосся`,
       shortDesc: `Силіконово-ліпідна маска для волосся.`,
-      fullDesc: `Для сухого, пористого, ламкого та пошкодженого волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Маска створена спеціально для сухого, пористого, ламкого та пошкодженого волосся. Вона допомагає відновити гідроліпідний баланс, згладити кутикулу, повернути волоссю м’якість, еластичність і красивий блиск. Що робить маска? • Інтенсивно пом’якшує та розгладжує волосся. • Допомагає зменшити ламкість і сухість. • Полегшує розчісування та укладання. • Допомагає утримувати вологу всередині волосся. • Підтримує оптимальний рівень pH. • Допомагає стабілізувати колір після фарбування та освітлення. • Підходить для завершального етапу процедур реконструкції волосся. У складі потужний комплекс активних компонентів: • Кераміди — для підтримки захисного бар’єра волосся. • Амінокислотний комплекс — для покращення стану та якості волосся. • Рослинний кондиціонуючий комплекс — для гладкості та м’якості. • Олії кокоса, аргани та ши — для живлення, пом’якшення та блиску.`,
+      usage: `Особливо рекомендую для волосся після фарбування, освітлення, кератину, ботоксу та інших процедур реконструкції. Обтяжує волосся!`,
       image: 'images/photo_2026-11-27_18-20-50.jpg', images: ['images/photo_2026-11-27_18-20-50.jpg'],
       variants: [{ volume: '250 мл', price: 960 }, { volume: '500 мл', price: 1800 }, { volume: '1000 мл', price: 2800 }]
     },
@@ -1705,8 +2344,8 @@
       id: 'p6', brand: 'SILK LAB', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене'], scalp: ['Нормальна'], tag: 'all', badge: '',
       name: `Флюїд-кристали для кінчиків Blue Drop`,
       shortDesc: `Відновлююча олійка для волосся.`,
-      fullDesc: `Додає блиску, розгладжує та полегшує розчісування.`,
-      usage: `Наносьте на сухі кінчики та довжину.`,
+      fullDesc: `Amore Oil — олія жожоби для миттєвого ефекту 💗 ✨ Що робить олійка: ● Миттєво додає волоссю красивого блиску. ● Розгладжує волосся та прибирає пухнастість. ● Зменшує сплутаність, полегшує розчісування. ● Візуально склеює посічені кінчики та пом’якшує їх. ● Робить волосся більш гладеньким, шовковистим і доглянутим. ● Надає волоссю приємного аромату, який збирає компліменти від оточуючих. 🥰`,
+      usage: `✨ Що робить олійка: • Миттєво додає волоссю красивого блиску. • Розгладжує волосся та прибирає пухнастість. • Зменшує сплутаність, полегшує розчісування. • Візуально склеює посічені кінчики та пом’якшує їх. • Робить волосся більш гладеньким, шовковистим і доглянутим. • Надає волоссю приємного аромату, який збирає компліменти від оточуючих. 🥰`,
       image: 'images/photo_2026-11-27_18-22-15.jpg', images: ['images/photo_2026-11-27_18-22-15.jpg'],
       variants: [{ volume: '50 мл', price: 1320 }]
     },
@@ -1714,8 +2353,8 @@
       id: 'p7', brand: 'PANTOGAR', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Amore Oil Legendary oils — живильно-ліпідний комплекс олій`,
       shortDesc: `Відновлююча олійка для волосся`,
-      fullDesc: `Живильно-ліпідний комплекс олій для блиску та гладкості.`,
-      usage: `Наносити тільки на повністю сухе волосся, попередньо висушене феном.`,
+      fullDesc: `Amore Oil Legendary Oils — живильно-ліпідний комплекс олій. Об’єм: 50 мл. Спосіб застосування: Олійку наносимо виключно на сухе волосся, яке повністю висушене феном. 1. Спочатку розподіляємо невелику кількість засобу в долонях. 2. Наносимо на кінчики волосся. 3. Залишки засобу легкими рухами розподіляємо по довжині. Після нанесення обов’язково проходимося по кінчиках волосся холодним повітрям фена. ✨ Можна використовувати щодня, але важливо після кожного нанесення закріплювати догляд холодним повітрям фена. Не наносьте олійку на вологе волосся.`,
+      usage: `Наносити тільки на повністю сухе волосся, попередньо висушене феном. Розподіляти по довжині та на кінчики волосся. Можна використовувати щодня або після кожного миття голови. Після нанесення додатково просушити волосся феном на холодному повітрі. ✨`,
       image: 'images/photo_2026-11-27_18-24-59.jpg', images: ['images/photo_2026-11-27_18-24-59.jpg'],
       variants: [{ volume: '50 мл', price: 1380 }]
     },
@@ -1723,8 +2362,8 @@
       id: 'p8', brand: 'PANTOGAR', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Latinoil Chia Oil Hair Treatment відновлююча олія`,
       shortDesc: `Живильна олійка для відновлення`,
-      fullDesc: `З олією чіа, жожоба та вітаміном Е для м'якості та блиску.`,
-      usage: `Наносити на сухе волосся по довжині та кінчикам.`,
+      fullDesc: `Глибоке відновлення волосся за допомогою унікальної комбінації ефірних олій та корисних інгредієнтів (масло жожоба, олія чіа, вітамін Е). Зволожує кінчики волосся та попереджає посіченості, полегшує розчісування та придає блиск. Захищає волосся при сушінні феном, укладання плойкою та хімічної завивки. Надає глянцевого блиску. Має приємний аромат. Глибоко зволожує пошкоджене волосся, «запечатує» кінчики, що січуться, і зміцнює капілярні волокна. Масло захищає волосся перед випрямленням або укладанням, зменшує пушіння і ламкість, допомагає зафіксувати перманентне фарбування волосся, а також захищає під час освітлення.`,
+      usage: `Дівчата, окремо хочу виділити аромат цієї олійки! 😍 Вона просто неймовірно пахне! Коли наносите її на волосся, створюється враження, ніби від вас пахне дорогими, якісними парфумами. Аромат ніжного персика — яскраво виражений, але водночас дуже вишуканий, дорогий та приємний. І найголовніше — він довго залишається на волоссі.`,
       image: 'images/photo_2026-11-27_18-26-11.jpg', images: ['images/photo_2026-11-27_18-26-11.jpg'],
       variants: [{ volume: '60 мл', price: 1400 }, { volume: '12 мл', price: 550 }]
     },
@@ -1732,8 +2371,8 @@
       id: 'p9', brand: 'PANTOGAR', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VIART 7 in 1 термозахист`,
       shortDesc: `Термозахист`,
-      fullDesc: `Захищає волосся під час термоукладки та полегшує розчісування.`,
-      usage: `Розпиліть на вологе волосся перед укладкою.`,
+      fullDesc: `Переваги спрею: • захищає волосся від високих температур; • захищає волосся від впливу шкідливих УФ-променів; • забезпечує інтенсивне зволоження; • надає волоссю блиск і шовковистість; • зміцнює та ущільнює пошкоджені ділянки; • усуває пухнастість і кучерявість; • полегшує розчісування та укладання; • сприяє збереженню вологи; • не містить сульфатів, парабенів, глютену та мінеральних масел. Активні інгредієнти: • комплекс для захисту від термовпливу, лимонна кислота. Спосіб застосування: 1. Після миття віджати зайву вологу рушником; 2. Нанести невелику кількість спрею. 3. Розчесати волосся та приступити до укладання.`,
+      usage: `Термозахист має неймовірно приємний, легкий аромат, який зовсім не нав’язливий, а навпаки — ніжний і ненав’язливий на волоссі.`,
       image: 'images/photo_2026-11-27_18-31-37.jpg', images: ['images/photo_2026-11-27_18-31-37.jpg'],
       variants: [{ volume: '200 мл', price: 990 }]
     },
@@ -1741,8 +2380,8 @@
       id: 'p10', brand: 'PANTOGAR', category: 'Гребінець', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Tangle Teezer`,
       shortDesc: `Гребінець`,
-      fullDesc: `Дбайливо розплутує волосся без зайвого натягу.`,
-      usage: `Для щоденного розчісування.`,
+      fullDesc: `Розчіска, яка дбайливо розплутує волосся! 💗 М’яко розчісує волосся, не дере та не пошкоджує його під час розчісування. ✨ Чудово підходить для: • Густого волосся. • Посіченого та пошкодженого волосся. • Волосся, яке сильно плутається. • Дитячого волосся — також можна використовувати діткам. Є різні розміри: • Маленька — зручно брати із собою в сумочку. • Велика — для домашнього використання. Також є різні кольори. Обирайте на сайті або уточнюйте наявність у майстра Наталії ✨ Зручна, практична та ніжна до вашого волосся! 🩷.`,
+      usage: `Для щоденного розчісування сухого та вологого волосся.`,
       image: 'images/photo_2026-11-27_18-33-54.jpg',
       images: [
         'images/photo_2026-11-27_18-33-54.jpg',
@@ -1763,8 +2402,8 @@
       id: 'p11', brand: 'VIART', category: 'Для фарбованого волосся', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Амінокислотний шампунь FAV.1 112 RESTORE SHAMPOO`,
       shortDesc: `Амінокислотний відновлюючий шампунь.`,
-      fullDesc: `Делікатно очищує та підтримує стан фарбованого і пошкодженого волосся.`,
-      usage: `Нанесіть на вологу шкіру голови, спіньте та змийте.`,
+      fullDesc: `Цей амінокислотний шампунь працює як реабілітація після фарбування, укладок, щоденного стресу, фена та міського бруду. Завдяки йому ваше волосся не просто очищується — воно відновлюється на клітинному рівні, стає щільнішим, живим і слухняним. І все це — завдяки потужному складу. Цей шампунь з амінокислотами містить не тільки комплекс рослинних амінокислот, а ще й корисні вітаміни та мʼякі ПАР без сульфатів. Є кілька факторів, які роблять цей професійний засіб для волосся особливим: відновлення структури волосся — амінокислоти проникають всередину кожного волоска, зміцнюючи його зсередини; мʼяке, але глибоке очищення — жодного пересушування, тільки баланс і свіжість; захист кольору — ідеально підходить для фарбованого волосся: тон тримається довше, блиск — інтенсивніший; безпечна формула — цей відновлюючий шампунь без SLS, SLES, парабенів та жорстких консервантів, що ідеально для чутливої шкіри голови; професійна якість у домашньому форматі — результат як після салону вже після кількох використань.`,
+      usage: `Важливо! Шампунь потрібно підбирати саме за типом шкіри голови, а не за довжиною чи станом волосся. Якщо ви не знаєте, який у вас тип шкіри голови та який шампунь вам підходить, звертайтеся до майстра Наталі — допоможу підібрати правильний догляд 🤍 Шкіру голови потрібно промивати шампунем 1–2 рази за одне миття, залежно від її забруднення та потреб.`,
       image: 'images/photo_2026-11-27_20-41-13.jpg', images: ['images/photo_2026-11-27_20-41-13.jpg'],
       variants: [{ volume: '250 мл', price: 600 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1772,8 +2411,8 @@
       id: 'p12', brand: 'VIART', category: 'Для фарбованого волосся', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Амінокислотна маска FAV.1 112 RESTORE MASK`,
       shortDesc: `Амінокислотна маска для відновлення волосся.`,
-      fullDesc: `Допомагає зробити пасма м'якими та слухняними.`,
-      usage: `Нанесіть по довжині, витримайте кілька хвилин та змийте.`,
+      fullDesc: `Маска з амінокислотами від FAV-1 your favourite one ідеально підходить для волосся після агресивних процедур (тонування, випрямлення, глибоке хімічне очищення). Також вона буде корисною для локонів, які втратили життєву силу та еластичність через вплив різних факторів. Але загалом, ця маска для відновлення волосся може використовуватися для всіх типів волосся: від тонкого до жорсткого, прямого до кучерявого. Вона робить пасма відновленими, гладкими та блискучими вже після першого застосування.`,
+      usage: `Нанесіть на чисте вологе волосся по довжині, витримайте кілька хвилин та змийте.`,
       image: 'images/photo_2026-11-27_20-42-13.jpg', images: ['images/photo_2026-11-27_20-42-13.jpg'],
       variants: [{ volume: '250 мл', price: 600 }, { volume: '1000 мл', price: 1400 }]
     },
@@ -1781,8 +2420,8 @@
       id: 'p13', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Зволожуюча маска з кислим рівнем pH FAV.1 AQUA WAVE MASK`,
       shortDesc: `Зволожуюча маска з кислим pH.`,
-      fullDesc: `Допомагає згладити кутикулу та зволожити волосся.`,
-      usage: `Нанесіть на вологе волосся після миття та змийте.`,
+      fullDesc: `Що робить маска? ✨ Відновлює гідробаланс і повертає блиск навіть дуже сухому волоссю. ✨ Завдяки кислому pH допомагає згладжувати кутикулу волосся. ✨ Зміцнює структуру волосся та зменшує ламкість. ✨ Надає м’якість і полегшує розчісування. ✨ Допомагає покращити стан пошкодженого, фарбованого та хімічно обробленого волосся. Особливості складу: • Веганський склад. • Без силіконів. • Без SLS. • Без жорстких консервантів. Ідеальний варіант для волосся, якому не вистачає зволоження, м’якості та блиску. 🤍`,
+      usage: `Як правильно використовувати? Витримуйте маску на волоссі не менше 20 хвилин. Засіб можна використовувати 2 в 1: • після кожного миття — як кондиціонер; • 1 раз на тиждень — як повноцінну маску. Ефект — як після кератину! Маска максимально згладжує пухнастість, надає волоссю гладкості, м’якості та красивого блиску, не обтяжуючи його. 🤍`,
       image: 'images/photo_2026-11-27_20-43-04.jpg', images: ['images/photo_2026-11-27_20-43-04.jpg'],
       variants: [{ volume: '250 мл', price: 600 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1790,8 +2429,8 @@
       id: 'p14', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Зволожуючий шампунь FAV.1 AQUA WAVE SHAMPOO`,
       shortDesc: `Зволожуючий шампунь для волосся.`,
-      fullDesc: `М'яко очищує та підтримує зволоженість волосся.`,
-      usage: `Спіньте на шкірі голови та змийте водою.`,
+      fullDesc: `FAV-1 AQUA WAVE SHAMPOO - якісний зволожуючий шампунь, що може стати справжнім ритуалом відновлення, зволоження та сяйва для вашого волосся. Забудьте про сухі, ламкі пасма та втрату блиску. Відкрийте для себе силу глибокого зволоження, натхненну природою та вдосконалену сучасними технологіями. Це гарний шампунь для сухої шкіри голови, створений для тих, хто хоче більше, ніж просто чисте волосся. Він оживляє кожну клітинку шкіри голови, огортає пасма ніжним доглядом і наповнює їх енергією свіжості. У його складі міститься унікальний коктейль з натуральних інгредієнтів, кожен з яких працює на красу зачіски.`,
+      usage: `Для якого типу шкіри голови підходить? Шампунь рекомендований для нормального типу шкіри голови, особливо якщо ви миєте волосся рідше ніж один раз на 3 дні. Якщо у вас жирний тип шкіри голови, цей шампунь також можна використовувати, але обов’язково комбінувати з вашим основним шампунем для жирного типу шкіри. У такому випадку цей шампунь буде додатковим засобом для зволоження, а шампунь для жирної шкіри допоможе забезпечити очищення відповідно до її потреб. 🤍`,
       image: 'images/photo_2026-11-27_20-45-24.jpg', images: ['images/photo_2026-11-27_20-45-24.jpg'],
       variants: [{ volume: '250 мл', price: 600 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1799,8 +2438,8 @@
       id: 'p15', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Маска з молочними протеїнами FAV.1 MILKY BOOST MASK`,
       shortDesc: `Маска з молочними протеїнами для розгладження.`,
-      fullDesc: `Допомагає зменшити пухнастість та полегшити розчісування.`,
-      usage: `Нанесіть на чисте вологе волосся та змийте.`,
+      fullDesc: `Чому маска для кучерявого волосся та інших типів локонів MILKY BOOST MASK точно вам сподобається: Молочні протеїни — природне джерело амінокислот та поживних речовин, які глибоко проникають у структуру волосся, відновлюючи його після пошкоджень. Легка, але насичена формула — живить волосся, не залишаючи ефекту жирності чи обтяження. Шовковистість та блиск вже після першого застосування. Легка розчісуваність та мʼякість — забудьте про вузлики та ламкість. Ідеальний варіант для післяфарбованого та ослабленого волосся.`,
+      usage: `Дуже класна маска! 🤍 Має неймовірно приємний аромат, за якістю нагадує NV-маски. Але варто врахувати, що це не маска з ефектом суперзволоження. Її головна перевага — розгладження волосся. Якщо у вас пухнасте, неслухняне волосся, яке важко приборкати, ця маска буде просто бомбою! Волосся стає більш гладеньким, слухняним і доглянутим.`,
       image: 'images/photo_2026-11-27_20-46-27.jpg', images: ['images/photo_2026-11-27_20-46-27.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1808,8 +2447,8 @@
       id: 'p16', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь з молочними протеїнами та кислим рН FAV.1 MILKY BOOST SHAMPOO`,
       shortDesc: `Шампунь з молочними протеїнами.`,
-      fullDesc: `Добре піниться та м'яко очищує.`,
-      usage: `Нанесіть на вологу шкіру голови та змийте.`,
+      fullDesc: `Цей шампунь з молочними протеїнами створений для інтенсивного відновлення та зволоження локонів завдяки потужній дії молочних протеїнів і кислого рН, що працюють у тандемі. Результат? Пасма стають міцними, еластичними, слухняними та отримують природний блиск уже після першого застосування.`,
+      usage: `Шампунь дуже добре піниться, навіть скажу — піниться надзвичайно сильно! За консистенцією він рідкий, не густий. Має дуже приємний молочний аромат, із нотками йогурту. Запах ніжний, ненав’язливий, зовсім не різкий. 🤍`,
       image: 'images/photo_2026-11-27_20-47-11.jpg', images: ['images/photo_2026-11-27_20-47-11.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1817,8 +2456,8 @@
       id: 'p17', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь для щоденного використання FAV.1 DAILY SHINE SHAMPOO`,
       shortDesc: `Шампунь для щоденного використання.`,
-      fullDesc: `Делікатно очищує без пересушування.`,
-      usage: `Підходить для щоденного або регулярного миття.`,
+      fullDesc: `Цей засіб для щоденного догляду дбайливо очищає шкіру голови та волосся, не пересушуючи, не обтяжуючи, не лишаючи слідів агресивної хімії. Навпаки — після кожного миття ви будете відчувати мʼякість, бачите блиск і ловите захоплені погляди. Серед інших особливостей, що має цей зволожуючий шампунь.`,
+      usage: `Ідеальний варіант для тих, хто миє волосся щодня, через день або раз на два дні. Шампунь делікатно очищує шкіру голови, не вимиваючи її до скрипу. Має легку формулу, тому чудово підходить для регулярного використання та м’якого очищення. 🤍`,
       image: 'images/photo_2026-11-27_20-47-12.jpg', images: ['images/photo_2026-11-27_20-47-12.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1826,8 +2465,8 @@
       id: 'p18', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Кондиціонер для щоденного використання FAV.1 DAILY SHINE CONDITIONER`,
       shortDesc: `Кондиціонер для щоденного догляду.`,
-      fullDesc: `Пом'якшує та розгладжує волосся по довжині.`,
-      usage: `Наносьте після кожного миття шампунем та змивайте.`,
+      fullDesc: `Цей засіб ідеально підходить для щоденного догляду за сухим, ламким і пошкодженим волоссям, а також за локонами після фарбування та термічної обробки. Водночас його можна використовувати для всіх типів волосся. Основні переваги: ✨ Живить і розгладжує волосся. ✨ Допомагає відновлювати структуру та зміцнювати кожен волосок. ✨ Інтенсивно зволожує та надає еластичності. ✨ Допомагає підтримувати природну силу й красу волосся. 🤍`,
+      usage: `Важливо! 🤍 Кондиціонер або маску використовуємо після кожного миття волосся. Якщо ви помили голову шампунем, обов’язково наносимо на довжину волосся або кондиціонер, або маску. Варіант просто помити волосся шампунем і більше нічого не наносити — не підходить! Обов’язково завершуємо миття доглядовим засобом, щоб згладити та закрити кутикулу волосся, зробити його більш гладеньким, м’яким і слухняним.`,
       image: 'images/photo_2026-11-27_20-48-42.jpg', images: ['images/photo_2026-11-27_20-48-42.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1835,8 +2474,8 @@
       id: 'p19', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Кремовий термозахист для волосся FAV.1 ALL IN ONE MULTI THERMO`,
       shortDesc: `Кремовий термозахист до 230°С.`,
-      fullDesc: `Захищає волосся під час сушіння феном та укладки.`,
-      usage: `Нанесіть на віджате рушником волосся перед укладкою.`,
+      fullDesc: `Захист від високих температур. Щоденне використання фена, праски чи плойки більше не загрожує вашим локонам. Кремовий термозахист створює невидимий захист волосся від фену, який оберігає структуру волосяного стрижня від перегріву до 230°С. Ваше волосся залишається живим, еластичним і не пересушується навіть після активного стайлінгу. Живлення та зволоження. Термозахисний крем збагачено натуральними компонентами, які глибоко зволожують, відновлюють пошкоджене волосся та запобігають появі посічених кінчиків.`,
+      usage: `Нанесіть перед сушінням феном або гарячою укладкою.`,
       image: 'images/photo_2026-11-27_20-51-15.jpg', images: ['images/photo_2026-11-27_20-51-15.jpg'],
       variants: [{ volume: '250 мл', price: 800 }]
     },
@@ -1844,8 +2483,8 @@
       id: 'p20', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Розгладжуючий кондиціонер FAV.1 TOTAL FLAT CONDITIONER`,
       shortDesc: `Розгладжуючий кондиціонер з оліями.`,
-      fullDesc: `Допомагає розгладити пасма та зменшити пухнастість.`,
-      usage: `Нанесіть по довжині після шампуню та змийте.`,
+      fullDesc: `Гліцерин — глибоко зволожує волосся, помʼякшує його та усуває пухнастість. Пантенол — утримує вологу всередині волосся, роблячи його більш гладким і слухняним. Олія макадамії — живить і розгладжує поверхню волосся, запобігаючи сплутуванню. Олія жожоба — вирівнює текстуру волосся, надає блиску та зменшує ламкість. Олія солодкого мигдалю — помʼякшує й згладжує волосся, роблячи його шовковистим і еластичним.`,
+      usage: `Нанесіть на вологе волосся після шампуню, розподіліть по довжині та змийте водою.`,
       image: 'images/photo_2026-11-27_20-52-44.jpg', images: ['images/photo_2026-11-27_20-52-44.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1853,8 +2492,8 @@
       id: 'p21', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Розгладжуючий шампунь FAV.1 TOTAL FLAT SHAMPOO`,
       shortDesc: `Розгладжуючий шампунь для неслухняного волосся.`,
-      fullDesc: `Дбайливо очищує хвилясте та схильне до пухнастості волосся.`,
-      usage: `Нанесіть на шкіру голови, спіньте та змийте.`,
+      fullDesc: `Містить комплекс активних речовин, який відновлює пошкоджену структуру волосся та "запечатує" кутикулу для максимального розгладження. Збагачений екстрактами рослин, що живлять шкіру голови та стимулюють здоровий ріст волосся. Не обтяжує, не жирнить, підходить для щоденного використання. Має антистатичну дію — волосся не електризується навіть у найвологіші дні. Готує пасма до укладки, підсилює ефект випрямлення феном або праскою. Обирайте саме цей шампунь для неслухняного волосся, якщо ваші пасма вʼються та є схильними до пухнастості. Також він буде корисним після фарбування або хімічних процедур — мʼяко доглядає, не змиває колір.`,
+      usage: `Для якого типу шкіри голови підходить? Рекомендую цей шампунь дівчатам із нормальним або сухим типом шкіри голови. Для жирного типу шкіри не рекомендую використовувати його як основний шампунь. Але якщо у вас є окремий шампунь саме для жирного типу шкіри, можна комбінувати ці два засоби, чергуючи їх під час миття. У такому випадку цей шампунь буде додатковим доглядом для зволоження, а шампунь для жирної шкіри забезпечуватиме необхідне очищення. 🤍`,
       image: 'images/photo_2026-11-27_21-10-44.jpg', images: ['images/photo_2026-11-27_21-10-44.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1862,8 +2501,8 @@
       id: 'p22', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Нормалізуючий шампунь FAV.1 BALANCE CONTROL SHAMPOO`,
       shortDesc: `Нормалізуючий шампунь для балансу шкіри голови.`,
-      fullDesc: `Для комфортного очищення та відчуття свіжості.`,
-      usage: `Підходить для регулярного використання.`,
+      fullDesc: `Ваша шкіра голови заслуговує на баланс. Жирне коріння? Лупа? Свербіж або відчуття важкості після миття? Обирайте нормалізуючий шампунь FAV.1 BALANCE CONTROL SHAMPOO та відчуйте легкість, свіжість і здоровʼя вже з першого застосування.`,
+      usage: `Кому рекомендую? Дівчатам, які миють волосся щодня або через день. Шампунь має легку формулу, нейтральний, ненав’язливий аромат і дуже добре піниться. При цьому очищує делікатно, не вимиваючи шкіру голови до скрипу. Чудовий варіант для регулярного використання. 🤍`,
       image: 'images/photo_2026-11-27_21-11-37.jpg', images: ['images/photo_2026-11-27_21-11-37.jpg'],
       variants: [{ volume: '1000 мл', price: 1200 }]
     },
@@ -1871,8 +2510,8 @@
       id: 'p23', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VITAEL DAMAGED HAIR RESTORING SHAMPOO Шампунь відновлюючий для пошкодженого волосся`,
       shortDesc: `Відновлюючий шампунь для пошкодженого волосся.`,
-      fullDesc: `З амінокислотним комплексом для сухого та ламкого волосся.`,
-      usage: `Нанесіть, спіньте та змийте водою.`,
+      fullDesc: `SHAMPOO Шампунь, що відновлює для пошкодженого волосся. Шампунь з відновлюючим ефектом призначений для швидкої реконструкції сухого, схильного до ламкості волосся. Завдяки активному амінокислотному комплексу засіб зміцнює волосяні структури та насичує корисними елементами.`,
+      usage: `Шампунь для нормального та сухого типу шкіри голови. Підходить для тих, хто миє волосся раз на 3 дні або рідше. Має дуже приємну консистенцію — не рідку й не надто густу. Чудово піниться, легко розподіляється по волоссю та економно використовується, тому вистачає надовго. 💙`,
       image: 'images/photo_2026-11-27_22-00-45.jpg', images: ['images/photo_2026-11-27_22-00-45.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1880,8 +2519,8 @@
       id: 'p24', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VITAEL DRY HAIR SPRAY CREAM TEN IN ONE Термозахист 10 в 1`,
       shortDesc: `Спрей-крем термозахист 10 в 1.`,
-      fullDesc: `Легкий термозахист для м'якості та розчісування.`,
-      usage: `Розпиліть на волосся перед сушінням або укладкою.`,
+      fullDesc: `Переваги та результат застосування термозахисту: • швидко відновлює сухе та хімічно пошкоджене волосся; • інтенсивно зволожує пасма по всій довжині; • формує захист від зневоднення та впливу високих температур; • полегшує розчісування та укладання; • надає волоссю блиску та здорового вигляду; • захищає від пошкоджень під час використання термоінструментів; • надає волоссю мʼякість, обʼєм та шовковистість; • захищає від негативних факторів довкілля; • забезпечує фіксацію зачіски без обтяження волосся.`,
+      usage: `Я дуже рекомендую цей термозахист усім, навіть дівчатам із нормальним та сухим волоссям. Він має легку консистенцію, зовсім не обтяжує волосся та не створює ефекту липкості. При цьому додатково зволожує волосся та допомагає захистити його від термічного впливу фена, праски та інших гарячих інструментів для укладки. Наноситься у вигляді спрею, але має легку кремову консистенцію. Запах ніжний, приємний і зовсім ненав'язливий. При регулярному використанні одного флакона вистачить приблизно на 3–4 місяці. ❤️`,
       image: 'images/photo_2026-11-27_21-55-09.jpg', images: ['images/photo_2026-11-27_21-55-09.jpg'],
       variants: [{ volume: '150 мл', price: 700 }]
     },
@@ -1889,8 +2528,8 @@
       id: 'p25', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VITAEL DRY HAIR HYDRATING SHAMPOO Шампунь зволожуючий`,
       shortDesc: `Зволожуючий шампунь з аргановою олією та кератином.`,
-      fullDesc: `М'яко очищує та зволожує сухе волосся.`,
-      usage: `Спіньте та змийте теплою водою.`,
+      fullDesc: `Переваги та особливості Vitalfarco Vitael Dry Hair Hydrating Shampoo: • М'яко очищає волосся і ретельно очищає шкіру голови; • Глибоко зволожує та інтенсивно омолоджує волосяне волокно; • Відновлює природну еластичність, м'якість і блиск; • Підходить для всіх типів волосся і для частого використання; • Збагачений аргановою олією, кератином та пантенолом.`,
+      usage: `Підходить для дівчат, які миють голову раз на тиждень або раз на 3–4 дні. Також можна використовувати дівчатам із жирним типом шкіри голови, але рекомендую чергувати його з шампунем, підібраним саме під ваш тип шкіри голови.`,
       image: 'images/photo_2026-11-27_21-57-33.jpg', images: ['images/photo_2026-11-27_21-57-33.jpg'],
       variants: [{ volume: '300 мл', price: 700 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1898,8 +2537,8 @@
       id: 'p26', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VITAEL DAILY USE CONDITIONING MASK Маска для щоденного використання`,
       shortDesc: `Маска-кондиціонер для щоденного догляду.`,
-      fullDesc: `Пом'якшує та підтримує еластичність волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Переваги та особливості Vitael Daily Use Conditioning Mask: 1. Насичує корисними мікроелементами; 2. Гарантує необхідний рівень зволоження; 3. Допомагає відновити пошкоджені ділянки волоска; 4. Зміцнює волосяне полотно по всій довжині; 5. Захищає від обламування та перешкоджає утворенню посічених кінчиків; 6. Зволожує та живить шкірний покрив; 7. Дарує локонам еластичність та блиск.`,
+      usage: `Має приємний, ніжний, ненасичений аромат. Не обтяжує волосся, залишає його м'яким та доглянутим. Можна використовувати двома способами: Як кондиціонер — після кожного миття волосся. Як маску — залишати на волоссі на 20 хвилин один раз на тиждень для більш інтенсивного догляду. ❤️`,
       image: 'images/photo_2026-11-27_22-01-23.jpg', images: ['images/photo_2026-11-27_22-01-23.jpg'],
       variants: [{ volume: '1000 мл', price: 1200 }]
     },
@@ -1907,8 +2546,8 @@
       id: 'p27', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VITAEL COLORED HAIR ACIDIFYING SHAMPOO Шампунь для фарбованого волосся`,
       shortDesc: `Для фарбованого волосся.`,
-      fullDesc: `Дбайливо очищує фарбоване та освітлене волосся.`,
-      usage: `Нанесіть на вологу шкіру голови та змийте.`,
+      fullDesc: `Переваги та особливості Vitalfarco Vitael Colored Hair Shampoo: 1. Створена для догляду за фарбованим, освітленим та хімічно обробленим волоссям; 2. М'яко і дбайливо очищає волосся від забруднень та надлишків себума; 3. Запечатує кутикулу волосків; 4. Дарує локонам яскравий блиск; 5. Забезпечує здоровий та привабливий зовнішній вигляд; 6. Склад збагачений олією асаї, вітамінами, фруктовими кислотами та УФ-фільтрами.`,
+      usage: `Шампунь дуже добре піниться, має середню консистенцію, тому економний у використанні й надовго вистачає. Окремо хочу відзначити приємний свіжий яблучний аромат. 🍏❤️`,
       image: 'images/photo_2026-11-27_22-02-47.jpg', images: ['images/photo_2026-11-27_22-02-47.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1916,8 +2555,8 @@
       id: 'p28', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Засіб глибоко відновлюючий для дуже пошкодженого волосся VITAEL DAMAGED HAIR DEEP RESTORER`,
       shortDesc: `Глибоко відновлюючий спрей для пошкодженого волосся.`,
-      fullDesc: `З амінокислотами та кератином для відновлення пошкоджених пасм.`,
-      usage: `Нанесіть на чисте вологе волосся по довжині.`,
+      fullDesc: `Спрей глибоко відновлюючий для дуже пошкодженого волосся Vitalfarco Vitael Deep Restorer - це засіб для лікування волосяного волокна, розроблений на основі комплексу амінокислот, кератину та мінеральних солей. Після процедури волосся відразу стає здоровим, еластичним, блискучим та шовковистим. Препарат з'єднує розірвані сульфідні зв'язки всередині слабкого, сухого і пошкодженого волосся, відновлює пошкоджені ділянки та зміцнює волокно волосся зсередини та зовні.`,
+      usage: `Нанесіть на чисте вологе волосся після миття та розподіліть по довжині.`,
       image: 'images/photo_2026-11-27_22-04-50.jpg', images: ['images/photo_2026-11-27_22-04-50.jpg'],
       variants: [{ volume: '150 мл', price: 700 }]
     },
@@ -1925,8 +2564,8 @@
       id: 'p29', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Зволожуюча маска deeply Hydrating Mask`,
       shortDesc: `Зволожуюча маска для щоденного балансу.`,
-      fullDesc: `Підходить для підтримання м'якості та гладкості волосся.`,
-      usage: `Нанесіть на чисте вологе волосся та змийте.`,
+      fullDesc: `Це універсальний продукт, який підходить для будь-якого типу волосся по довжині: суперсухого, пористого, густого. Також ідеально підійде для рівного волосся від природи або після процедури кератину. Має дуже приємний, легкий, ненав’язливий аромат. Консистенція середньої густоти, ближче до рідкої, тому маска легко розподіляється по волоссю. І найприємніше — продукту вистачає надовго, адже для використання не потрібно брати велику кількість. ❤️`,
+      usage: `Рекомендую цю маску для більш здорового волосся після процедур кератину. Також дуже добре підійде для пористого волосся або для тих, у кого волосся сильно плутається. Але для суперсухого, сильно пошкодженого та посіченого волосся не рекомендую, оскільки маска не забезпечує достатнього рівня зволоження для таких потреб. Це більше варіант для підтримання гарного стану волосся, а не для інтенсивного відновлення. ❤️`,
       image: 'images/photo_2026-11-28_02-09-48.jpg', images: ['images/photo_2026-11-28_02-09-48.jpg'],
       variants: [{ volume: '300 мл', price: 480 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1934,8 +2573,8 @@
       id: 'p30', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Зволожуючий шампунь deeply Hydrating Shampoo`,
       shortDesc: `Зволожуючий шампунь для нормальної та сухої шкіри голови.`,
-      fullDesc: `Добре очищує шкіру голови та підтримує комфорт.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: `Делікатно очищує шкіру голови та підтримує комфортний рівень зволоження волосся.`,
+      usage: `Рекомендую цей шампунь дівчатам, які миють голову раз на три дні або рідше, а також мають нормальний чи сухий тип шкіри голови. Шампунь добре піниться, чудово очищує шкіру голови, аж до відчуття чистоти «до скрипу». Економний у використанні, тому вистачає його надовго. Але не рекомендую його, якщо ви відчуваєте свербіж шкіри голови або маєте лупу. У такому випадку краще підібрати інший шампунь, який відповідатиме потребам вашої шкіри. Це хороший варіант для здорової, нормальної шкіри голови та для тих, хто любить відчуття дуже чистого волосся після миття. ❤️`,
       image: 'images/photo_2026-11-28_02-11-51.jpg', images: ['images/photo_2026-11-28_02-11-51.jpg'],
       variants: [{ volume: '250 мл', price: 360 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1943,8 +2582,8 @@
       id: 'p31', brand: 'KISA CARE', category: 'Пілінг для шкіри голови', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Скраб deeply scalp scrub with apricot kernel для шкіри голови`,
       shortDesc: `Скраб для шкіри голови з кісточкою абрикоса.`,
-      fullDesc: `Очищує шкіру голови та додає відчуття свіжості.`,
-      usage: `Використовуйте помірно раз на тиждень або за потреби.`,
+      fullDesc: `Очищує шкіру голови від забруднень та надлишків себуму, допомагає підтримувати свіжість та прикореневий об'єм.`,
+      usage: `Скраб чудово підходить для домашнього догляду. Рекомендую використовувати його приблизно раз на тиждень або частіше за потреби, якщо відчуваєте свербіж чи дискомфорт шкіри голови. Важливо не зловживати скрабами та пілінгами, а використовувати їх правильно й помірно. Вони чудово доповнюють домашній догляд, допомагають якісно очищувати шкіру голови та можуть зменшувати відчуття жирності й свербежу. Ще одна цікава особливість цього скрабу — він допомагає створити прикореневий об’єм. Тобто після миття шкіри голови скрабом, шампуню та сушіння волосся ви можете помітити приємний об’єм біля коренів. Має дуже приємний аромат, комфортний у використанні. Особисто я дуже люблю цей скраб саме для домашнього догляду й однозначно рекомендую спробувати! ❤️`,
       image: 'images/photo_2026-11-28_02-21-33.jpg', images: ['images/photo_2026-11-28_02-21-33.jpg'],
       variants: [{ volume: '300 мл', price: 400 }]
     },
@@ -1952,8 +2591,8 @@
       id: 'p32', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `deeply Normalizing Shampoo Нормалізуючий шампунь`,
       shortDesc: `Нормалізуючий шампунь для регулярного очищення.`,
-      fullDesc: `Ретельно очищує шкіру голови.`,
-      usage: `Підходить для частого миття.`,
+      fullDesc: `Забезпечує ретельне очищення шкіри голови та відчуття свіжості після миття.`,
+      usage: `Хороший шампунь для дівчат із жирним типом шкіри голови, які миють волосся щодня, через день або раз на два дні. Добре піниться та ретельно очищує шкіру голови, аж до відчуття чистоти «до скрипу». Особливо сподобається тим, хто любить інтенсивне очищення. Важливо розуміти: шампунь не зменшує вироблення себуму та не впливає на жирність шкіри голови. Його завдання — якісно очищувати та підтримувати відчуття чистоти. Не рекомендую, якщо у вас є лупа або відчуття свербежу шкіри голови. У такому випадку краще підібрати спеціалізований догляд. ❤️ Чудовий варіант для регулярного очищення жирної шкіри голови.`,
       image: 'images/photo_2026-11-28_02-14-03.jpg', images: ['images/photo_2026-11-28_02-14-03.jpg'],
       variants: [{ volume: '250 мл', price: 360 }, { volume: '1000 мл', price: 1200 }]
     },
@@ -1961,8 +2600,8 @@
       id: 'p33', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Розгладжуючий кондиціонер Beneliss Professional Care With Anti-Frizz Effect Smooth & Shine Conditioner`,
       shortDesc: `Розгладжуючий кондиціонер з ефектом анти-фріз.`,
-      fullDesc: `Зменшує пухнастість та полегшує розчісування.`,
-      usage: `Нанесіть на вологе волосся після шампуню та змийте.`,
+      fullDesc: `У складі поєднання компонентів, які працюють у балансі: гідролізований кератин підсилює структуру волосся, зменшуючи ламкість; олії ши та манго живлять сухі ділянки та повертають мʼякість; жожоба підтримує природний рівень зволоження; олія виноградних кісточок додає легкий блиск і захищає довжину; гліцерин і молочна кислота допомагають зберігати вологу всередині волосини. Кондиціонуючий комплекс розгладжує поверхню пасом, зменшує пухнастість і полегшує розчісування.`,
+      usage: `Нанесіть на чисте вологе волосся після шампуню, залиште на кілька хвилин та змийте.`,
       image: 'images/photo_2026-11-28_02-22-59.jpg', images: ['images/photo_2026-11-28_02-22-59.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1970,8 +2609,8 @@
       id: 'p34', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Живильна та відновлююча маска Beneliss Professional Care For Nourish & Repair Hair Butter Mask`,
       shortDesc: `Живильна та відновлююча маска-баттер.`,
-      fullDesc: `Інтенсивно живить та розгладжує сухе і фарбоване волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `У складі продукту поєднані компоненти, що працюють у різних напрямках. Живильні олії (ши, макадамії, виноградних кісточок) відповідають за мʼякість, еластичність і візуальну гладкість; гідролізований пшеничний білок допомагає ущільнити структуру, заповнюючи пошкоджені ділянки; пантенол підтримує рівень зволоження, зменшуючи сухість і ламкість; вітамін Е виконує захисну функцію; церамід NP сприяє зміцненню кутикули та більш акуратному вигляду волосся.`,
+      usage: `Ця маска має максимально густу консистенцію та забезпечує інтенсивне зволоження волосся. Після нанесення та укладки відчувається неймовірне розгладження, м’якість і зволоженість. Волосся стає більш важким, щільним, гладеньким і блискучим. Візуально ефект нагадує волосся після повторної процедури кератину. Особливо рекомендую для сухого, фарбованого та зневодненого волосся. Але вона також чудово підійде для будь-якого типу волосся, якщо ваша мета — отримати максимальне зволоження. Це справжній варіант для тих, хто хоче влаштувати волоссю інтенсивний домашній догляд раз на тиждень та отримати ефект холодного відновлення без відвідування салону. ❤️`,
       image: 'images/photo_2026-11-28_02-24-25.jpg', images: ['images/photo_2026-11-28_02-24-25.jpg'],
       variants: [{ volume: '250 мл', price: 800 }]
     },
@@ -1979,8 +2618,8 @@
       id: 'p35', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Щоденний шампунь Beneliss Professional Care For Oily Scalp Daily Shampoo`,
       shortDesc: `Щоденний шампунь для жирної шкіри голови.`,
-      fullDesc: `М'яко очищує без відчуття стягнутості.`,
-      usage: `Для щоденного або регулярного миття.`,
+      fullDesc: `Очищення відбувається мʼяко й послідовно. Засіб залишає шкіру голови в комфортному стані без сухості, стягнутості чи подразнення. Баланс рН у межах 5,0-6,0 допомагає зберігати стабільне середовище, в якому волосся довше виглядає свіжим, а корені менш перевантаженими. У складі увага приділена не лише очищенню, а й догляду за волоссям: гідролізований кератин працює з пошкодженими ділянками, роблячи довжину більш цілісною та еластичною; екстракт зеленого чаю зменшує чутливість шкіри та діє як антиоксидант; екстракт огірка додає відчуття свіжості та легкого зволоження без ефекту обтяження.`,
+      usage: `Рекомендую дівчатам із жирним типом шкіри голови, які миють волосся щодня, через день або раз на два дні. Шампунь має густу консистенцію, добре підходить для регулярного використання та має дуже приємний, легкий, ненав’язливий аромат. Чудовий варіант для тих, хто хоче підтримувати чистоту та свіжість шкіри голови під час щоденного догляду. ❤️`,
       image: 'images/photo_2026-11-28_02-26-22.jpg', images: ['images/photo_2026-11-28_02-26-22.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1988,8 +2627,8 @@
       id: 'p36', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Базовий шампунь Beneliss Professional Care For Dry & Normal Scalp Base Shampoo`,
       shortDesc: `Базовий шампунь для сухої та нормальної шкіри голови.`,
-      fullDesc: `Делікатно очищує чутливу, суху та нормальну шкіру голови.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: `Beneliss Professional Care For Dry & Normal Scalp Base Shampoo розроблений як базовий етап догляду, що забезпечує збалансований результат без зайвого навантаження. Він м’яко очищує волосся та шкіру голови, не порушуючи їх природний стан. Засіб розрахований на догляд за сухою та нормальною шкірою голови. Він підходить для чутливої шкіри, яка може реагувати на більш агресивні формули, а також для регулярного використання без ризику пересушування.`,
+      usage: `Має густу консистенцію та ніжну формулу. Це хороший вибір для тих, хто шукає базовий шампунь для комфортного щоденного догляду без відчуття пересушування. ❤️`,
       image: 'images/photo_2026-11-28_02-27-59.jpg', images: ['images/photo_2026-11-28_02-27-59.jpg'],
       variants: [{ volume: '250 мл', price: 600 }]
     },
@@ -1997,8 +2636,8 @@
       id: 'p37', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Глибоко кондиціонуюча маска Beneliss Professional Care Extra Shine & Smooth Glow Mask`,
       shortDesc: `Маска для блиску та гладкості волосся.`,
-      fullDesc: `З оліями ши, аргани та жожоба для гладкості.`,
-      usage: `Нанесіть на чисте вологе волосся та змийте.`,
+      fullDesc: `В основі засобу поєднання живильних олій і зволожувальних компонентів. Олія ши відповідає за мʼякість і відновлення, арганова олія додає шовковистості та візуального сяйва, а олія жожоба підтримує баланс зволоження. Гліцерин і бетаїн утримують вологу всередині волосся, допомагаючи уникнути сухості, тоді як пантенол і алое вера помʼякшують текстуру локонів. Додаткове зміцнення забезпечує гідролізований пшеничний білок, який працює над щільністю та еластичністю.`,
+      usage: `Маска підійде сухому, тьмяному або пористому волоссю, яке складно укласти та яке швидко втрачає гладкість. При регулярному застосуванні вона допомагає зробити пасма більш слухняними, зменшує пухнастість і спрощує щоденний догляд.`,
       image: 'images/photo_2026-11-28_02-29-19.jpg', images: ['images/photo_2026-11-28_02-29-19.jpg'],
       variants: [{ volume: '250 мл', price: 800 }]
     },
@@ -2006,8 +2645,8 @@
       id: 'p38', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Відроджуючий спрей holy restore spray`,
       shortDesc: `Легкий спрей-термозахист для щоденного догляду.`,
-      fullDesc: `Захищає під час термоукладки та полегшує розчісування.`,
-      usage: `Наносьте перед сушінням феном або укладкою.`,
+      fullDesc: `Допомагає захистити волосся під час термоукладки та полегшує розчісування без обтяження.`,
+      usage: `Термозахист для щоденного використання ❤️ Має легку консистенцію, не обтяжує волосся та не залишає липкості. Аромат ніжний, легкий і ненав'язливий. Допомагає захистити волосся від термічного впливу фена та праски. Рекомендую наносити перед кожною укладкою, а також після миття волосся. Ідеальний варіант для тих, хто регулярно сушить волосся феном або користується праскою. ❤️`,
       image: 'images/photo_2026-11-28_12-08-24.jpg', images: ['images/photo_2026-11-28_12-08-24.jpg'],
       variants: [{ volume: '100 мл', price: 400 }]
     },
@@ -2015,8 +2654,8 @@
       id: 'p39', brand: 'KISA CARE', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Олія для живлення волосся SOLVEE Lueur Nourishing Oil`,
       shortDesc: `Живильна олія для блиску та м'якості волосся.`,
-      fullDesc: `Пом'якшує кінчики та додає блиску.`,
-      usage: `Наносити виключно на сухе волосся.`,
+      fullDesc: `Допомагає розгладити довжину, пом'якшити кінчики та надати волоссю доглянутого вигляду.`,
+      usage: `Як правильно використовувати олійку? ❤️ Олійку наносимо виключно на повністю сухе волосся! У жодному разі не на мокре. Спочатку висушуємо волосся феном на 100%. Наносимо олійку спочатку на кінчики, а потім розподіляємо по довжині. Наприкінці укладки проходимося феном на холодному повітрі. Так ви отримаєте гарний блиск, м’якість і доглянутий вигляд волосся. ❤️`,
       image: 'images/photo_2026-11-28_12-12-06.jpg', images: ['images/photo_2026-11-28_12-12-06.jpg'],
       variants: [{ volume: '30 мл', price: 340 }]
     },
@@ -2024,8 +2663,8 @@
       id: 'p40', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Raywell BIO ROSYL Шампунь нормалізуючий`,
       shortDesc: `Нормалізуючий шампунь з розмариновою кислотою.`,
-      fullDesc: `Підходить для регулярного очищення шкіри голови.`,
-      usage: `Для щоденного або регулярного миття.`,
+      fullDesc: `Raywell BIO ROSYL Шампунь нормалізуючий — збалансований засіб, що підходить для жирної шкіри голови і сухого волосся. Містить біо-доступну версію розмаринової кислоти, яка контролює активність ферментів, що руйнують колаген та гіалуронову кислоту. Регулює вироблення шкірного сала, збагачує волоски вологою та корисними мікроелементами. Завдяки цьому шкіра голови залишається зволоженою, а довжина волосся сяючою та шовковистою.`,
+      usage: `Кому підходить шампунь? Рекомендую дівчатам, які миють голову щодня, через день або раз на два дні. ❤️`,
       image: 'images/photo_2026-11-28_12-17-08.jpg', images: ['images/photo_2026-11-28_12-17-08.jpg'],
       variants: [{ volume: '250 мл', price: 780 }, { volume: '1000 мл', price: 1500 }]
     },
@@ -2033,8 +2672,8 @@
       id: 'p41', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Raywell Bio Poma Шампунь для щоденного використання`,
       shortDesc: `Шампунь для щоденного миття з поліфенолами яблука.`,
-      fullDesc: `Делікатний шампунь зі свіжим ароматом яблука.`,
-      usage: `Підходить для щоденного миття.`,
+      fullDesc: `Raywell BIO POMA Шампунь для щоденного використання створений для щоденного миття усіх типів волосся. Делікатна формула розроблена таким чином, щоб навіть при щоденному використанні волосся залишалося зволоженим і доглянутим. Поліфеноли яблука добре проникають через шкірний барʼєр і є провідниками для інших речовин. Флоретин, що міститься у поліфенолах, впливає на вироблення шкірного сала, зменшуючи його утворення та знижує експресію медіаторів запалення.`,
+      usage: `Мій улюбленчик серед шампунів для щоденного миття! ❤️ Рекомендую дівчатам, які миють голову щодня або через день. Має дуже приємний яблучний аромат — насичений, але водночас ненав'язливий. Окремо хочу відзначити, як неймовірно добре він піниться! Завдяки цьому шампунь дуже економний у використанні й надовго вистачає. Консистенція середня: не рідка й не надто густа, саме така, як потрібно. Однозначно один із моїх фаворитів для щоденного миття волосся! 🍏❤️`,
       image: 'images/photo_2026-11-28_12-19-53.jpg', images: ['images/photo_2026-11-28_12-19-53.jpg'],
       variants: [{ volume: '250 мл', price: 780 }, { volume: '1000 мл', price: 1445 }]
     },
@@ -2042,8 +2681,8 @@
       id: 'p42', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Raywell BIO Спрей двофазний для обʼєму і реконструкції`,
       shortDesc: `Двофазний спрей для об'єму та легкого розчісування.`,
-      fullDesc: `Легкий спрей без обтяження.`,
-      usage: `Розпиліть на вологе волосся та розчешіть.`,
+      fullDesc: `Допомагає полегшити розчісування та підтримувати доглянутий вигляд волосся без обтяження.`,
+      usage: `Має дуже легку водянисту консистенцію — саме спрей, не кремовий. Легко розпилюється по волоссю, не залишає липкості та зовсім не обтяжує його. Аромат приємний, легкий, ближче до нейтрального, ненав'язливий. Чудовий варіант для тих, хто хоче полегшити розчісування та доглядати за волоссям без ефекту обтяження. ❤️`,
       image: 'images/photo_2026-11-28_12-22-29.jpg', images: ['images/photo_2026-11-28_12-22-29.jpg'],
       variants: [{ volume: '250 мл', price: 1040 }]
     },
@@ -2051,8 +2690,8 @@
       id: 'p43', brand: 'KISA CARE', category: 'Пілінг для шкіри голови', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Raywell BIO OLEU Шампунь проти лупи`,
       shortDesc: `Шампунь проти лупи та свербежу шкіри голови.`,
-      fullDesc: `Допомагає заспокоїти шкіру голови та зменшити лупу.`,
-      usage: `Використовуйте курсом до зникнення лупи.`,
+      fullDesc: `Допомагає усувати лупу та заспокоювати шкіру голови під час курсу застосування.`,
+      usage: `Шампунь проти лупи та свербежу шкіри голови. Рекомендую використовувати, якщо у вас є лупа або свербіж шкіри голови. На період використання цього шампуню не потрібно чергувати його з іншими шампунями. Спочатку працюємо над усуненням лупи та свербежу саме за допомогою цього засобу. Миєте голову відповідно до вашого звичного графіка миття, продовжуючи використання до зникнення лупи. Коли лупа та свербіж зникнуть, можна повертатися до звичайного шампуню, підібраного під ваш тип шкіри голови. ❤️ Якщо свербіж або лупа не минають чи посилюються, варто звернутися до дерматолога.`,
       image: 'images/photo_2026-11-28_12-31-34.jpg', images: ['images/photo_2026-11-28_12-31-34.jpg'],
       variants: [{ volume: '250 мл', price: 790 }, { volume: '1000 мл', price: 1700 }]
     },
@@ -2060,8 +2699,8 @@
       id: 'p44', brand: 'KISA CARE', category: 'Пілінг для шкіри голови', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Raywell BIO FYTO Крем потрійної дії`,
       shortDesc: `Крем для зволоження та комфорту шкіри голови.`,
-      fullDesc: `Допомагає зволожити суху шкіру голови без обтяження.`,
-      usage: `Наносіть по проділах на чисту вологу шкіру голови.`,
+      fullDesc: `Допомагає зволожити шкіру голови та зменшити відчуття сухості та стягнутості.`,
+      usage: `Також він підійде тим, у кого сухий тип шкіри голови та відчуття стягнутості й дискомфорту. Крем допомагає зволожити шкіру голови, підтримати її комфортний стан і забезпечити додатковий догляд. Особливо рекомендую звернути на нього увагу в осінньо-зимовий період, коли через холод, опалення та перепади температур шкіра голови може ставати сухішою. Як правильно використовувати? Миємо голову шампунем. На чисту вологу шкіру голови наносимо крем по проділах. Розподіляємо засіб по шкірі голови. Після нанесення висушуємо волосся феном. І найголовніше: крем не створює відчуття жирності, не обтяжує волосся та не робить шкіру голови більш жирною.`,
       image: 'images/photo_2026-11-28_12-53-41.jpg', images: ['images/photo_2026-11-28_12-53-41.jpg'],
       variants: [{ volume: '250 мл', price: 1250 }]
     },
@@ -2069,8 +2708,8 @@
       id: 'p45', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь RAYWELL BIO HIDRA зволожуючий`,
       shortDesc: `Зволожуючий шампунь для нормальної та сухої шкіри голови.`,
-      fullDesc: `М'яко очищує та зволожує.`,
-      usage: `Спіньте та змийте водою.`,
+      fullDesc: `Делікатно очищує та підтримує зволоженість волосся і шкіри голови.`,
+      usage: `Зволожувальний шампунь для нормального та сухого типу шкіри голови. 💧 Чудово піниться, має дуже приємний аромат молочного йогурту 🥛 Консистенція середня — не надто густа й не рідка, тому шампуню вистачає надовго. Ідеальний варіант для комфортного щоденного догляду за волоссям!`,
       image: 'images/photo_2026-11-28_12-44-57.jpg', images: ['images/photo_2026-11-28_12-44-57.jpg'],
       variants: [{ volume: '275 мл', price: 1100 }]
     },
@@ -2078,8 +2717,8 @@
       id: 'p46', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Маска для сухого волосся зволожуюча Raywell bio HIDRA`,
       shortDesc: `Зволожуюча маска з олією японської камелії.`,
-      fullDesc: `Пом'якшує та розгладжує сухе і пористе волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Маска з рівнем pH для сухого волосся дає помітний ефект вже після першого використання. Миттєвий результат досягається завдяки комбінації довго- та коротколанцюгових кондиціонуючих складових маски, що заповнюють порожнечі пошкодженого волосся. Олія японської камелії робить волосся більш м'яким та блискучим, усуває ламкість. Вищі жирні спирти натурального походження сприяють гладкості волосся та перешкоджають втраті вологи. Для більшого ефекту рекомендується використовувати разом з іншими продуктами цієї ж серії. Основні властивості: зволожує, розгладжує, живить та надає блиску навіть сильнопошкодженому волоссю. Склад: олія японської камелії, вищі жирні спирти природного походження.`,
+      usage: `Маска максимально зволожує, розгладжує та полегшує розплутування волосся. 🤍 Особливо рекомендую для пористого волосся, фарбованого блонду та волосся після процедур кератину. Її можна використовувати як засіб 2 в 1: • Після кожного миття — як кондиціонер для розгладження та зволоження. • 1 раз на тиждень — як повноцінну маску, залишаючи на 20 хвилин. Має досить виражений, але дуже приємний аромат. Чудовий варіант для регулярного догляду, коли хочеться м’якого, гладенького та слухняного волосся! ✨`,
       image: 'images/photo_2026-11-28_12-49-23.jpg', images: ['images/photo_2026-11-28_12-49-23.jpg'],
       variants: [{ volume: '245 мл', price: 988 }, { volume: '500 мл', price: 1500 }]
     },
@@ -2087,8 +2726,8 @@
       id: 'p47', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Крем-термозахист Raywell bio TEN IN ONE`,
       shortDesc: `Багатофункціональний незмивний крем-термозахист 10 в 1.`,
-      fullDesc: `Зволожує, розгладжує та захищає під час укладки.`,
-      usage: `Нанесіть на волосся перед сушінням або вирівнюванням.`,
+      fullDesc: `Незмивний крем-термозахист 10 в 1 – це багатофункціональний засіб, який поєднує догляд, захист і стайлінг в одному продукті. Ідеально підходить для всіх типів волосся, особливо якщо ви регулярно користуєтесь феном, праскою чи плойкою.`,
+      usage: `Засіб максимально зволожує волосся, розгладжує пухнастість і допомагає зробити його більш гладеньким та слухняним. 🤍 Особливо рекомендую для дуже сухого та нормального волосся, яке сильно плутається, має посічені кінчики та потребує додаткового зволоження. Трішки обтяжує волосся, тому найкраще підійде тим, кому потрібне інтенсивне розгладження та живлення. Має досить різкий, але приємний аромат. ✨`,
       image: 'images/photo_2026-11-28_12-58-05.jpg', images: ['images/photo_2026-11-28_12-58-05.jpg'],
       variants: [{ volume: '200 мл', price: 1100 }]
     },
@@ -2096,8 +2735,8 @@
       id: 'p48', brand: 'KISA CARE', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie LUXURY CHROMACTIVE Cristal After Color Кристали з екстрактом гранату`,
       shortDesc: `Кристали для блиску та м'якості кінчиків з екстрактом гранату.`,
-      fullDesc: `Допомагають розгладити довжину та пом'якшити кінчики.`,
-      usage: `Наносити тільки на сухе волосся.`,
+      fullDesc: `Допомагають розгладити волосся, зволожити кінчики та надати природного блиску.`,
+      usage: `Олійка для кінчиків волосся 🤍 Допомагає розгладити волосся, максимально зволожує, додає красивого блиску та робить волосся більш м’яким і слухняним. Особливо рекомендую для сухого та нормального волосся, яке сильно плутається, має посічені кінчики та потребує додаткового догляду. Спосіб використання: наносити тільки на повністю сухе волосся, розподіляючи невелику кількість засобу по довжині та на кінчики. Можна використовувати після укладки для додаткового блиску та гладкості. ✨`,
       image: 'images/photo_2026-11-28_13-13-16.jpg', images: ['images/photo_2026-11-28_13-13-16.jpg'],
       variants: [{ volume: '100 мл', price: 1150 }]
     },
@@ -2105,8 +2744,8 @@
       id: 'p49', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Маска з молочними протеїнами з кислим pH Envie Milk Luxury`,
       shortDesc: `Маска з молочними протеїнами та кислим pH.`,
-      fullDesc: `Розгладжує та пом'якшує сухе і фарбоване волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Маска для волосся з молочними протеїнами Envie Milk Luxury — оновлена формула маски Envie Milk Protein з активними компонентами для відновлення волосся, заповнення нестачі білків та глибокого зволоження. Робить локони пружними та еластичними від коренів до кінчиків без обтяження.`,
+      usage: `Маска максимально розгладжує волосся, допомагає впоратися із сухістю, сплутаністю та посіченими кінчиками. 🤍 Підходить як для нормального, так і для дуже сухого волосся. Особливо рекомендую для фарбованого та пористого волосся, яке потребує інтенсивного догляду. Має приємний, ніжний молочний аромат. Чудовий варіант для тих, хто любить гладеньке, м’яке та доглянуте волосся! ✨`,
       image: 'images/photo_2026-11-28_13-16-09.jpg', images: ['images/photo_2026-11-28_13-16-09.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1600 }]
     },
@@ -2114,8 +2753,8 @@
       id: 'p50', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie MILK LUXURY шампунь з молочними протеїнами`,
       shortDesc: `М'який шампунь з молочними протеїнами.`,
-      fullDesc: `Ніжно очищує з легким йогуртовим ароматом.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: `Цей шампунь — хороший вибір для різних типів волосся, особливо для сухого та хвилястого або кучерявого. Мʼяка формула ніжно очищує шкіру голови, допомагає підтримувати комфорт та м'якість волосся на дотик.`,
+      usage: `Добре піниться, тому засобу вистачає надовго. 🤍 Має приємний, ненав’язливий аромат йогурту, який залишається легким і комфортним під час використання. Чудовий варіант для тих, хто любить ніжні аромати та комфортний догляд за волоссям!`,
       image: 'images/photo_2026-11-28_13-25-16.jpg', images: ['images/photo_2026-11-28_13-25-16.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1300 }]
     },
@@ -2123,8 +2762,8 @@
       id: 'p51', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie MILK LUXURY двофазний спрей з молочними протеїнами`,
       shortDesc: `Двофазний спрей з молочними протеїнами для блиску та розчісування.`,
-      fullDesc: `Полегшує розчісування та додає блиску.`,
-      usage: `Розпиліть на волосся перед розчісуванням або укладкою.`,
+      fullDesc: `Спрей сприяє відновленню структури та зволоженню волосся завдяки формулі, яка не обтяжує волосся та полегшує розчісування. Молочні протеїни та лактоза допомагають підтримувати гладкість, еластичність та блиск.`,
+      usage: `Дуже приємний, ніжний аромат — щось молочне, схоже на йогурт. Запах ненав’язливий, легкий і дуже комфортний. 🤍 Засіб більше спрямований на надання блиску та розгладження волосся. Особливо рекомендую, якщо волосся плутається або вам потрібен засіб для щоденного догляду. Дуже економний у використанні, тому вистачає надовго. ✨`,
       image: 'images/photo_2026-11-28_13-28-00.jpg', images: ['images/photo_2026-11-28_13-28-00.jpg'],
       variants: [{ volume: '250 мл', price: 1040 }]
     },
@@ -2132,8 +2771,8 @@
       id: 'p52', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie MILK LUXURY ALL IN ONE 10в1`,
       shortDesc: `Багатофункціональний крем-термозахист 10 в 1.`,
-      fullDesc: `Захищає при укладці та розгладжує кутикулу.`,
-      usage: `Нанесіть на вологе волосся по довжині та висушіть феном.`,
+      fullDesc: `Переваги: діє як термозахист; допомагає зберігати насиченість кольору фарбованого волосся; розгладжує кутикулу; полегшує розчісування; додає еластичність; відновлює сухі та пошкоджені пасма; доглядає за кінчиками; дарує блиск.`,
+      usage: `Спосіб використання: Після миття наносимо засіб на вологе волосся. Спочатку розподіляємо необхідну кількість продукту на долонях, а потім рівномірно наносимо на волосся, починаючи з кінчиків і рухаючись по довжині. На коріння не наносимо! Після нанесення висушуємо волосся феном. 🤍`,
       image: 'images/photo_2026-11-28_13-30-35.jpg', images: ['images/photo_2026-11-28_13-30-35.jpg'],
       variants: [{ volume: '250 мл', price: 1050 }]
     },
@@ -2141,8 +2780,8 @@
       id: 'p53', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie LUXURY DAILY SHINE MASK Щоденна поживна маска`,
       shortDesc: `Поживна маска з протеїнами та кокосовим молочком.`,
-      fullDesc: `Повертає м'якість та еластичність.`,
-      usage: `Нанесіть по довжині та змийте водою.`,
+      fullDesc: `Особливості та переваги Envie Daily Shine: активні протеїни пшениці, кукурудзи та сої сприяють насиченню волосся корисними елементами; кокосове молочко забезпечує зволоження та захищає від втрати вологи; повертає м'якість та еластичність пошкодженим ділянкам волосся.`,
+      usage: `Нанесіть на чисте вологе волосся по довжині, витримайте кілька хвилин та змийте водою.`,
       image: 'images/photo_2026-11-28_13-33-47.jpg', images: ['images/photo_2026-11-28_13-33-47.jpg'],
       variants: [{ volume: '250 мл', price: 1320 }]
     },
@@ -2150,8 +2789,8 @@
       id: 'p54', brand: 'Маски', category: 'Для фарбованого волосся', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie luxury chromactive color protector маска для збереження кольору з екстрактом гранату`,
       shortDesc: `Маска для фарбованого волосся з кислотним pH та екстрактом гранату.`,
-      fullDesc: `Для фарбованого та пошкодженого волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Маска-захисник кольору з кислотним pH з екстрактом граната. Глибоко реструктурує волосся, згладжує кутикулу, надає мʼякість та блиск. Розроблена для догляду за фарбованим і пошкодженим волоссям.`,
+      usage: `Має дуже приємний, ніжний аромат. 🤍 Запах не надто виражений, легкий, але надзвичайно приємний і довго залишається на волоссі. Також маска дуже економна у використанні, тому вистачає надовго. ✨`,
       image: 'images/photo_2026-11-28_13-35-41.jpg', images: ['images/photo_2026-11-28_13-35-41.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1450 }]
     },
@@ -2159,8 +2798,8 @@
       id: 'p55', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Pre-Probiotic Detox Trivalent Shampoo Тривалентний шампунь з пробіотиком`,
       shortDesc: `Детокс-шампунь з пробіотиком для свіжості та балансу.`,
-      fullDesc: `Очищує шкіру голови та підтримує відчуття легкості.`,
-      usage: `Підходить для регулярного миття.`,
+      fullDesc: `Детокс і підтримка балансу шкіри голови: допомагає очистити шкіру голови, підтримує відчуття свіжості та легкості, нормалізує рівень pH і надає волоссю доглянутого блиску.`,
+      usage: `Це один із моїх найулюбленіших шампунів! ❤️ Я його просто обожнюю. І, чесно, ще не було жодного клієнта, якому б він не підійшов. Особливо рекомендую для жирного типу шкіри голови, якщо ви миєте волосся щодня, через день або раз на два дні. Чудовий варіант для регулярного очищення та догляду за шкірою голови. Перевірений мною фаворит, який я із задоволенням рекомендую своїм клієнтам! ✨`,
       image: 'images/photo_2026-11-28_13-51-05.jpg', images: ['images/photo_2026-11-28_13-51-05.jpg'],
       variants: [{ volume: '500 мл', price: 640 }]
     },
@@ -2168,8 +2807,8 @@
       id: 'p56', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Nutra Shine Leave-On Repair Cream Оксамитовий незмивний крем з термоактивною технологією`,
       shortDesc: `Незмивний крем-термозахист для гладкості та зволоження.`,
-      fullDesc: `Розгладжує довжину та захищає під час укладки.`,
-      usage: `Нанесіть на волосся перед сушінням феном.`,
+      fullDesc: `Допомагає розгладити довжину, зменшити пухнастість та захистити волосся під час укладки.`,
+      usage: `Дуже класний термозахист із приємною текстурою. 🤍 Засобу вистачає надовго — приблизно на 3–5 місяців, залежно від густоти та довжини волосся. Не склеює та не обтяжує волосся, добре розгладжує, додатково зволожує. Особливо рекомендую для дуже сухого волосся та волосся з посіченими кінчиками, яке потребує додаткового догляду. Має приємний, ненав’язливий аромат із нейтральними нотками. Чудовий варіант для регулярного догляду та захисту волосся під час укладки феном! ✨`,
       image: 'images/photo_2026-11-28_14-16-19.jpg', images: ['images/photo_2026-11-28_14-16-19.jpg'],
       variants: [{ volume: '200 мл', price: 580 }]
     },
@@ -2177,8 +2816,8 @@
       id: 'p57', brand: 'KISA CARE', category: 'Пілінг для шкіри голови', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Pre-Probiotic Exfoliating Detox Cream Скраб антиоксидант з пробіотиком`,
       shortDesc: `Скраб-детокс з пробіотиком для шкіри голови.`,
-      fullDesc: `Делікатно очищує шкіру голови та додає свіжості.`,
-      usage: `Використовуйте за потреби під час миття голови.`,
+      fullDesc: `Делікатно відлущує та очищує шкіру голови, даруючи відчуття свіжості та легкості.`,
+      usage: `Рекомендую цей скраб для жирного типу шкіри голови, особливо якщо є свербіж та лупа. 🤍 Скраб допомагає зменшити відчуття жирності, додає свіжості та легкого прикореневого об’єму. Після використання волосся довше залишається свіжим, а шкіра голови відчуває приємну чистоту та легкість. ✨`,
       image: 'images/photo_2026-11-28_14-17-11.jpg', images: ['images/photo_2026-11-28_14-17-11.jpg'],
       variants: [{ volume: '200 мл', price: 440 }]
     },
@@ -2186,8 +2825,8 @@
       id: 'p58', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Відновлюючий еліксир для волосся MAIS REVIVE ELIXIR HAIR TREATMENT`,
       shortDesc: `Термозахисний спрей-еліксир для гладкості волосся.`,
-      fullDesc: `Зменшує пухнастість та захищає під час укладки.`,
-      usage: `Розпиліть на волосся перед укладкою.`,
+      fullDesc: `Допомагає розгладити волосся, зменшити пухнастість та захистити під час гарячого укладання.`,
+      usage: `Має неймовірно приємний, дорогий парфумований аромат. 🤍 Після нанесення запах залишається на волоссі приблизно до 5 годин, але протягом усього дня не тримається. Термозахисний спрей підходить для всіх типів волосся. Основний ефект — розгладження: допомагає прибрати пухнастість, робить волосся більш гладеньким, слухняним і доглянутим. Особливо сподобається тим, хто любить ефект гладенького волосся та розкішні парфумовані аромати. ✨`,
       image: 'images/photo_2026-11-28_14-18-03.jpg', images: ['images/photo_2026-11-28_14-18-03.jpg'],
       variants: [{ volume: '250 мл', price: 1100 }]
     },
@@ -2195,8 +2834,8 @@
       id: 'p59', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь для живлення та зволоження волосся Nourishing Moisture Extra Moist`,
       shortDesc: `Живильний та зволожуючий шампунь Olorchee.`,
-      fullDesc: `З оліями ши та аргани для сухого волосся.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: `Живильний шампунь Olorchee Nourishing Moisture Extra Moist 🤎 Інтенсивно зволожувальний шампунь з оліями ши та аргани, шовковими й пшеничними протеїнами. Глибоко живить сухе та пошкоджене волосся, робить його м’яким, еластичним і блискучим. Завдяки провітаміну B5 зміцнює волосся та допомагає захистити його від пересушування. Особливо рекомендую для: - Сухого та зневодненого волосся. - Пошкодженого та ослабленого волосся. - Волосся, якому не вистачає м’якості та еластичності.`,
+      usage: `Нанесіть на вологу шкіру голови, спіньте та змийте водою. За потреби повторіть.`,
       image: 'images/photo_2026-11-28_14-18-44.jpg', images: ['images/photo_2026-11-28_14-18-44.jpg'],
       variants: [{ volume: '300 мл', price: 740 }, { volume: '800 мл', price: 1660 }]
     },
@@ -2204,8 +2843,8 @@
       id: 'p60', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь проти лупи Anti Dandruff Shampoo`,
       shortDesc: `Шампунь проти лупи та дискомфорту шкіри голови.`,
-      fullDesc: `Освіжає та очищує шкіру голови.`,
-      usage: `Помасажуйте шкіру голови та змийте.`,
+      fullDesc: `Шампунь проти лупи 🤎 У складі є піритіон цинку, саліцилова кислота, олія чайного дерева та ментол. Допомагає очищувати шкіру голови, освіжати та зменшувати відчуття свербежу. Підходить для регулярного використання.`,
+      usage: `Нанесіть на вологу шкіру голови, помасажуйте кілька хвилин та змийте водою.`,
       image: 'images/photo_2026-11-28_14-19-18.jpg', images: ['images/photo_2026-11-28_14-19-18.jpg'],
       variants: [{ volume: '300 мл', price: 740 }, { volume: '800 мл', price: 1660 }]
     },
@@ -2213,8 +2852,8 @@
       id: 'p61', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Освіжаючий шампунь Ice Cool Shampoo`,
       shortDesc: `Освіжаючий шампунь Olorchee з ментолом.`,
-      fullDesc: `Дарує відчуття прохолоди та свіжості.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: `Освіжаючий шампунь Olorchee Ice Cool Shampoo 🩵 Легкий освіжаючий шампунь, який підходить для різних типів волосся, зокрема фарбованого. Ментол дарує відчуття прохолоди та свіжості, гідролізований шовковий протеїн та провітамін B5 допомагають підтримувати м'якість і зволоженість волосся.`,
+      usage: `Підходить для повсякденного використання та для різних типів волосся. 🤍`,
       image: 'images/photo_2026-11-28_14-20-10.jpg', images: ['images/photo_2026-11-28_14-20-10.jpg'],
       variants: [{ volume: '300 мл', price: 940 }, { volume: '800 мл', price: 1740 }]
     },
@@ -2222,8 +2861,8 @@
       id: 'p62', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь для жирного волосся Anti Grease Shampoo`,
       shortDesc: `Шампунь для жирного типу шкіри голови.`,
-      fullDesc: `Для відчуття свіжості та чистоти коренів.`,
-      usage: `Для щоденного або регулярного миття.`,
+      fullDesc: `Шампунь для жирного типу шкіри голови 🤍 Допомагає підтримувати відчуття свіжості та чистоти коренів. У складі олія чайного дерева, цинк PCA, гідролізований кератин, ментол та пантенол.`,
+      usage: `Підходить для дівчат, які миють голову щодня, через день або раз на два дні. 🤍 Додатково рекомендую використовувати пілінг або скраб для шкіри голови за потреби та в міру. ✨`,
       image: 'images/photo_2026-11-28_14-20-47.jpg', images: ['images/photo_2026-11-28_14-20-47.jpg'],
       variants: [{ volume: '300 мл', price: 740 }, { volume: '800 мл', price: 1680 }]
     },
@@ -2231,8 +2870,8 @@
       id: 'p63', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Кондиціонер для живлення волосся`,
       shortDesc: `Живильний кондиціонер з колагеном.`,
-      fullDesc: `Пом'якшує та розгладжує сухе та пористе волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Живильний кондиціонер для догляду за волоссям 🤍 Містить колаген, який допомагає згладжувати кутикулу, робити волосся більш м'яким, слухняним та блискучим. Особливо рекомендую для сухого та пористого волосся.`,
+      usage: `Нанесіть на чисте вологе волосся по довжині та кінчикам, витримайте кілька хвилин і змийте.`,
       image: 'images/photo_2026-11-28_14-21-23.jpg', images: ['images/photo_2026-11-28_14-21-23.jpg'],
       variants: [{ volume: '300 мл', price: 900 }, { volume: '800 мл', price: 1660 }]
     },
@@ -2240,8 +2879,8 @@
       id: 'p64', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Olorchee Miracle Wave Creme Незмивний крем для кучерявого волосся`,
       shortDesc: `Незмивний крем для хвилястого та кучерявого волосся.`,
-      fullDesc: `Допомагає сформувати завитки та зменшити пухнастість.`,
-      usage: `Нанесіть на вологе або злегка підсушене волосся.`,
+      fullDesc: `Крем додатково зволожує волосся, допомагає сформувати акуратні завитки та зменшити пухнастість.`,
+      usage: `Особливо рекомендую для кучерявого волосся та тих, хто використовує кучерявий метод догляду (Curly Girl Method). ✨`,
       image: 'images/photo_2026-11-28_14-21-56.jpg', images: ['images/photo_2026-11-28_14-21-56.jpg'],
       variants: [{ volume: '280 мл', price: 900 }]
     },
@@ -2249,8 +2888,8 @@
       id: 'p65', brand: 'KISA CARE', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Olorchee Miracle Macadamia Oil`,
       shortDesc: `Незмивна олія макадамії та жожоба.`,
-      fullDesc: `Розгладжує та додає блиску.`,
-      usage: `Наносити тільки на сухе волосся.`,
+      fullDesc: `Олія макадамії для волосся ✨ Незмивний догляд для додаткового зволоження, блиску та слухняності волосся, збагачений олією насіння жожоба.`,
+      usage: `Олія має дуже ніжний і приємний аромат лаванди. 🌿 Не липне на волоссі, максимально розгладжує, робить волосся м'яким і доглянутим. Як використовувати: Наносити тільки на сухе волосся. Спочатку розподілити олію на кінчиках, потім пройтися по довжині. Наприкінці можна додатково просушити волосся прохолодним повітрям фена.`,
       image: 'images/photo_2026-11-28_14-22-46.jpg', images: ['images/photo_2026-11-28_14-22-46.jpg'],
       variants: [{ volume: '50 мл', price: 900 }]
     },
@@ -2258,8 +2897,8 @@
       id: 'p66', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `LATINOIL Chia Oil Thermo Protector`,
       shortDesc: `Термозахисний спрей з олією чіа до 230°C.`,
-      fullDesc: `Захищає під час укладки та пом'якшує волосся.`,
-      usage: `Розпиліть перед сушінням або укладкою.`,
+      fullDesc: `Термозахисний спрей для волосся 🤍 Захищає волосся під час гарячого укладання до 230°C, допомагає розгладити довжину, зволожує та додає шовковистого блиску. Підходить для щоденного використання та не обтяжує тонке волосся.`,
+      usage: `Універсальний термозахисний спрей ❤️ Можна використовувати щодня перед виходом на вулицю або перед сушінням феном чи укладкою. Має приємний аромат персика 🍑, гарно розгладжує та пом'якшує волосся. 🤍`,
       image: 'images/photo_2026-11-28_14-23-49.jpg', images: ['images/photo_2026-11-28_14-23-49.jpg'],
       variants: [{ volume: '60 мл', price: 580 }, { volume: '250 мл', price: 1400 }]
     },
@@ -2267,8 +2906,8 @@
       id: 'p67', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Hair mask SILICONE-LIPID step 3 Силіконово-ліпідна маска для волосся`,
       shortDesc: `Силіконово-ліпідна маска для інтенсивного пом'якшення.`,
-      fullDesc: `Розгладжує та пом'якшує волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Допомагає розгладити та пом'якшити волосся після фарбування, освітлення або інших процедур.`,
+      usage: `Можна використовувати як догляд після миття або під термошапку. Маска зволожує, пом’якшує та обтяжує волосся. Особливо рекомендую для фарбованого волосся, після освітлення, хімічних завивок та процедур реконструкції. ❤️`,
       image: 'images/photo_2026-11-28_15-30-31.jpg', images: ['images/photo_2026-11-28_15-30-31.jpg'],
       variants: [{ volume: '250 мл', price: 960 }, { volume: '500 мл', price: 1800 }, { volume: '1000 мл', price: 2800 }]
     },
@@ -2276,8 +2915,8 @@
       id: 'p68', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Hydra Power Hair mask Зволожуюча маска для волосся`,
       shortDesc: `Зволожуюча маска для м'якості та блиску волосся.`,
-      fullDesc: `Зволожує та зменшує сухість по довжині.`,
-      usage: `Нанесіть на вологе волосся та змийте.`,
+      fullDesc: `Інтенсивно зволожує волосся по довжині, допомагає зменшити сухість та пухнастість.`,
+      usage: `Маска максимально зволожує волосся, злегка обтяжує, але без ефекту перевантаження. Має дуже приємний, насичений, красивий аромат.`,
       image: 'images/photo_2026-12-04_21-54-43.jpg', images: ['images/photo_2026-12-04_21-54-43.jpg'],
       variants: [{ volume: '250 мл', price: 550 }, { volume: '500 мл', price: 880 }, { volume: '1000 мл', price: 1420 }]
     },
@@ -2285,8 +2924,13 @@
       id: 'p69', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `VITAEL DAMAGED HAIR RESTORING MASK Маска відновлююча для пошкодженого волосся`,
       shortDesc: `Відновлююча маска для пошкодженого волосся.`,
-      fullDesc: `Живить та пом'якшує ламке і пошкоджене волосся.`,
-      usage: `Нанесіть на вологе волосся, витримайте та змийте.`,
+      fullDesc: `Переваги та особливості Vitalfarco Vitael Damaged Hair Restoring Mask:
+1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
+2. Забезпечує волоссю інтенсивне живлення, зволоження та регенерацію;
+3. Зміцнює структуру волосяного полотна;
+4. Робить волосся м'яким, сильним, блискучим і легким у догляді;
+5. Збагачений амінокислотами та мінеральними солями`,
+      usage: `Мій абсолютний фаворит! 💙 За 4 роки роботи — жодного негативного відгуку. Підійшла кожному, кому я її рекомендувала. Перевірена часом і любов’ю моїх клієнтів!`,
       image: 'images/photo_2026-12-04_21-52-23.jpg', images: ['images/photo_2026-12-04_21-52-23.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '500 мл', price: 950 }]
     },
@@ -2294,8 +2938,8 @@
       id: 'p70', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Milk smooth & shine Hair Mask Маска для волосся з молочними протеїнами`,
       shortDesc: `Маска з молочними протеїнами для м'якості та розчісування.`,
-      fullDesc: `Пом'якшує пасма та полегшує розчісування.`,
-      usage: `Нанесіть по довжині та змийте.`,
+      fullDesc: `  `,
+      usage: ` 🤍Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
       image: 'images/photo_2026-12-04_21-42-31.jpg', images: ['images/photo_2026-12-04_21-42-31.jpg'],
       variants: [{ volume: '250 мл', price: 770 }, { volume: '500 мл', price: 1390 }]
     },
@@ -2303,8 +2947,8 @@
       id: 'p71', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Mask de Nutricao High Nutrition Маска для сухого та пошкодженого волосся`,
       shortDesc: `Живильна маска для сухого та пошкодженого волосся.`,
-      fullDesc: `Живить та пом'якшує сухе волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `  `,
+      usage: ` 🤍Маска має дуже приємний аромат! ❤️ Злегка зволожує волосся, пом’якшує його, але при цьому зовсім не обтяжує. Особливо рекомендую для пористого волосся та дівчат, у яких волосся постійно плутається і важко розчісується. А загалом маска універсальна — її можна використовувати абсолютно кожному: як для здорового волосся, так і для дуже пошкодженого.`,
       image: 'images/photo_2026-12-03_01-37-06.jpg', images: ['images/photo_2026-12-03_01-37-06.jpg'],
       variants: [{ volume: '250 мл', price: 860 }, { volume: '500 мл', price: 1580 }]
     },
@@ -2312,8 +2956,8 @@
       id: 'p72', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Маска для відновлення волосся SOS-repair`,
       shortDesc: `Зволожуюча маска для м'якості та блиску волосся.`,
-      fullDesc: `Полегшує розчісування та зволожує волосся.`,
-      usage: `Нанесіть на чисте вологе волосся та змийте.`,
+      fullDesc: `Інтенсивно зволожує волосся по довжині, допомагає зменшити сухість та пухнастість.`,
+      usage: `Цю маску можна використовувати і як кондиціонер після кожного миття, і як повноцінну маску — один раз на тиждень, залишаючи на 20 хвилин. Вона універсальна, підходить практично всім. Не обтяжує волосся, забезпечує легке зволоження та полегшує розчісування. За консистенцією вона середня, ближче до рідкої, тому чудово підходить для щоденного використання. Особливо рекомендую дівчатам, у яких від природи пряме або пористе волосся, а також тим, у кого волосся сильно плутається. Чудовий варіант на кожен день замість звичайного кондиціонера! ❤️`,
       image: 'images/photo_2026-12-03_01-38-38.jpg', images: ['images/photo_2026-12-03_01-38-38.jpg'],
       variants: [{ volume: '250 мл', price: 780 }, { volume: '1000 мл', price: 1800 }]
     },
@@ -2321,8 +2965,13 @@
       id: 'p73', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Колагенова розгладжуюча маска для волосся`,
       shortDesc: `Розгладжуюча маска з колагеном для блиску та дисципліни.`,
-      fullDesc: `Розгладжує та зменшує пухнастість.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Переваги та особливості Vitalfarco Vitael Damaged Hair Restoring Mask:
+1. Призначена для дуже пошкодженого, ламкого, крихкого та ослабленого волосся;
+2. Забезпечує волоссю інтенсивне живлення, зволоження та регенерацію;
+3. Зміцнює структуру волосяного полотна;
+4. Робить волосся м'яким, сильним, блискучим і легким у догляді;
+5. Збагачений амінокислотами та мінеральними солями`,
+      usage: `Якщо ви хочете отримати миттєвий ефект розгладження, ніби після кератину, але лише до наступного миття голови, ця маска саме для вас! Особливо рекомендую перед виходом на вулицю в холодну, вітряну погоду, коли волосся починає пушитися та втрачати гладкість. Маска максимально розгладжує волосся, прибирає пухнастість, дисциплінує його та надає ефекту, ніби ви щойно вийшли із салону. Також забезпечує інтенсивне поверхневе зволоження. Якщо ваша ціль — максимальна гладкість, слухняність і контроль пухнастості, обов’язково зверніть увагу на цю маску! ❤️`,
       image: 'images/photo_2026-12-04_22-00-46.jpg', images: ['images/photo_2026-12-04_22-00-46.jpg'],
       variants: [{ volume: '250 мл', price: 770 }, { volume: '500 мл', price: 1480 }, { volume: '1000 мл', price: 2860 }]
     },
@@ -2330,8 +2979,8 @@
       id: 'p74', brand: 'KISA CARE', category: 'Пілінг для шкіри голови', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Ензимний пілінг для шкіри голови (професійний)`,
       shortDesc: `Ензимний пілінг для очищення шкіри голови.`,
-      fullDesc: `Делікатно очищує шкіру голови.`,
-      usage: `Використовуйте за рекомендацією майстра або фахівця.`,
+      fullDesc: `Термозахисний спрей для волосся 🤍 Захищає волосся під час гарячого укладання до 230°C, допомагає розгладити довжину, зволожує та додає шовковистого блиску. Підходить для щоденного використання та не обтяжує тонке волосся.`,
+      usage: `Подбайте про здоров’я шкіри голови — адже красиве та доглянуте волосся починається саме з правильного догляду за нею! ❤️ Ензимний пілінг для домашнього використання. Особливо рекомендую звернути на нього увагу, якщо: • у вас швидко жирніє шкіра голови — для регулярного догляду та профілактики; • спостерігається посилене випадіння волосся; • хочете підтримати здоров’я шкіри голови під час відрощування волосся; • є лупа або свербіж шкіри голови. Важливо! Перед використанням краще проконсультуватися зі своїм майстром або трихологом, щоб переконатися, що цей пілінг підходить саме вашому типу та стану шкіри голови.`,
       image: 'images/photo_2026-12-03_01-42-23.jpg', images: ['images/photo_2026-12-03_01-42-23.jpg'],
       variants: [{ volume: '125 мл', price: 700 }]
     },
@@ -2339,8 +2988,26 @@
       id: 'p75', brand: 'KISA CARE', category: 'Гребінець', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Janeke`,
       shortDesc: `Гребінець`,
-      fullDesc: `Зручна щітка для розчісування волосся.`,
-      usage: `Для щоденного розчісування.`,
+      fullDesc: `Розчіска, яка дбайливо розплутує волосся! 💗
+
+М’яко розчісує волосся, не дере та не пошкоджує його під час розчісування.
+
+✨ Чудово підходить для:
+
+• Густого волосся.
+• Посіченого та пошкодженого волосся.
+• Волосся, яке сильно плутається.
+• Дитячого волосся — також можна використовувати діткам.
+
+Є різні розміри:
+
+• Маленька — зручно брати із собою в сумочку.
+• Велика — для домашнього використання.
+
+Також є різні кольори. Обирайте на сайті або уточнюйте наявність майстра  Наталії ✨
+
+ Зручна, практична та ніжна до вашого волосся! 🩷`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_01-06-49.jpg',
       images: [
         'images/photo_2026-12-06_01-06-49.jpg',
@@ -2360,8 +3027,10 @@
       id: 'p76', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'all', badge: '',
       name: `Envie SOS EXPRESS LUXURY Shampoo Амінокислотний шампунь`,
       shortDesc: `Амінокислотний шампунь для відновлення та об'єму.`,
-      fullDesc: `Ніжно очищує волосся.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: ` Засіб  ніжно очищає волосся, одночасно відновлюючи його природний баланс. Цей шампунь особливо підходить для кучерявого волосся, оскільки помʼякшує його структуру та надає прекрасний обʼєм.`,
+      usage: ` Шампунь підходить для дівчат із нормальним типом шкіри голови, які миють волосся раз на 3–4 дні.
+
+Також чудово підійде для натурально кучерявого волосся та волосся після біозавивки. ❤️`,
       image: 'images/photo_2026-12-06_01-11-37.jpg', images: ['images/photo_2026-12-06_01-11-37.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1650 }]
     },
@@ -2369,8 +3038,12 @@
       id: 'p77', brand: 'KISA CARE', category: 'Для фарбованого волосся', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Envie luxury chromactive color protector шампунь для збереження кольору з екстрактом гранату`,
       shortDesc: `Шампунь для збереження кольору фарбованого волосся.`,
-      fullDesc: `Для фарбованого волосся.`,
-      usage: `Нанесіть на вологе волосся, спіньте та змийте.`,
+      fullDesc: `Envie luxury chromactive color
+protector шампунь для збереження
+кольору з екстрактом гранату
+Шампунь для збереження кольору фарбованого волосся з лужним
+рН, ароматом мельхіору та з екстрактом гранату. Препарат сприяє ефективному очищенню та кондиціонуванню. Шампунь-протектор відмінно підходить для пофарбованого та обробленого волосся.`,
+      usage: ``,
       image: 'images/photo_2026-12-06_01-12-51.jpg', images: ['images/photo_2026-12-06_01-12-51.jpg'],
       variants: [{ volume: '250 мл', price: 700 }, { volume: '1000 мл', price: 1398 }]
     },
@@ -2378,8 +3051,10 @@
       id: 'p78', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo BOTOX keratin відновлювальний шампунь`,
       shortDesc: `Відновлювальний шампунь з кератином.`,
-      fullDesc: `Очищує та пом'якшує тонке і пошкоджене волосся.`,
-      usage: `Спіньте та змийте водою.`,
+      fullDesc: `Шампунь ефективно видаляє забруднення, шкірне сало та залишки стайлінгових засобів, тим самим роблячи волосся більш обʼємним і готовим до процедур відновлення. Кератин, який входить до складу, розгладжує волосся, роблячи його неймовірно мʼяким, шовковистим і сяючим.
+Цей шампунь ідеально підходить для тонкого, ламкого та пошкодженого волосся. Він забезпечить вашій зачісці виразний обʼєм та реструктурування волосяного волокна. Після використання
+Keratin Repair Shampoo ви помітите, як ваші локони стають зволоженими та здоровими по всій довжині.`,
+      usage: `Підходить для нормального та сухого типу шкіри голови. Також можна використовувати для жирного типу шкіри, але в такому випадку рекомендую чергувати його з шампунем, підібраним саме під ваш тип шкіри голови`,
       image: 'images/photo_2026-12-06_01-15-35.jpg', images: ['images/photo_2026-12-06_01-15-35.jpg'],
       variants: [{ volume: '500 мл', price: 660 }]
     },
@@ -2387,8 +3062,17 @@
       id: 'p79', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Nutra Shine Gentle Hydrate Shampoo Щоденний шампунь`,
       shortDesc: `Щоденний шампунь для очищення, зволоження та живлення.`,
-      fullDesc: `Дбайливо очищує та підтримує комфорт.`,
-      usage: `Для щоденного або регулярного миття.`,
+      fullDesc: `Основні властивості шампуню Extremo Nutra Shine Gentle
+Hydrate:
+﻿﻿Дбайливо очищує волосся, ефективно видаляючи забруднення.
+﻿﻿Зволожує та живить волосся, роблячи його мʼяким і еластичним.
+﻿﻿Пролонгує чистоту волосся, забезпечуючи свіжість на тривалий
+час.
+﻿﻿Делікатно видаляє бруд і надлишки жирності, не пересушуючи
+ВОЛОССя.
+﻿﻿Дбає про захисний барʼєр шкіри голови, забезпечуючи її
+здоров'я та комфорт.`,
+      usage: `Підходить для дівчат, які миють волосся щодня, через день або один раз на два дні.`,
       image: 'images/photo_2026-12-06_01-17-19.jpg', images: ['images/photo_2026-12-06_01-17-19.jpg'],
       variants: [{ volume: '500 мл', price: 750 }]
     },
@@ -2396,8 +3080,17 @@
       id: 'p80', brand: 'KISA CARE', category: 'Для фарбованого волосся', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo BOTOX argan шампунь для фарбованого волосся`,
       shortDesc: `Шампунь для фарбованого волосся з аргановою олією.`,
-      fullDesc: `Делікатно очищує фарбоване волосся.`,
-      usage: `Нанесіть на вологу шкіру голови та змийте.`,
+      fullDesc: `Шампунь підходить для фарбованого волосся та допомагає зберігати насиченість кольору. 💛
+
+Якщо ви фарбуєте волосся, але миєте голову щодня або через день, рекомендую мати у своєму догляді два різні шампуні:
+
+1. Шампунь для фарбованого волосся — для збереження кольору (саме цей).
+2. Шампунь для жирного типу шкіри голови — для якісного очищення відповідно до ваших потреб.
+
+Тобто, якщо у вас жирний тип шкіри голови, навіть за наявності фарбованого волосся не варто обмежуватися лише одним шампунем.
+
+Якщо ви не фарбуєте волосся, але маєте жирний тип шкіри голови, також рекомендую мати два шампуні, які можна чергувати відповідно до потреб шкіри голови. 💙`,
+      usage: `   `,
       image: 'images/photo_2026-12-06_01-18-54.jpg', images: ['images/photo_2026-12-06_01-18-54.jpg'],
       variants: [{ volume: '500 мл', price: 660 }]
     },
@@ -2405,8 +3098,11 @@
       id: 'p81', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo BOTOX keratin відновлювальний кондиціонер`,
       shortDesc: `Відновлювальний кондиціонер з кератином.`,
-      fullDesc: `Пом'якшує та розгладжує волосся.`,
-      usage: `Нанесіть по довжині після шампуню та змийте.`,
+      fullDesc: `Extremo BOTOX keratin
+відновлювальний кондиціонер
+Кондиціонер для пошкодженого волосся Botox Keratin Hyaluronic Acid
+Repair Conditioner - це частина унікальної лінійки, розробленої спеціально для відновлення та зміцнення волосся. Завдяки інноваційному поєднанню гідралізованої гіалуронової кислоти та гідролізованого кератину, цей кондиціонер надає волоссю неймовірну якість та здоровʼя.`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_01-25-46.jpg', images: ['images/photo_2026-12-06_01-25-46.jpg'],
       variants: [{ volume: '500 мл', price: 660 }]
     },
@@ -2414,8 +3110,16 @@
       id: 'p82', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Nutra Shine Nourishing Conditioner Ультраживильний кондиціонер`,
       shortDesc: `Ультраживильний кондиціонер для блиску та гладкості.`,
-      fullDesc: `Допомагає розгладити волосся та зменшити сухість.`,
-      usage: `Нанесіть по довжині та змийте.`,
+      fullDesc: `Основні властивості кондиціонера Extremo Nutra Shine:
+﻿﻿Розгладжує волосся, надаючи йому природний блиск.
+﻿﻿Зволожує волосся, запобігаючи сухості та ламкості.
+﻿﻿Робить волосся доглянутим по всій довжині, забезпечуючи йому Мʼякість та шовковистість.
+﻿﻿Живить волосся, допомагаючи відновити його пошкоджену
+структуру.
+﻿﻿Робить волосся слухняним та гладким на дотик.
+﻿﻿Для досягнення максимального ефекту рекомендується використовувати кондиціонер разом з шампунем з цієї ж серії
+Extremo Nutra Shine.`,
+      usage: `   `,
       image: 'images/photo_2026-12-06_01-30-06.jpg', images: ['images/photo_2026-12-06_01-30-06.jpg'],
       variants: [{ volume: '500 мл', price: 790 }]
     },
@@ -2423,8 +3127,11 @@
       id: 'p83', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Pre-Probiotic Detox Conditioner Кондиціонер з пробіотиком`,
       shortDesc: `Кондиціонер з пробіотиком для ослабленого волосся.`,
-      fullDesc: `Підтримує м'якість та еластичність волосся.`,
-      usage: `Нанесіть на вологе волосся після миття та змийте.`,
+      fullDesc: `Extremo Pre-Probiotic Detox
+Conditioner Кондиціонер з пробіотиком
+Кондиціонер Extremo Pre-Probiotic Detox Trivalent Conditioner - це
+інноваційний тривалентний засіб з пробіотиком, призначений для комплексного догляду за ослабленим волоссям та відновлення його здоровʼя. Розроблений італійськими спеціалістами професійного бренду Extremo Professional, цей кондиціонер має багато переваг, які зроблять ваше волосся еластичним, сильним і доглянутим. `,
+      usage: `  `,
       image: 'images/photo_2026-12-06_01-30-48.jpg', images: ['images/photo_2026-12-06_01-30-48.jpg'],
       variants: [{ volume: '500 мл', price: 640 }]
     },
@@ -2432,8 +3139,11 @@
       id: 'p84', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Експрес-догляд для відновлення волосся за 1 хвилину Recovery Cream One Minute Repair`,
       shortDesc: `Експрес-догляд за 1 хвилину з кератином та пантенолом.`,
-      fullDesc: `Полегшує розчісування та додає гладкості.`,
-      usage: `Нанесіть по довжині та змийте.`,
+      fullDesc: `Експрес-догляд для пошкодженого волосся за 1 хвилину з гідролізованим кератином та пантенолом. Відновлюючий крем інтенсивно кондиціонує,
+доповогає відновитикуилу волостя, надаючи ладкість
+Захищає волосся від пошкоджень під час щоденних укладок. Робить волосся здоровим на вигляд та полегшує розчісування. Інноваційна професійна формула для здоровʼя та якості вашого волосся.`,
+      usage: `полегшує розчісування
+• надає гладкість ~ відновлює пошкоджене волосся`,
       image: 'images/photo_2026-12-06_01-31-51.jpg', images: ['images/photo_2026-12-06_01-31-51.jpg'],
       variants: [{ volume: '300 мл', price: 990 }, { volume: '800 мл', price: 1860 }]
     },
@@ -2441,8 +3151,24 @@
       id: 'p85', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Відновлюючий кондиціонер BEAVER Damage Repair Argan Oil of Morocco Conditioner`,
       shortDesc: `Кондиціонер для пошкодженого волосся з аргановою олією.`,
-      fullDesc: `Пом'якшує та полегшує розчісування.`,
-      usage: `Нанесіть по довжині та змийте.`,
+      fullDesc: `Активні компоненти:
+﻿﻿Арганова олія — інтенсивно живить, зволожує, відновлює структуру волосся, надає мʼякості та захищає від зовнішніх чинників
+﻿﻿Гідролізований кератин — заповнює пошкодження, зміцнює волосся та зменшує ламкість
+﻿﻿Екстракт кіноа — збагачує волосся амінокислотами, вітамінами й мінералами, робить його гладким і слухняним`,
+      usage: `Швидко проникає у структуру волосся, відновлюючи його зсередини
+﻿﻿Глибоко зволожує, підтримує оптимальний
+водний баланс
+﻿﻿Робить волосся міцним, мʼяким і еластичним
+﻿﻿Ефективно відновлює сухе та пошкоджене після фарбування й хімічних процедур
+ВОЛОССЯ
+﻿﻿Надає локонам блиск і шовковисту гладкість
+﻿﻿Захищає від негативного впливу
+навколишнього середовища (УФ-
+випромінювання, сухе повітря, перепади
+температур)
+﻿﻿Зберігає насиченість кольору фарбованого волосся завдяки технології Color Brillianting
+Tech
+﻿﻿Полегшує розчісування та укладання`,
       image: 'images/photo_2026-12-06_01-37-01.jpg', images: ['images/photo_2026-12-06_01-37-01.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2450,8 +3176,12 @@
       id: 'p86', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Живильний кондиціонер BEAVER Nourish Marula Oil Conditioner для сухого волосся`,
       shortDesc: `Живильний кондиціонер з олією марули та екстрактом кіноа.`,
-      fullDesc: `Розгладжує та додає м'якості сухому волоссю.`,
-      usage: `Нанесіть на чисте вологе волосся та змийте.`,
+      fullDesc: `Формула на основі олії марули та екстракту кіноа глибоко зволожує і живить сухе волосся, відновлює пошкоджену структуру та розгладжує кутикулу. Волосся стає більш слухняним, легко розчісується та піддається укладанню. Високий вміст пальмітинової та олеїнової кислот активізує внутрішні процеси, що запобігають передчасному старінню і випадінню волосся.
+Створюється природний захисний барʼєр, який утримує вологу та зберігає еластичність волосся
+надовго.
+Олія марули захищає колір від вигорання, мінімізує негативний вплив довкілля та надає волоссю розкішного блиску й вишуканого
+аромату.`,
+      usage: ``,
       image: 'images/photo_2026-12-06_01-41-56.jpg', images: ['images/photo_2026-12-06_01-41-56.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2459,8 +3189,10 @@
       id: 'p87', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Кондиціонер з кератином BEAVER Brazilian Keratin Smoothing Conditioner`,
       shortDesc: `Кондиціонер з кератином для еластичності волосся.`,
-      fullDesc: `Допомагає підтримувати гладкість та еластичність.`,
-      usage: `Нанесіть по довжині та змийте.`,
+      fullDesc: `Професійний кондиціонер Brazilian Keratin
+Smoothing Conditioner створений для
+інтенсивного зволоження, відновлення та зміцнення волосся. Його формула на основі гідролізованого кератину глибоко проникає у структуру волосся, відновлює пошкоджені ділянки та заповнює мікропорожнини, повертаючи локонам гладкість і еластичність.`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_02-04-36.jpg', images: ['images/photo_2026-12-06_02-04-36.jpg'],
       variants: [{ volume: '350 мл', price: 800 }, { volume: '730 мл', price: 1400 }]
     },
@@ -2468,8 +3200,16 @@
       id: 'p88', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Кондиціонер розгладжуючий для волосся Raywell BIO BOMA`,
       shortDesc: `Розгладжуючий кондиціонер Raywell BIO BOMA.`,
-      fullDesc: `Пом'якшує та робить пасма слухняними.`,
-      usage: `Нанесіть по довжині після миття та змийте.`,
+      fullDesc: `Основні властивості:
+﻿﻿розгладжує та помʼякшує волосся
+﻿﻿надає блиску та доглянутого вигляду
+﻿﻿інтенсивно зволожує та живить
+﻿﻿відновлює пошкоджену структуру
+﻿﻿робить волосся слухняним і гладким по всій довжині
+Для максимального результату рекомендовано
+використовувати разом із шампунем цієї серії.
+Помітний ефект після першого застосування, біологічно активні органічні компоненти, доведена ефективність, без парабенів, cruelty free, 100% італійський продукт.`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_02-08-31.jpg', images: ['images/photo_2026-12-06_02-08-31.jpg'],
       variants: [{ volume: '250 мл', price: 790 }, { volume: '1000 мл', price: 1450 }]
     },
@@ -2477,8 +3217,9 @@
       id: 'p89', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Кондиціонер для волосся BEAVER Cherry Blossom Conditioner з екстрактом квітів Сакури`,
       shortDesc: `Щоденний кондиціонер з екстрактом квітів сакури та кіноа.`,
-      fullDesc: `Полегшує розчісування та додає еластичності.`,
-      usage: `Нанесіть по довжині та змийте.`,
+      fullDesc: `Кондиціонер для волосся Beaver Cherry Blossom ефективно відновлює дуже "втомлене", слабке, тьмяне і пошкоджене волосся. Глибоко кондиціонує, робить волосся більш слухняним під час розчісування й укладання. До складу засобу входять екстракт Кіноа, протеїни органічної пшениці, кукурудзи та сої, які зміцнюють волосся по всій довжині, зволожують, розгладжують і надають еластичності.`,
+      usage: `Аромат: дуже ніжний, легкий і ненав’язливий. Не різкий, не насичений, на волоссі відчувається делікатно, залишаючи легкий елегантний шлейф.
+Ідеальний варіант для дівчат, які не люблять інтенсивних ароматів у догляді, але хочуть, щоб волосся приємно пахло.`,
       image: 'images/photo_2026-12-06_02-09-07.jpg', images: ['images/photo_2026-12-06_02-09-07.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2486,8 +3227,13 @@
       id: 'p90', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Маска для інтенсивного зволоження волосся Olorchee Hydro Spa Mask`,
       shortDesc: `Маска для інтенсивного зволоження з аргановою олією та пантенолом.`,
-      fullDesc: `Зволожує та запобігає сухості кінчиків.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `До складу Olorchee Hydro Spa Mask входять
+арганова олія, пантенол і гліцерин — потужне поєднання компонентів, яке забезпечує інтенсивне зволоження, зберігає вологу всередині волосся та запобігає ламкості й посіченню кінчиків.
+﻿﻿Гліцерин — природний зволожувач, що притягує вологу з повітря та утримує її у волоссі, надаючи мʼякість і гладкість.
+﻿﻿Арганова олія підвищує пружність волосся, роблячи його стійкішим до механічних пошкоджень під час укладки чи розчісування.
+﻿﻿Пантенол огортає волосся тонкою плівкою, створюючи ефект густоти, додаючи обʼєму та
+блиску.`,
+      usage: ``,
       image: 'images/photo_2026-12-06_02-16-57.jpg', images: ['images/photo_2026-12-06_02-16-57.jpg'],
       variants: [{ volume: '500 мл', price: 1500 }, { volume: '1000 мл', price: 2480 }]
     },
@@ -2495,8 +3241,13 @@
       id: 'p91', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Маска BEAVER Nourish Marula Oil Hair Mask для глибокого живлення з олією Марули`,
       shortDesc: `Живильна маска для сухого та пошкодженого волосся з олією марули.`,
-      fullDesc: `Розгладжує та живить сухе волосся.`,
-      usage: `Нанесіть по довжині, витримайте та змийте.`,
+      fullDesc: `Рекомендації:
+для сухого, ламкого, пошкодженого волосся,
+після фарбування, хімічної завивки або
+термоукладки.`,
+      usage: `Маска дуже зволожує волосся, максимально розгладжує, пропитує волосся зсередини, надає неймовірного дорогого запаху. Шлейф запаху від маски залишається до наступного миття.
+
+Дуже охірєнна маска, особливо для тих, хто любить ефект розсипчастого, важкого, розгладженого волосся і неймовірного запаху на волоссі.`,
       image: 'images/photo_2026-12-06_02-18-03.jpg', images: ['images/photo_2026-12-06_02-18-03.jpg'],
       variants: [{ volume: '250 мл', price: 1100 }]
     },
@@ -2504,8 +3255,20 @@
       id: 'p92', brand: 'KISA CARE', category: 'Маски', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Зволожуюча маска BEAVER Coconut Oil & Quinoa Mask для сухого і пористого волосся`,
       shortDesc: `Зволожуюча маска з кокосовою олією та екстрактом кіноа.`,
-      fullDesc: `Зволожує сухе та пористе волосся.`,
-      usage: `Витримувати на волоссі хвилин 20 та змити.`,
+      fullDesc: `Результат застосування.
+﻿﻿глибоко зволожене, м'яке та слухняне
+ВОЛОССЯ
+﻿﻿зменшення ламкості та посічених кінчиків
+﻿﻿легке розчісування без сплутування
+﻿﻿природний блиск і доглянутий вигляд
+﻿﻿комфортний стан шкіри голови без сухості
+Маска не містить SLS та SLES, має концентровану професійну формулу та дарує салонний ефект у домашньому догляді. Ніжний аромат кокоса залишається на волоссі після
+використання.`,
+      usage: `Має виражений запах кокосу, тобто підійде тим, хто любить саме такий запах. Виражений, насичений, але дуже-дуже гарний та приємний.
+
+Максимально зволожує волосся. Рекомендовано витримувати на волоссі хвилин 20.
+
+Використовувати лише як маску. Як кондиціонер 2 в 1 вона не підійде, тому що максимально густа та спрямована на максимальне зволоження волосся.`,
       image: 'images/photo_2026-12-06_02-20-12.jpg', images: ['images/photo_2026-12-06_02-20-12.jpg'],
       variants: [{ volume: '250 мл', price: 1100 }]
     },
@@ -2513,8 +3276,18 @@
       id: 'p93', brand: 'KISA CARE', category: 'Термозахист крем', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Амінокислотний крем-термозахист для волосся DARE Carbon`,
       shortDesc: `Амінокислотний крем-термозахист для гладкості та захисту.`,
-      fullDesc: `Зменшує пухнастість та полегшує розчісування.`,
-      usage: `Нанесіть на вологе волосся по довжині.`,
+      fullDesc: `Волосся стає мʼяким, гнучким і комфортним на дотик. Крем дарує ефект гладкості без жирності чи тяжкості. Пасма краще розчісуються, не пушаться й довше зберігають акуратний вигляд.
+Аромат тримається на волоссі кілька годин,
+залишаючи легку шлейфову ноту.
+Тип волосся:
+Підійде для всіх типів волосся, оскільки формула не обтяжує. Особливо добре проявляє себе на
+сухому, пошкодженому, пористому та
+фарбованому волоссі, яке потребує делікатного
+захисту.
+Спосіб застосування:
+Нанесіть невелику кількість крему на чисте вологе або трохи підсушене рушником волосся.
+Розподіліть по довжині`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_02-29-22.jpg', images: ['images/photo_2026-12-06_02-29-22.jpg'],
       variants: [{ volume: '50 мл', price: 350 }, { volume: '100 мл', price: 490 }, { volume: '1000 мл', price: 1420 }]
     },
@@ -2522,8 +3295,23 @@
       id: 'p94', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Термозахисний спрей з кератином BEAVER Brazilian Keratin Smoothing Heat Protection Spray`,
       shortDesc: `Термозахисний спрей з кератином для еластичності волосся.`,
-      fullDesc: `Захищає під час термоукладки та згладжує довжину.`,
-      usage: `Наносіть перед сушінням феном або укладкою.`,
+      fullDesc: `Кому підходить
+Спрей підходить для всіх типів волосся та
+особливо рекомендований для:
+﻿﻿пошкодженого й ослабленого волосся, яке
+часто піддається термічному або хімічному
+впливу;
+﻿﻿сухого та ламкого волосся, що потребує інтенсивного зволоження й живлення;
+﻿﻿пористого та пухнастого волосся — для
+згладжування та контролю;
+﻿﻿фарбованого волосся — для збереження
+яскравості та стійкості кольору;
+﻿﻿тонкого волосся — завдяки легкій текстурі
+без обтяження;
+﻿﻿неслухняного й кучерявого волосся — для
+полегшення укладання та підвищення керованості.
+Результат застосування`,
+      usage: `Термозахисний спрей з кератином від Beaver Professional — ідеальне рішення для тих, хто прагне зберегти здоров’я й красу волосся, не відмовляючись від термоукладання. Інноваційна формула забезпечує ефект, максимально наближений до салонного догляду.`,
       image: 'images/photo_2026-12-06_02-34-18.jpg', images: ['images/photo_2026-12-06_02-34-18.jpg'],
       variants: [{ volume: '200 мл', price: 760 }]
     },
@@ -2531,8 +3319,17 @@
       id: 'p95', brand: 'KISA CARE', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Сатинова олія для захисту та блиску волосся Full Force SATIN OIL GLOW UP HAIR`,
       shortDesc: `Сатинова олія для кінчиків та блиску волосся.`,
-      fullDesc: `Полегшує розчісування та додає блиску.`,
-      usage: `Нанесіть на сухі кінчики та завершіть холодним повітрям фена.`,
+      fullDesc: `Опис
+Створює захисний шар для кінчиків волосся, запобігає січенню, полегшує розчісування, живить і надає блиск. Формула містить олію насіння сафлору та абіссінської гірчиці, а також вітаміни А і Е.
+Спосіб використання: Кілька крапель олії розітріть у долонях і нанесіть на сухі кінчики волосся, після чого розчешіть; засіб не потребує
+змивання.`,
+      usage: `Олійка має дуже гарний, ніжний та ненав’язливий аромат із легкими нотками персика та фруктів 🍑
+
+Не обтяжує волосся, не залишає липкості, робить його м’яким, гладеньким і блискучим.
+
+Запах дуже делікатний, легенький і приємний — саме для тих, хто не любить насичених ароматів на волоссі.
+
+Важливо: після нанесення олійки обов’язково завершуйте догляд холодним повітрям фена.`,
       image: 'images/photo_2026-12-06_02-36-20.jpg', images: ['images/photo_2026-12-06_02-36-20.jpg'],
       variants: [{ volume: '30 мл', price: 600 }]
     },
@@ -2540,8 +3337,19 @@
       id: 'p96', brand: 'KISA CARE', category: 'Олійка для кінчиків', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Олія для волосся парфумована BEAVER The perfect oil love`,
       shortDesc: `Парфумована олія для зволоження та захисту кольору.`,
-      fullDesc: `Додає м'якості та блиску з парфумованим ароматом.`,
-      usage: `Наносіть на сухе волосся по довжині та кінчиках.`,
+      fullDesc: `BEAVER The Perfect Oil Love — це поєднання
+ефективного догляду за волоссям і вишуканого парфумованого аромату. Олія створена для
+глибокого зволоження, живлення та захисту
+фарбованого волосся, допомагає зберегти яскравість і насиченість кольору, надає волоссю мʼякість, еластичність і природний блиск.`,
+      usage: `Це ще одна моя найулюбленіша олійка саме через її аромат! ❤️
+
+Має дуже дорогий, насичений, приємний парфумований запах, але водночас не надто різкий.
+
+Ідеально підійде для тих, хто любить, коли волосся пахне дорогими парфумами. Більше того, ця олійка може навіть замінити вам аромат парфумів!
+
+Уявіть: ви просто наносите її на сухе волосся, розподіляєте по довжині та кінчиках, завершуєте холодним повітрям фена — і отримуєте не лише доглянуті кінчики, а й неймовірний парфумований шлейф на волоссі.
+
+Тобто ви одночасно доглядаєте за волоссям і ніби наносите на себе улюблені парфуми. Тільки замість парфумів — ваша олійка! 😍`,
       image: 'images/photo_2026-12-06_02-38-18.jpg', images: ['images/photo_2026-12-06_02-38-18.jpg'],
       variants: [{ volume: '50 мл', price: 800 }]
     },
@@ -2549,8 +3357,19 @@
       id: 'p97', brand: 'KISA CARE', category: 'Термозахист спрей', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Extremo Unique Ten in One Термозахист для волосся`,
       shortDesc: `Багатофункціональний термозахист 10 в 1 для волосся.`,
-      fullDesc: `Зменшує пухнастість, захищає та полегшує розчісування.`,
-      usage: `Розпиліть на вологе волосся перед укладкою.`,
+      fullDesc: `Дія термозахисту:
+﻿﻿Додає сяйво і усуває кучеряве волосся,
+﻿﻿Відновлює волосся,
+﻿﻿Розгладжує,
+﻿﻿Захищає волосся від перегріву,
+﻿﻿Полегшує розчісування,
+﻿﻿Розплутує волосся,
+﻿﻿Відновлює кінчики, що січуться,
+﻿﻿Надає обʼєм,
+﻿﻿Захищає колір,
+﻿﻿Дарує приємний аромат.
+Інструкція: розпиліть на вимите і вологе волосся, потім розчешіть і висушіть.`,
+      usage: ``,
       image: 'images/photo_2026-12-06_03-11-09.jpg', images: ['images/photo_2026-12-06_03-11-09.jpg'],
       variants: [{ volume: '200 мл', price: 748 }]
     },
@@ -2558,8 +3377,25 @@
       id: 'p98', brand: 'KISA CARE', category: 'Шампунь для жирного типу шкіри', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь BEAVER Essential Oil of Tea Tree Shampoo з олією Чайного дерева`,
       shortDesc: `Шампунь для жирного волосся з олією чайного дерева.`,
-      fullDesc: `Освіжає та очищує шкіру голови.`,
-      usage: `Підходить для регулярного миття.`,
+      fullDesc: `Ефект від використання шампуню:
+﻿﻿Делікатно очищає волосся і шкіру голови без порушення природного гідроліпідного
+балансу
+﻿﻿Нормалізує виділення себуму, зменшує жирність і прояви лупи
+﻿﻿Зміцнює волосяні фолікули та стимулює ріст
+ВОЛОССЯ
+﻿﻿Охолоджує шкіру голови, знімає свербіж і
+подразнення
+﻿﻿Зволожує волосся, роблячи його мʼяким і
+гладеньким
+﻿﻿Захищає колір волосся від тьмяності та
+вигорання`,
+      usage: `У мене ще не було жодного клієнта, якому б не підійшов цей шампунь! ❤️
+
+Він ідеально підходить для жирного типу шкіри голови, особливо для тих, хто миє волосся щодня, через день або раз на два дні.
+
+Дуже добре очищує, але ніжно, без ефекту вимитого до скрипу волосся. Має легкий трав’яний аромат, чудово піниться та дуже економний у використанні — вистачає надовго.
+
+Мій фаворит для жирного типу шкіри голови! Рекомендую від душі ❤️`,
       image: 'images/photo_2026-12-06_03-12-29.jpg', images: ['images/photo_2026-12-06_03-12-29.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2567,8 +3403,26 @@
       id: 'p99', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Живильний шампунь BEAVER Nourish Marula Oil Shampoo з олією Марули`,
       shortDesc: `Живильний шампунь для сухого волосся з олією марули.`,
-      fullDesc: `Зменшує сухість та додає блиску.`,
-      usage: `Спіньте на шкірі голови та змийте.`,
+      fullDesc: `Живильний шампунь з олією марули: дія та
+ефект
+Beaver Professional Nourish Marula Oil Shampoo
+— інтенсивно відновлюючий шампунь,
+створений для глибокого живлення та
+зміцнення сухого, пошкодженого та ослабленого волосся. Професійна формула, збагачена олією марули та гідролізованим кератином, ефективно вирішує основні проблеми волосся:
+﻿﻿Сухість та ламкість — олія марули глибоко зволожує, відновлює гідроліпідний баланс і запобігає втраті вологи
+﻿﻿Реконструкція структури — гідролізований кератин заповнює пошкоджені ділянки волосся, зміцнюючи його по всій довжині
+﻿﻿Тьмяність — живильний комплекс повертає волоссю здоровий блиск і сяйво
+﻿﻿Посічені кінчики — регулярне застосування допомагає запобігти їх появі та підтримувати
+доглянутий вигляд
+﻿﻿Збереження кольору — технологія Color
+Brillianting Tech захищає фарбоване волосся від вимивання та вигоряння кольору`,
+      usage: `Одна з найулюбленіших моїх шампунів! ❤️ У мене вдома найчастіше можна побачити саме її.
+
+Я мию волосся раз на 2–3 дні, тому для мене вона просто ідеальна.
+
+Максимально зволожує волосся, чудово піниться та має неймовірний запах! У цій шампуні є все, чого мені іноді не вистачає в інших.
+
+Дуже її обожнюю та рекомендую кожному, у кого нормальний або сухий тип шкіри голови. Це справжня любов! ❤️`,
       image: 'images/photo_2026-12-06_03-16-33.jpg', images: ['images/photo_2026-12-06_03-16-33.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2576,8 +3430,20 @@
       id: 'p100', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Розгладжуючий шампунь BEAVER Moisturizing Coconut Oil & Milk Shampoo з Кокосовою олією`,
       shortDesc: `Розгладжуючий шампунь для сухого і неслухняного волосся.`,
-      fullDesc: `Зволожує та розгладжує волосся.`,
-      usage: `Нанесіть на вологу шкіру голови та змийте.`,
+      fullDesc: `Дія та ефект:
+﻿﻿Глибоке зволоження: олія кокоса утримує вологу, захищає від пересушування.
+﻿﻿Відновлення та розгладження. гідролізований кератин насичує волосся амінокислотами, зміцнює та робить волосся еластичним і гладким.
+﻿﻿Захист і блиск: екстракт кіноа створює захисну плівку, зберігає вологу, захищає від температурних перепадів та UV-променів.
+﻿﻿Захист кольору: технологія Color Brillianting
+Tech запобігає вигорянню фарбованого
+волосся.
+Активні компоненти:
+﻿﻿Кокосова олія: глибоко зволожує та живить волосся, зміцнює цибулини, зменшує ламкість.
+﻿﻿Екстракт кіноа: інтенсивно живить і зволожує, заповнює втрачені амінокислоти, формує захисну плівку.
+﻿﻿Гідролізований кератин: відновлює пошкоджені ділянки волосся, зміцнює, підвищує еластичність.
+Кому підходить: для всіх типів волосся, включно
+з фарбованим, сухим та пошкодженим; особливо для неслухняного та ламкого волосся.`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_03-18-30.jpg', images: ['images/photo_2026-12-06_03-18-30.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2585,8 +3451,9 @@
       id: 'p101', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Відновлюючий шампунь BEAVER Damage Repair Argan Oil of Morocco Shampoo`,
       shortDesc: `Відновлюючий шампунь для пошкодженого волосся з аргановою олією.`,
-      fullDesc: `Дбайливо очищує та підтримує баланс вологи.`,
-      usage: `Спіньте та змийте водою.`,
+      fullDesc: `Відновлююча формула з аргановою олією дбайливо очищає волосся, підтримує баланс вологи, насичує корисними речовинами, зміцнює його по всій довжині та захищає від негативного впливу навколишнього середовища. Після застосування волосся набуває сили, енергії, блиску та пружності з приємним екзотичним ароматом.
+Рекомендується регулярне використання для повного відновлення пошкодженого волосся`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_03-23-19.jpg', images: ['images/photo_2026-12-06_03-23-19.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2594,8 +3461,20 @@
       id: 'p102', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Шампунь BEAVER Brazilian Keratin Smoothing Shampoo з кератином`,
       shortDesc: `Шампунь з кератином для еластичності та гладкості волосся.`,
-      fullDesc: `Зменшує пухнастість та зволожує.`,
-      usage: `Спіньте, помасажуйте та змийте.`,
+      fullDesc: `Основні переваги шампуню з
+кератином.
+﻿﻿Відновлює еластичність волосся та усуває пухнастість
+﻿﻿Робить волосся гладким, слухняним і
+доглянутим
+﻿﻿Інтенсивно зволожує та насичує поживними
+речовинами
+﻿﻿Полегшує розчісування та запобігає
+сплутуванню
+﻿﻿Надає волоссю блиск і шовковистість
+﻿﻿Захищає від пошкоджень і вимивання пігменту
+Спосіб застосування.
+Нанесіть невелику кількість шампуню на вологе волосся, спіньте з водою та мʼяко помасажуйте волосся і шкіру голови. Ретельно змийте чистою водою. За потреби повторіть процедуру.`,
+      usage: `  `,
       image: 'images/photo_2026-12-06_03-24-26.jpg', images: ['images/photo_2026-12-06_03-24-26.jpg'],
       variants: [{ volume: '350 мл', price: 800 }, { volume: '730 мл', price: 1400 }]
     },
@@ -2603,8 +3482,12 @@
       id: 'p103', brand: 'KISA CARE', category: 'Кондиціонери', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'bestseller', badge: '',
       name: `Розгладжуючий кондиціонер BEAVER Moisturizing Coconut Oil & Milk Conditioner`,
       shortDesc: `Розгладжуючий кондиціонер з кокосовою олією та кіноа.`,
-      fullDesc: `Розгладжує та зволожує по довжині.`,
-      usage: `Нанесіть після миття та змийте.`,
+      fullDesc: `Збалансована формула з олією та молочком кокоса глибоко кондиціонує, розгладжує й інтенсивно зволожує сухе, пористе та неслухняне волосся. Екстракт кіноа, а також протеїни органічної пшениці, кукурудзи та сої зміцнюють волосся по всій довжині, підвищують його еластичність і значно полегшують розчісування та укладання. Активні компоненти створюють захисний бар’єр, який зберігає колір волосся та оберігає його від негативного впливу навколишнього середовища. Волосся виглядає доглянутим, м’яким, гладеньким і сяючим.`,
+      usage: `Дуже класний кондиціонер! Максимально розгладжує волосся, зволожує по всій довжині та залишає неймовірний кокосовий аромат, який тримається аж до наступного миття.
+
+Запах досить насичений, виражений, але дуже приємний. Тому ідеально підійде тим, хто любить яскраві кокосові аромати на волоссі.
+
+Якщо хочете максимально зволожене, розгладжене волосся та стійкий аромат кокоса — однозначно рекомендую! ❤️`,
       image: 'images/photo_2026-12-06_03-26-11.jpg', images: ['images/photo_2026-12-06_03-26-11.jpg'],
       variants: [{ volume: '350 мл', price: 750 }, { volume: '730 мл', price: 1320 }]
     },
@@ -2634,8 +3517,8 @@
   let isPriceViewActive = false;
   let isGuideViewActive = false;
   let isAboutViewActive = false;
+  let isGiftsViewActive = false;
 
-  /* Меню (3 горизонтальні риски): зв'язок */
   function renderMenuContacts() {
     const box = document.getElementById('menuContactsCard');
     if (!box) return;
@@ -2710,7 +3593,6 @@
     window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
-  /* Просте вікно «Написати відгук»: зірки + опис + нагадування надіслати фото самого засобу в ТГ */
   function openWriteReviewModal() {
     selectedReviewRating = 5;
 
@@ -2821,13 +3703,14 @@
   }
 
   function syncCatalogSidebarState() {
-    const hideCatalogLayout = isReviewsViewActive || isPriceViewActive || isGuideViewActive || isAboutViewActive;
+    const hideCatalogLayout = isReviewsViewActive || isPriceViewActive || isGuideViewActive || isAboutViewActive || isGiftsViewActive;
     document.body.classList.toggle('show-catalog-sidebar', isCatalogSidebarVisible && !hideCatalogLayout);
     document.body.classList.toggle('catalog-mode', isCatalogSidebarVisible && !hideCatalogLayout);
     document.body.classList.toggle('reviews-mode', isReviewsViewActive);
     document.body.classList.toggle('price-mode', isPriceViewActive);
     document.body.classList.toggle('guide-mode', isGuideViewActive);
     document.body.classList.toggle('about-mode', isAboutViewActive);
+    document.body.classList.toggle('gifts-mode', isGiftsViewActive);
     if (!isCatalogSidebarVisible || hideCatalogLayout) {
       const sidebar = document.getElementById('sidebar');
       const arrow = document.getElementById('mobileFilterArrow');
@@ -2852,12 +3735,14 @@
     const isPrice = mode === 'price';
     const isGuide = mode === 'guide';
     const isAbout = mode === 'about';
+    const isGifts = mode === 'gifts';
     const isCatalog = mode === 'catalog';
 
     isReviewsViewActive = isReviews;
     isPriceViewActive = isPrice;
     isGuideViewActive = isGuide;
     isAboutViewActive = isAbout;
+    isGiftsViewActive = isGifts;
     isCatalogSidebarVisible = isCatalog;
     syncCatalogSidebarState();
 
@@ -2882,7 +3767,7 @@
       return;
     }
 
-    if (isGuide || isAbout) {
+    if (isGuide || isAbout || isGifts) {
       return;
     }
 
@@ -2913,6 +3798,29 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+
+  function toggleGuideSubtab(panelId, btn) {
+    const panel = document.getElementById(panelId);
+    if (!panel || !btn) return;
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    panel.style.maxHeight = !isExpanded ? panel.scrollHeight + 'px' : '0px';
+  }
+
+  function toggleShampooSubtab(btn) {
+    toggleGuideSubtab('shampooSubtabPanel', btn);
+  }
+
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.guide-subtab-btn[aria-expanded="true"]').forEach(btn => {
+      const targetId = btn.getAttribute('aria-controls');
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (panel) {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
   function handleGuideOpen(e) {
     if (e) e.preventDefault();
     setPageMode('guide', false);
@@ -2934,6 +3842,12 @@
   function handleAboutOpen(e) {
     if (e) e.preventDefault();
     setPageMode('about', false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleGiftsOpen(e) {
+    if (e) e.preventDefault();
+    setPageMode('gifts', false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3385,6 +4299,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     renderMenuContacts();
+    syncAboutPage();
     buildBottomCats();
     loadDeliveryInfo();
     updateCartUI(false);
