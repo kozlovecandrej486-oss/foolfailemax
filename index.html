@@ -1793,7 +1793,7 @@
           </div>
           <div class="acc-item">
             <div class="acc-row">
-              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист спрей')">Термозахист спрей</button>
+              <button type="button" class="acc-cat-btn" onclick="filterByCategory('Термозахист крем')">Термозахист крем</button>
             </div>
           </div>
           <div class="acc-item">
@@ -3241,7 +3241,7 @@
         'images/photo_2026-12-06_01-03-38.jpg',
         'images/photo_2026-12-06_01-03-48.jpg'
       ],
-      variants: [{ volume: 'Стандарт' }]
+      variants: [{ volume: 'Стандарт', hidePrice: true }]
     },
     {
       id: 'p76', brand: 'KISA CARE', category: 'Шампуні', hairType: ['Сухе', 'Пошкоджене', 'Фарбоване'], scalp: ['Нормальна'], tag: 'all', badge: '',
@@ -3757,7 +3757,13 @@ Tech запобігає вигорянню фарбованого
   function getActiveProduct(p) {
     const idx = selectedVariants[p.id] || 0;
     const v = (p.variants && p.variants[idx]) || { volume: '', price: 0 };
-    return { ...p, price: v.price, oldPrice: v.oldPrice || 0, selectedVolume: v.volume };
+    return {
+      ...p,
+      price: v.price,
+      oldPrice: v.oldPrice || 0,
+      selectedVolume: v.volume,
+      hidePrice: Boolean(v.hidePrice || p.hidePrice)
+    };
   }
 
   function renderPricePage() {
@@ -4212,6 +4218,12 @@ Tech запобігає вигорянню фарбованого
         : '';
 
       const oldPriceHtml = act.oldPrice ? `<span class="old-price">${act.oldPrice} ₴</span>` : '';
+      const priceRowHtml = act.hidePrice
+        ? ''
+        : `<div class="price-row">
+              <span class="price">${act.price} ₴</span>
+              ${oldPriceHtml}
+            </div>`;
 
       return `
         <div class="card" style="animation-delay:${Math.min(i * 0.03, 0.25)}s">
@@ -4227,10 +4239,7 @@ Tech запобігає вигорянню фарбованого
           </div>
           <div>
             ${volsHtml}
-            <div class="price-row">
-              <span class="price">${act.price} ₴</span>
-              ${oldPriceHtml}
-            </div>
+            ${priceRowHtml}
             <button type="button" class="add-btn" onclick="addToCart('${p.id}')">
               <span>Купити</span>
             </button>
@@ -4253,8 +4262,16 @@ Tech запобігає вигорянню фарбованого
       : '';
 
     const volsHtml = (p.variants && p.variants.length > 0)
-      ? `<div class="volumes" style="margin:10px 0 14px;">${p.variants.map((v, idx) => `<button type="button" class="vol-btn ${idx === activeIdx ? 'active' : ''}" onclick="selectVolume('${p.id}', ${idx})">${escapeHtml(v.volume)} — ${v.price} ₴</button>`).join('')}</div>`
+      ? `<div class="volumes" style="margin:10px 0 14px;">${p.variants.map((v, idx) => {
+          const vHide = Boolean(v.hidePrice || act.hidePrice);
+          const label = vHide ? escapeHtml(v.volume) : `${escapeHtml(v.volume)} — ${v.price} ₴`;
+          return `<button type="button" class="vol-btn ${idx === activeIdx ? 'active' : ''}" onclick="selectVolume('${p.id}', ${idx})">${label}</button>`;
+        }).join('')}</div>`
       : '';
+
+    const modalPriceHtml = act.hidePrice
+      ? ''
+      : `<div class="price-row"><span class="price" style="font-size:22px;">${act.price} ₴</span></div>`;
 
     const usageBlockHtml = (p.usage && p.usage.trim() !== '')
       ? `<div class="modal-info-block modal-master-block"><div class="modal-block-title">✨ Від майстра</div>${escapeHtml(p.usage)}</div>`
@@ -4276,7 +4293,7 @@ Tech запобігає вигорянню фарбованого
           <h2 style="margin:10px 0 8px;font-size:21px;color:#1E3A5F;">${escapeHtml(p.name)}</h2>
           <p style="margin:0 0 8px;color:#557396;font-size:14px;">${escapeHtml(p.shortDesc)}</p>
           ${volsHtml}
-          <div class="price-row"><span class="price" style="font-size:22px;">${act.price} ₴</span></div>
+          ${modalPriceHtml}
           <button type="button" class="add-btn" onclick="addToCart('${p.id}'); closeProductModal();">Додати в кошик</button>
           ${fullDescBlockHtml}
           ${usageBlockHtml}
